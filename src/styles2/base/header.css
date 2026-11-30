@@ -17,9 +17,9 @@
 
 .logo-image {
   flex-shrink: 0;
-  width: 60px;
-  height: 60px;
-  background-image: url("/skins/logo.png");
+  width: 80px;
+  height: 80px;
+  background-image: url("/skins/cat_craft_loot_cat_logo.png");
   background-size: contain;
   background-repeat: no-repeat;
   image-rendering: pixelated;
