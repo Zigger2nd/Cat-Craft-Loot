@@ -1,13 +1,12 @@
 /* Page: header, stages, pool stacked with one gap */
 /* Exactly the height of .view-host, so the pool below is always on screen */
-section[data-view="box"] {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  height: 100%;
-}
 
 /* Two equal columns; takes whatever height is left after the header and the pool */
+
+/* Exactly the height of .view-host, so the pool below is always on screen */
+section[data-view="box"] {
+  height: 100%;
+}
 .box-main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -209,8 +208,8 @@ section[data-view="box"] {
 }
 
 .lootbox-ribbon .card-img {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   background-repeat: no-repeat;
   background-position: 0 0;
   image-rendering: pixelated;
@@ -286,6 +285,23 @@ section[data-view="box"] {
   text-transform: uppercase;
   background: color-mix(in srgb, var(--rarity-color) 30%, var(--color-bg));
   color: var(--color-text);
+}
+
+.ad-dialog {
+  width: min(480px, calc(100% - 32px));
+  text-align: center;
+}
+
+.ad-dialog video {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+.ad-dialog-text {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
 }
 
 @media (max-width: 1200px) {

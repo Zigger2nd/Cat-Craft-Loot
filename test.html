@@ -393,6 +393,9 @@
                 inside
               </p>
             </div>
+            <button type="button" id="watchAddBtn" class="btn btn-secondary">
+              Watch ad · +energy
+            </button>
           </header>
           <div class="box-main">
             <div class="box-stage">
@@ -470,7 +473,59 @@
 
         <!-- SKILL TREE -->
 
-        <section data-view="skilltree" hidden></section>
+        <section data-view="skilltree" hidden>
+          <header class="page-head">
+            <div>
+              <h1 class="page-title">Skill Tree</h1>
+
+              <p class="page-subtitle">
+                A little dust, a little pawgress. Grow your cat’s potential, one
+                skill at a time.
+              </p>
+            </div>
+          </header>
+          <div class="skill-board">
+            <div class="skill-board-tree">
+              <div class="skill-board-top">
+                <span class="skill-summary" id="skillSummary"></span>
+                <ul class="skill-legend">
+                  <li class="legend-owned">Owned</li>
+                  <li class="legend-available">Available</li>
+                  <li class="legend-locked">Locked</li>
+                </ul>
+                <!-- legend: Owned / Available / Locked -->
+              </div>
+              <div class="skill-tree-scroll">
+                <div id="skillTree" class="skill-tree"></div>
+              </div>
+            </div>
+
+            <aside class="skill-panel">
+              <article class="skill-detail" id="skillDetail">
+                <span class="skill-detail-status" id="skillDetailStatus"></span>
+                <div class="skill-detail-head">
+                  <img class="skill-detail-img" id="skillDetailImg" alt="" />
+                  <h2 class="skill-detail-name" id="skillDetailName"></h2>
+                </div>
+                <p class="skill-detail-desc" id="skillDetailDesc"></p>
+                <p class="skill-detail-cost" id="skillDetailCost"></p>
+                <button
+                  type="button"
+                  id="skillBuyBtn"
+                  class="btn btn-primary btn-block btn-lg"
+                >
+                  Buy
+                </button>
+              </article>
+              <p class="skill-panel-title">A stronger little companion.</p>
+              <p class="skill-panel-note">
+                Buy available skills to open the path below. Locked skills need
+                their parent first.
+              </p>
+              <p class="skill-learned" id="skillLearned"></p>
+            </aside>
+          </div>
+        </section>
 
         <!-- ACHIEVEMENTS -->
 
@@ -970,6 +1025,12 @@
           AWESOME!
         </button>
       </div>
+    </dialog>
+
+    <!-- AD -->
+    <dialog id="adDialog" class="modal ad-dialog">
+      <video id="adVideo" src="./ad.webm" muted playsinline></video>
+      <p class="ad-dialog-text">Watching ad…</p>
     </dialog>
 
     <!-- TOAST NOTIFICATIONS -->

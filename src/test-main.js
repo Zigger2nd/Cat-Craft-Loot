@@ -24,6 +24,7 @@ import { initGoldenCoinEvent } from "./events/goldenCoinEvent.js";
 import { initSkinsModal } from "./ui/skins/skinsModal.js";
 import { initSecretCatsPage } from "./ui/secrets/secretCollection.js";
 import { initIntroductionPage } from "./ui/introduction.js";
+import { initAdModal } from "./ui/adModal.js";
 import {
   initAchievementsPage,
   renderAchievements,
@@ -33,6 +34,10 @@ import { initLootboxFlow } from "./loot/lootboxFlow.js";
 import { initBoxPoolList } from "./ui/boxpoollist.js";
 import { initShop } from "./ui/shop.js";
 import { claimReward } from "./loot/lootBox.js";
+import {
+  initSkillTree,
+  renderSkillTree,
+} from "./ui/skillTree/skillTreeList.js";
 
 function renderAll() {
   renderHeader();
@@ -42,6 +47,7 @@ function renderAll() {
   renderGenerators();
   renderDailyBanner();
   renderAchievements();
+  renderSkillTree();
 }
 
 load();
@@ -62,6 +68,7 @@ initGenerators(renderAll);
 initClick(renderAll);
 initSkinsModal(renderAll);
 initBoxPoolList();
+initAdModal(renderAll);
 initAchievementsPage();
 initBubbleEvents(() => {
   renderAll();
@@ -73,6 +80,7 @@ initSecretCatsPage({
 initIntroductionPage();
 initDailyPage();
 initShop(renderAll);
+initSkillTree(renderAll);
 
 startGameLoop({ render: renderAll, notifyAchievements });
 initRouter();
@@ -83,11 +91,11 @@ if (import.meta.env.DEV) {
 }
 
 // ############################Save Changes##################################
-document.addEventListener("visibilitychange", () => {
+/* document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") {
     save();
   }
 });
 
 window.addEventListener("pagehide", save);
-window.addEventListener("beforeunload", save);
+window.addEventListener("beforeunload", save); */
