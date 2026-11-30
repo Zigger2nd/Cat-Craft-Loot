@@ -3,13 +3,6 @@
    Cards are built by src/ui/daily/dailyRewards.js.
    Claim button is the shared .btn .btn-primary .btn-lg (components/button.css).
 ======================================== */
-
-.daily-page {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
 /* ---------- Page header ---------- */
 
 .daily-ready-badge {

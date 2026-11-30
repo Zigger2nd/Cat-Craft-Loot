@@ -26,6 +26,13 @@ body {
   overflow: auto;
   background-color: var(--color-surface);
 }
+/* Every page: header, then content blocks, one even gap */
+[data-view] {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 [hidden] {
   display: none !important;
 }
