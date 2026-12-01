@@ -2,7 +2,7 @@ import { state } from "../../core/state.js";
 import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
 import { formatNumber } from "../../utils/format.js";
-
+import { hasSkill } from "../../core/skillTree.js";
 const HINT_COST = 25;
 
 const SECRET_HINTS = {
