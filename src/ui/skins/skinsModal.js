@@ -2,92 +2,123 @@ import { state } from "../../core/state.js";
 import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
 
-const rarities = ["common", "rare", "epic", "legendary", "secret"];
+const rarities = ["all", "common", "rare", "epic", "legendary"];
 
-let selectedRarity = "common";
+let selectedRarity = "all";
+
+/* -------------------------------------------------------
+   Bonus descriptions
+------------------------------------------------------- */
+
+function getBonusDescriptions(bonuses = {}) {
+  const descriptions = [];
+
+  const bonusLabels = {
+    cpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% CPS`,
+
+    negativeBubbleReduction: (value) =>
+      `${Math.round(value * 100)}% reduced chance of negative bubbles`,
+
+    clickDiscount: (value) =>
+      `${Math.round(value * 100)}% click upgrade discount`,
+
+    goldenCatSpawnChanceBonus: (value) =>
+      `+${Math.round(value * 100)}% golden cat spawn chance`,
+
+    duplicateDustMultiplier: (value) =>
+      `+${Math.round((value - 1) * 100)}% dust from duplicate skins`,
+
+    generatorDiscount: (value) =>
+      `${Math.round(value * 100)}% generator discount`,
+
+    positiveBubbleChanceBonus: (value) =>
+      `+${Math.round(value * 100)}% positive bubble chance`,
+
+    bowlCpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% bowl CPS`,
+
+    toyCpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% toy CPS`,
+  };
+
+  for (const [key, value] of Object.entries(bonuses)) {
+    const formatter = bonusLabels[key];
+
+    if (formatter) {
+      descriptions.push(formatter(value));
+    }
+  }
+
+  return descriptions;
+}
+
+/* -------------------------------------------------------
+   Initialize Skins
+------------------------------------------------------- */
 
 export function initSkinsModal() {
-  const modal = document.getElementById("skinsModal");
-  const openButton = document.getElementById("openSkinsBtn");
-  const closeButton = document.getElementById("closeSkinsBtn");
+  const skinsView = document.querySelector('[data-view="skins"]');
   const skinsList = document.getElementById("ownedSkinsList");
-  const rarityButtons = document.querySelectorAll(".rarity-button");
 
-  if (!modal || !openButton || !closeButton || !skinsList) {
-    console.error("Skins modal elements not found!");
+  if (!skinsView || !skinsList) {
+    console.error("Skins view elements not found!");
     return;
   }
 
-  openButton.addEventListener("click", () => {
-    renderSkins(skinsList);
+  const rarityButtons = skinsView.querySelectorAll(".rarity-button");
 
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
+  function updateRarityButtons() {
+    rarityButtons.forEach((button) => {
+      const isActive = button.dataset.rarity === selectedRarity;
 
-    closeButton.focus();
-  });
-
-  function closeModal() {
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-
-    openButton.focus();
+      button.classList.toggle("active", isActive);
+      button.setAttribute("aria-pressed", String(isActive));
+    });
   }
-
-  closeButton.addEventListener("click", closeModal);
-
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal.classList.contains("open")) {
-      closeModal();
-    }
-  });
 
   rarityButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const rarity = button.dataset.rarity;
 
-      if (!rarities.includes(rarity)) {
-        return;
-      }
+      if (!rarities.includes(rarity)) return;
 
       selectedRarity = rarity;
 
-      rarityButtons.forEach((item) => {
-        const isActive = item === button;
-
-        item.classList.toggle("active", isActive);
-        item.setAttribute("aria-pressed", String(isActive));
-      });
-
+      updateRarityButtons();
       renderSkins(skinsList);
     });
   });
 
-  rarityButtons.forEach((button) => {
-    button.setAttribute(
-      "aria-pressed",
-      String(button.dataset.rarity === selectedRarity),
-    );
+  document.querySelectorAll('[data-nav="skins"]').forEach((button) => {
+    button.addEventListener("click", () => {
+      renderSkins(skinsList);
+    });
   });
+
+  updateRarityButtons();
+  renderSkins(skinsList);
 }
+
+/* -------------------------------------------------------
+   Render Skins
+------------------------------------------------------- */
 
 function renderSkins(container) {
   container.replaceChildren();
 
-  const entries = Object.entries(SKINS).filter(
-    ([, skin]) => skin.rarity === selectedRarity,
-  );
+  const entries = Object.entries(SKINS).filter(([, skin]) => {
+    if (skin.rarity === "secret") return false;
+
+    return selectedRarity === "all" || skin.rarity === selectedRarity;
+  });
 
   if (entries.length === 0) {
     const message = document.createElement("p");
     message.classList.add("no-owned-skins");
-    message.textContent = `No ${selectedRarity} skins found.`;
+
+    message.textContent =
+      selectedRarity === "all"
+        ? "No skins found."
+        : `No ${selectedRarity} skins found.`;
+
     container.appendChild(message);
     return;
   }
@@ -105,46 +136,199 @@ function renderSkins(container) {
     const isOwned = ownedSkins.includes(skinId);
     const isEquipped = equippedSkin === skinId;
 
-    const card = document.createElement("button");
-    card.type = "button";
+    const bonusDescriptions = getBonusDescriptions(skin.bonuses);
+    const hasBonuses = bonusDescriptions.length > 0;
+
+    /* Card */
+
+    const card = document.createElement("div");
     card.classList.add("owned-skin-card");
     card.classList.toggle("equipped", isEquipped);
-    card.disabled = !isOwned;
-    card.setAttribute(
-      "aria-label",
-      isOwned ? `Equip ${skinName}` : "Locked skin",
+
+    const cardInner = document.createElement("div");
+    cardInner.classList.add("owned-skin-card-inner");
+
+    /* ---------------------------------------------------
+       FRONT OF CARD
+    --------------------------------------------------- */
+
+    const front = document.createElement("div");
+    front.classList.add("owned-skin-front");
+
+    const previewSection = document.createElement("div");
+    previewSection.classList.add(
+      "owned-skin-preview-section",
+      `rarity-${skin.rarity}`,
     );
-    card.setAttribute("aria-pressed", String(isEquipped));
 
     const preview = document.createElement("div");
     preview.classList.add("owned-skin-preview");
+
     preview.style.backgroundImage = `url("${imageUrl}")`;
     preview.style.backgroundPosition = "0 0";
     preview.style.backgroundSize = skinBackgroundSize(skin);
     preview.style.backgroundRepeat = "no-repeat";
-    if (!isOwned) preview.classList.add("skin-locked");
 
-    const name = document.createElement("p");
-    name.textContent = isOwned ? skinName : "???";
+    if (!isOwned) {
+      preview.classList.add("skin-locked");
+    }
 
     const rarity = document.createElement("span");
     rarity.classList.add("owned-skin-rarity");
     rarity.textContent =
-      selectedRarity.charAt(0).toUpperCase() + selectedRarity.slice(1);
+      skin.rarity.charAt(0).toUpperCase() + skin.rarity.slice(1);
 
-    card.append(preview, name, rarity);
+    previewSection.append(preview, rarity);
+
+    /* Bonus information button */
+
+    if (hasBonuses) {
+      const bonusButton = document.createElement("button");
+
+      bonusButton.type = "button";
+      bonusButton.classList.add("skin-bonus-button");
+      bonusButton.textContent = "i";
+      bonusButton.setAttribute("aria-label", `Show ${skinName} bonuses`);
+      bonusButton.setAttribute("aria-expanded", "false");
+
+      bonusButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const isFlipped = card.classList.toggle("is-flipped");
+
+        bonusButton.setAttribute("aria-expanded", String(isFlipped));
+      });
+
+      previewSection.appendChild(bonusButton);
+    }
+
+    /* Skin information */
+
+    const infoSection = document.createElement("div");
+    infoSection.classList.add("owned-skin-info");
+
+    const infoTop = document.createElement("div");
+    infoTop.classList.add("owned-skin-info-top");
+
+    const name = document.createElement("p");
+    name.classList.add("owned-skin-name");
+    name.textContent = isOwned ? skinName : "???";
+
+    const status = document.createElement("span");
+    status.classList.add("owned-skin-status");
 
     if (isOwned) {
-      card.addEventListener("click", () => {
-        state.equippedSkin = skinId;
-
-        window.dispatchEvent(
-          new CustomEvent("skinSelected", { detail: { skinId, imageUrl } }),
-        );
-
-        renderSkins(container);
-      });
+      status.textContent = "OWNED";
+    } else {
+      status.textContent = "NOT OWNED";
+      status.classList.add("locked-status");
     }
+
+    infoTop.append(name, status);
+
+    /* Equip button */
+
+    const equipButton = document.createElement("button");
+
+    equipButton.type = "button";
+    equipButton.classList.add(
+      "btn",
+      "btn-block",
+      "btn-status",
+      "equip-skin-btn",
+    );
+
+    if (!isOwned) {
+      equipButton.textContent = "Locked";
+      equipButton.disabled = true;
+      equipButton.classList.add("btn-muted");
+    } else if (isEquipped) {
+      equipButton.textContent = "Equipped";
+      equipButton.disabled = true;
+      equipButton.classList.add("btn-primary");
+    } else {
+      equipButton.textContent = "Equip";
+      equipButton.classList.add("btn-secondary");
+    }
+
+    infoSection.append(infoTop, equipButton);
+
+    front.append(previewSection, infoSection);
+
+    /* ---------------------------------------------------
+       BACK OF CARD
+    --------------------------------------------------- */
+
+    let back = null;
+
+    if (hasBonuses) {
+      back = document.createElement("div");
+      back.classList.add("owned-skin-back", `rarity-${skin.rarity}`);
+
+      const backHeader = document.createElement("div");
+      backHeader.classList.add("owned-skin-back-header");
+
+      const backTitle = document.createElement("h3");
+      backTitle.classList.add("owned-skin-back-title");
+      backTitle.textContent = "Skin Bonuses";
+
+      const backButton = document.createElement("button");
+      backButton.type = "button";
+      backButton.classList.add("skin-bonus-back-button");
+      backButton.textContent = "↩";
+      backButton.setAttribute("aria-label", "Return to skin preview");
+
+      backButton.addEventListener("click", () => {
+        card.classList.remove("is-flipped");
+      });
+
+      backHeader.append(backTitle, backButton);
+
+      const bonusSkinName = document.createElement("p");
+      bonusSkinName.classList.add("owned-skin-back-name");
+      bonusSkinName.textContent = skinName;
+
+      const bonusList = document.createElement("ul");
+      bonusList.classList.add("owned-skin-bonus-list");
+
+      bonusDescriptions.forEach((description) => {
+        const bonusItem = document.createElement("li");
+        bonusItem.textContent = description;
+        bonusList.appendChild(bonusItem);
+      });
+
+      back.append(backHeader, bonusSkinName, bonusList);
+    }
+
+    /* ---------------------------------------------------
+       Assemble Card
+    --------------------------------------------------- */
+
+    cardInner.appendChild(front);
+
+    if (back) {
+      cardInner.appendChild(back);
+    }
+
+    card.appendChild(cardInner);
+
+    /* Equip event */
+
+    equipButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      if (!isOwned || isEquipped) return;
+
+      state.equippedSkin = skinId;
+
+      window.dispatchEvent(
+        new CustomEvent("skinSelected", {
+          detail: { skinId, imageUrl },
+        }),
+      );
+
+      renderSkins(container);
+    });
 
     container.appendChild(card);
   }

@@ -1,0 +1,131 @@
+/* ========================================
+   BUTTONS — shared look for every button in the game.
+   Pages add only what is really theirs (position, a special colour state).
+
+   Usage in HTML/JS:
+     class="btn btn-primary"              pink, main action   (Upgrade, Claim, Reveal Hint)
+     class="btn btn-secondary"            light with border   (Explore my collection, Equip)
+     class="btn btn-muted"                grey, unavailable   (Locked)
+     + btn-block   → full width of the parent
+     + btn-lg      → taller (44px) for big page actions
+     class="tab"  (+ .active)             filter tabs         (skins rarity, achievements)
+
+   Works on <button> and on <a> (a link that looks like a button).
+======================================== */
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Base ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 var(--btn-shadow, transparent);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none; /* <a class="btn"> — links are underlined by default */
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease;
+}
+
+/* Pressed: the button "sinks" into its shadow */
+.btn:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--btn-shadow, transparent);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Variants (colour only) ---------- */
+
+.btn-primary {
+  --btn-shadow: var(--shadow-color);
+  background: var(--color-accent);
+  border-color: var(--color-accent-strong);
+  color: var(--color-bg);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: var(--color-accent-strong);
+}
+
+.btn-secondary {
+  --btn-shadow: var(--shadow-color);
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background: var(--color-surface);
+  border-color: var(--color-accent-border);
+}
+
+.btn-muted {
+  background: var(--color-track);
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+}
+
+/* ---------- Size helpers ---------- */
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-lg {
+  min-height: 44px;
+}
+
+/* A disabled button that shows a state ("Locked", "Equipped", "Hint Revealed")
+   instead of a dead action: stays fully visible, no "not allowed" cursor.
+   Used by the card buttons on the Skins and Secret cats pages. */
+.btn-status:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* ========================================
+   TABS — filter buttons; the active one is a dark pill.
+   JS toggles .active (achievements) or aria-pressed (skins).
+======================================== */
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 16px;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tab.active,
+.tab[aria-pressed="true"] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}

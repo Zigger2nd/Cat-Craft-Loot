@@ -1,0 +1,323 @@
+/* ---------- Big panel: tree | details ---------- */
+.skill-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.skill-board-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  padding: 22px 24px 24px;
+}
+
+.skill-board-top {
+  display: flex;
+  align-items: center;
+}
+
+.skill-summary {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+/* ---------- Legend ---------- */
+.skill-legend {
+  display: flex;
+  gap: 48px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.skill-legend li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border: 2px solid;
+  border-radius: 2px;
+}
+
+.skill-legend .legend-owned::before {
+  background: var(--skill-owned-bg);
+  border-color: var(--skill-owned);
+}
+.skill-legend .legend-available::before {
+  background: var(--color-accent-daily);
+  border-color: var(--color-accent);
+}
+.skill-legend .legend-locked::before {
+  background: var(--skill-locked-bg);
+  border-color: var(--skill-locked-border);
+}
+
+/* ---------- Tree ---------- */
+.skill-tree-scroll {
+  overflow: auto;
+}
+
+.skill-tree {
+  position: relative;
+  margin: 0 auto;
+}
+
+.skill-tree-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.skill-tree-lines line {
+  stroke: var(--skill-line);
+  stroke-width: 2;
+}
+.skill-tree-lines line.available {
+  stroke: var(--skill-line-available);
+}
+.skill-tree-lines line.owned {
+  stroke: var(--skill-owned);
+}
+
+/* ---------- Node (88px: keep in sync with NODE in JS) ---------- */
+.skill-tree-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 120px; /* = NODE in skillTreeList.js */
+  height: 120px;
+  padding: 12px 4px 0;
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 rgba(114, 86, 78, 0.08);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.skill-tree-card:hover {
+  transform: translateY(-2px);
+}
+
+.skill-tree-img {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.skill-node-name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* Dust icon in front of every price (node + details) */
+.skill-node-cost,
+.skill-detail-cost {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.skill-node-cost {
+  gap: 4px;
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.skill-node-cost::before,
+.skill-detail-cost::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: url("/skillTree/PP.png") center / contain no-repeat;
+  image-rendering: pixelated;
+}
+
+.skill-node-wip {
+  position: absolute;
+  top: -7px;
+  right: -4px;
+  padding: 2px 6px;
+  background: var(--color-collection-soft);
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 11px;
+  color: #6c5884;
+}
+
+/* States (classes from JS) */
+.skill-tree-card.owned {
+  background: var(--skill-owned-bg);
+  border-color: var(--skill-owned);
+}
+
+.skill-tree-card.locked {
+  background: var(--skill-locked-bg);
+  border-color: var(--skill-locked-border);
+  color: var(--skill-locked-text);
+}
+
+.skill-tree-card.locked .skill-tree-img {
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+.skill-tree-card.locked .skill-node-cost::before {
+  opacity: 0.6;
+}
+
+.skill-tree-card.selected {
+  border-width: 3px;
+}
+
+/* ---------- Details (right) ---------- */
+.skill-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 64px 24px 24px;
+  border-left: 1px solid var(--color-divider);
+}
+
+.skill-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  box-shadow: 4px 5px 0 rgba(114, 86, 78, 0.12);
+}
+
+.skill-detail-status {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 11px;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.skill-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skill-detail-img {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+}
+
+.skill-detail-name {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 25px;
+}
+
+.skill-detail-desc {
+  min-height: 54px; /* 3 lines: the button does not jump between skills */
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.skill-detail-cost {
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+}
+
+.skill-detail-cost::before {
+  width: 20px;
+  height: 20px;
+}
+
+/* Detail card colour follows the state */
+.skill-detail[data-state="owned"] {
+  border-color: var(--skill-owned);
+}
+.skill-detail[data-state="owned"] .skill-detail-status {
+  color: var(--skill-owned);
+}
+.skill-detail[data-state="locked"] {
+  border-color: var(--color-border);
+}
+.skill-detail[data-state="locked"] .skill-detail-status {
+  color: var(--color-text-muted);
+}
+
+.skill-panel-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.skill-panel-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.skill-learned {
+  margin: auto 0 0; /* pushed to the bottom of the panel */
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.rewind-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.rewind-next {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Narrow screens: details go under the tree ---------- */
+@media (max-width: 1200px) {
+  .skill-board {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-panel {
+    padding-top: 24px;
+    border-left: none;
+    border-top: 1px solid var(--color-divider);
+  }
+}

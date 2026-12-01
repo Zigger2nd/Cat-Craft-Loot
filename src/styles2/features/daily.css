@@ -1,0 +1,371 @@
+/* ========================================
+   DAILY REWARDS PAGE (section[data-view="daily"])
+   Cards are built by src/ui/daily/dailyRewards.js.
+   Claim button is the shared .btn .btn-primary .btn-lg (components/button.css).
+======================================== */
+
+.daily-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ---------- Page header ---------- */
+
+.daily-ready-badge {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  background: var(--color-accent-passive);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.4px;
+  color: var(--color-energy);
+}
+
+/* ---------- Today's reward (big pink block) ---------- */
+
+.daily-feature {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  padding: 32px;
+  background: var(--color-accent-soft);
+  border: 1.5px solid var(--color-accent-border);
+  border-radius: var(--radius-xl);
+}
+
+.daily-feature-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+.daily-feature-badge {
+  padding: 5px 9px;
+  background: var(--color-accent-daily);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.4px;
+  color: var(--color-accent);
+}
+
+.daily-feature-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 125%;
+  letter-spacing: -1.1px;
+}
+
+.daily-feature-description {
+  max-width: 480px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 150%;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Reward preview window (right side) ---------- */
+
+.daily-feature-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 1 380px;
+  min-width: 0;
+}
+
+.daily-preview-window {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 220px;
+  padding: 24px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-accent-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.daily-preview-day {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--color-accent);
+}
+
+.daily-reward-preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+/* One reward (icon + type + amount): big in the preview, small in the cards */
+.daily-preview-reward,
+.daily-reward-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.daily-preview-reward {
+  min-width: 75px;
+}
+
+.daily-reward-icon {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.daily-reward-type {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.daily-reward-amount {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Inside the small day cards: no label, smaller number */
+.daily-reward-row .daily-reward-type {
+  display: none;
+}
+
+.daily-reward-row .daily-reward-amount {
+  font-size: 12px;
+}
+
+/* ---------- 7-day sequence ---------- */
+
+.daily-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  min-width: 0;
+}
+
+.daily-sequence-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.daily-sequence-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.daily-sequence-heading h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 130%;
+  letter-spacing: -0.6px;
+}
+
+.daily-sequence-heading p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 150%;
+  color: var(--color-text-muted);
+}
+
+.daily-sequence-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.daily-progress-count {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+/* Shared .progress-track / .progress-fill (components/progress.css);
+   here only the size and colour. Fill width is set by JS. */
+.daily-progress-track {
+  width: 160px;
+  height: 8px;
+}
+
+.daily-progress-fill {
+  background: var(--color-energy);
+  transition: width 0.3s ease;
+}
+
+/* ---------- Day cards ---------- */
+
+.daily-reward-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.daily-reward-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 186px;
+  padding: 16px 10px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.daily-card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.daily-card-day {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--color-text-muted);
+}
+
+.daily-card-status {
+  padding: 5px 9px;
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.4px;
+  color: var(--color-text-muted);
+}
+
+/* Rewards sit in the middle of the free space */
+.daily-card-rewards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.daily-card-rewards:has(.daily-reward-row + .daily-reward-row) {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.daily-card-rewards:has(.daily-reward-row + .daily-reward-row)
+  .daily-reward-icon {
+  width: 96px;
+  height: 96px;
+}
+
+/* ---------- Card states (classes set by JS) ---------- */
+
+/* Collected: green */
+.daily-reward-card.is-claimed {
+  background: var(--color-success-soft);
+}
+
+.daily-reward-card.is-claimed .daily-card-day {
+  color: var(--color-energy);
+}
+
+.daily-reward-card.is-claimed .daily-card-status {
+  background: var(--color-accent-passive);
+  color: var(--color-energy);
+}
+
+/* Today: pink, raised */
+.daily-reward-card.is-today {
+  background: var(--color-accent-daily);
+  border: 2px solid var(--color-accent);
+  box-shadow: 0 3px 0 var(--shadow-color);
+}
+
+.daily-reward-card.is-today .daily-card-day {
+  color: var(--color-accent);
+}
+
+.daily-reward-card.is-today .daily-card-status {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.daily-reward-card.is-today:hover {
+  transform: translateY(-2px);
+}
+
+/* Future: default look, status without background */
+.daily-reward-card.is-future .daily-card-status {
+  background: transparent;
+}
+
+.daily-claim-button {
+  font-size: 16px;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1200px) {
+  .daily-feature {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .daily-feature-preview {
+    flex-basis: auto;
+  }
+
+  .daily-reward-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .daily-sequence-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .daily-sequence-progress {
+    align-items: flex-start;
+  }
+
+  .daily-reward-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

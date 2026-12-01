@@ -1,3 +1,5 @@
+import { formatNumber } from "../../utils/format.js";
+
 export function showClickEffect(event, amount, isCrit) {
   const container = document.querySelector(".cat-container");
 
@@ -10,9 +12,12 @@ export function showClickEffect(event, amount, isCrit) {
 
   effect.classList.add("floating-treat");
 
+  // small click values keep 2 decimals (1.25), big ones are shortened (12.5K)
   const formattedAmount =
     typeof amount === "number"
-      ? `${amount >= 0 ? "+" : ""}${amount.toFixed(2)}`
+      ? `${amount >= 0 ? "+" : ""}${
+          Math.abs(amount) < 10_000 ? amount.toFixed(2) : formatNumber(amount)
+        }`
       : amount;
 
   effect.textContent = isCrit ? `CRIT! ${formattedAmount}` : formattedAmount;

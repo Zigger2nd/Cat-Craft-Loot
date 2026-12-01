@@ -1,7 +1,14 @@
 import { state } from "../core/state.js";
 import { BACKGROUNDS } from "../config/backgrounds.js";
 
-const NUMBER_FIELDS = ["treats", "dust", "energy", "clickLevel"];
+const NUMBER_FIELDS = [
+  "treats",
+  "dust",
+  "energy",
+  "clickLevel",
+  "prestige",
+  "prestigeEarned",
+];
 
 export function save() {
   if (
@@ -84,4 +91,5 @@ export function load() {
   ) {
     state.equippedBackground = "cozy_room";
   }
+  if (!Array.isArray(state.redeemedCodes)) state.redeemedCodes = [];
 }

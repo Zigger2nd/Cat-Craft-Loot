@@ -1,0 +1,224 @@
+/* ========================================
+   INSTRUCTIONS PAGE (section[data-view="instructions"])
+======================================== */
+
+/* ---------- Page header ---------- */
+
+.intro-badge {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  background: var(--color-accent-passive);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 12px;
+  letter-spacing: 0.4px;
+  color: var(--color-energy);
+}
+
+/* ---------- Welcome banner ---------- */
+
+.intro-welcome {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 18px;
+  min-height: 127px;
+  padding: 10px 25px;
+  background: var(--color-accent-passive);
+  border: 1.5px solid var(--color-success-border);
+  border-radius: var(--radius-xl);
+}
+
+.intro-welcome-logo img {
+  display: block;
+  width: 93px;
+  height: 93px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.intro-welcome-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+
+.intro-welcome-content h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.intro-welcome-content p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 160%;
+  color: var(--color-energy);
+}
+
+/* "Back to my cozy corner": shared .btn .btn-primary .btn-lg, pushed to the right */
+.intro-home-btn {
+  font-size: 16px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* ---------- Game guide ---------- */
+
+.intro-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.intro-guide-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 21px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.intro-guide-card:hover {
+  border-color: var(--color-accent-border);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.intro-guide-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.intro-guide-category img {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.intro-guide-category span {
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  color: var(--color-accent);
+}
+
+.intro-guide-card h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 135%;
+  letter-spacing: -0.5px;
+}
+
+.intro-guide-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 175%;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Resource reference ---------- */
+
+.intro-resources {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.intro-section-header h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 130%;
+  letter-spacing: -0.6px;
+}
+
+.intro-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.intro-resource-card {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  min-width: 0;
+  padding: 21px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.intro-resource-card > img {
+  flex: 0 0 27px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.intro-resource-card h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 19px;
+}
+
+.intro-resource-card p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 160%;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1200px) {
+  .intro-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .intro-resource-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .intro-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .intro-home-btn {
+    margin-left: 0;
+  }
+
+  .intro-guide-grid,
+  .intro-resource-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

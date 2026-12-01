@@ -37,7 +37,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill1_1.png",
     parent: null,
     pos: { col: 2.5, row: 1 },
-    cost: { dust: 10 },
+    cost: { prestige: 1 },
     effects: [{ type: "clickBonus", value: 0.1 }],
   },
   //+
@@ -48,7 +48,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill2_1.png",
     parent: "happyCat",
     pos: { col: 1.5, row: 2 },
-    cost: { dust: 25 },
+    cost: { prestige: 2 },
     effects: [{ type: "cpsBonus", value: 0.1 }],
   },
   //+
@@ -58,7 +58,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill2_2.png",
     parent: "happyCat",
     pos: { col: 3.5, row: 2 },
-    cost: { dust: 25 },
+    cost: { prestige: 2 },
     effects: [{ type: "critChance", value: 0.2 }],
   },
   //+
@@ -69,7 +69,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill3_1.png",
     parent: "fish",
     pos: { col: 1, row: 3 },
-    cost: { dust: 50 },
+    cost: { prestige: 3 },
     effects: [{ type: "ballCpsBonus", value: 5 }],
   },
   //+
@@ -79,7 +79,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill3_2.png",
     parent: "fish",
     pos: { col: 2, row: 3 },
-    cost: { dust: 50 },
+    cost: { prestige: 3 },
     effects: [{ type: "bowlCpsBonus", value: 2 }],
   },
   //+
@@ -89,7 +89,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill3_3.png",
     parent: "claw",
     pos: { col: 3, row: 3 },
-    cost: { dust: 50 },
+    cost: { prestige: 3 },
     effects: [{ type: "critDamage", value: 0.5 }],
   },
   //+
@@ -99,7 +99,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill3_4.png",
     parent: "claw",
     pos: { col: 4, row: 3 },
-    cost: { dust: 50 },
+    cost: { prestige: 3 },
     effects: [{ type: "clickBonus", value: 0.5 }],
   },
   //+
@@ -110,7 +110,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill4_1.png",
     parent: "ball",
     pos: { col: 1, row: 4 },
-    cost: { dust: 100 },
+    cost: { prestige: 4 },
     effects: [{ type: "goldenCatSpeed", value: 0.5 }],
   },
   //+
@@ -120,7 +120,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill4_2.png",
     parent: "bowl",
     pos: { col: 2, row: 4 },
-    cost: { dust: 100 },
+    cost: { prestige: 4 },
     effects: [{ type: "bedCpsBonus", value: 0.3 }],
   },
   //+
@@ -130,7 +130,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill4_3.png",
     parent: "criticalDamage",
     pos: { col: 3, row: 4 },
-    cost: { dust: 100 },
+    cost: { prestige: 4 },
     effects: [
       { type: "critChance", value: 0.3 },
       { type: "critDamage", value: 0.5 },
@@ -143,7 +143,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill4_4.png",
     parent: "clickPlus",
     pos: { col: 4, row: 4 },
-    cost: { dust: 100 },
+    cost: { prestige: 4 },
     effects: [{ type: "rageCooldown", value: 0.5 }],
   },
   //+
@@ -154,7 +154,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill5_1.png",
     parent: "goldenCatSpeed",
     pos: { col: 1, row: 5 },
-    cost: { dust: 200 },
+    cost: { prestige: 5 },
     effects: [{ type: "bubbleEffect", value: 2 }],
   },
   newGenerator: {
@@ -163,7 +163,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill5_2.png",
     parent: "bed",
     pos: { col: 2, row: 5 },
-    cost: { dust: 200 },
+    cost: { prestige: 5 },
     effects: [{ type: "unlock", value: "generator" }],
     wip: true,
   },
@@ -174,7 +174,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill5_3.png",
     parent: "criticalStrike",
     pos: { col: 3, row: 5 },
-    cost: { dust: 200 },
+    cost: { prestige: 5 },
     effects: [{ type: "skinEffect", value: 2 }],
   },
   //+
@@ -184,20 +184,19 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill5_4.png",
     parent: "rageCooldown",
     pos: { col: 4, row: 5 },
-    cost: { dust: 200 },
+    cost: { prestige: 5 },
     effects: [{ type: "rageEffect", value: 2 }],
   },
 
   // ---------- tier 6 ----------
   secretEvent: {
     name: "Shadow Cat",
-    desc: "Unlocks a secret event WIP",
+    desc: "Reveals a secret code box in your collection",
     img: "/skillTree/catSkill6_1.png",
     parent: "bubbleEffect",
     pos: { col: 0, row: 6 },
-    cost: { dust: 400 },
+    cost: { prestige: 6 },
     effects: [{ type: "unlock", value: "secretEvent" }],
-    wip: true,
   },
   //+
   maxEnergy: {
@@ -206,7 +205,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill6_2.png",
     parent: "bubbleEffect",
     pos: { col: 1, row: 6 },
-    cost: { dust: 400 },
+    cost: { prestige: 6 },
     effects: [{ type: "maxEnergy", value: 5 }],
   },
   exponentialClick: {
@@ -215,7 +214,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill6_3.png",
     parent: "skinEffect",
     pos: { col: 3, row: 6 },
-    cost: { dust: 400 },
+    cost: { prestige: 6 },
     effects: [{ type: "exponentialClick", value: 1 }],
   },
   //+
@@ -226,7 +225,7 @@ export const SKILL_TREE = {
     img: "/skillTree/catSkill7_1.png",
     parent: "maxEnergy",
     pos: { col: 1, row: 7 },
-    cost: { dust: 800 },
+    cost: { prestige: 7 },
     effects: [{ type: "chestEnergyCost", value: -1 }],
   },
 };
