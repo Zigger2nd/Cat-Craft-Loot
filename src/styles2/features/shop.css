@@ -97,6 +97,25 @@
 }
 
 /* =========================================
+   SHOP TABS
+========================================= */
+
+.shop-tabs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-xl);
+}
+
+.shop-tabs .tab {
+  flex: 1;
+}
+
+.shop-category[hidden] {
+  display: none;
+}
+
+/* =========================================
    BACKGROUND GRID
 ========================================= */
 
@@ -183,4 +202,137 @@
 
   font-family: var(--font-sans);
   font-size: 13px;
+}
+
+/* =========================================
+   CONTAINER ITEM GRID
+========================================= */
+
+.shop-item-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* =========================================
+   CONTAINER ITEM CARD
+========================================= */
+
+.shop-item-grid .background-card {
+  min-height: 250px;
+  padding: 12px;
+
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   CONTAINER ITEM PREVIEW
+========================================= */
+
+.shop-item-grid .shop-item-preview {
+  display: block;
+
+  width: 128px;
+  height: 128px;
+
+  object-fit: contain;
+  object-position: center;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  margin: 8px auto;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+}
+
+/* =========================================
+   CONTAINER ITEM INFORMATION
+========================================= */
+
+.shop-item-grid .background-name {
+  width: 100%;
+  margin: 8px 0 4px;
+
+  text-align: center;
+  font-size: 13px;
+}
+
+.shop-item-grid .background-price {
+  margin: 0 0 12px;
+
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================================
+   CONTAINER ITEM ACTION
+========================================= */
+
+.shop-item-grid .background-action {
+  width: 100%;
+  margin: auto 0 0;
+  padding: 9px 12px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .shop-item-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .background-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shop-item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shop-item-grid .background-card {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shop-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .background-list {
+    grid-template-columns: 1fr;
+  }
+
+  .shop-item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .shop-item-grid .background-card {
+    min-height: 220px;
+    padding: 10px;
+  }
+
+  .shop-item-grid .shop-item-preview {
+    width: 104px;
+    height: 104px;
+  }
+
+  .shop-tabs {
+    flex-wrap: wrap;
+  }
+
+  .shop-tabs .tab {
+    flex: 1 1 40%;
+  }
 }

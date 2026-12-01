@@ -1,16 +1,28 @@
 /* NOTE: .cat-container was missing in the pasted style.css, restored from the earlier version */
 .cat-container {
+  /* Container dimensions */
+  --container-width: 500px;
+  --container-height: 250px;
+
+  /* Background image settings */
+  --background-size: cover;
+  --background-position-x: center;
+  --background-position-y: center;
+
   display: grid;
   place-items: center;
-  width: 500px;
-  height: 250px;
+
+  width: var(--container-width);
+  height: var(--container-height);
+  max-width: 100%;
+
   background-image: url("/skins/background/cozy_room.png");
-  background-size: cover;
-  background-position: center;
+  background-size: var(--background-size);
+  background-position: var(--background-position-x) var(--background-position-y);
   background-repeat: no-repeat;
+
   overflow: hidden;
   position: relative;
-  max-width: 100%;
 }
 
 .sprite {

@@ -6,6 +6,54 @@ const rarities = ["all", "common", "rare", "epic", "legendary"];
 
 let selectedRarity = "all";
 
+/* -------------------------------------------------------
+   Bonus descriptions
+------------------------------------------------------- */
+
+function getBonusDescriptions(bonuses = {}) {
+  const descriptions = [];
+
+  const bonusLabels = {
+    cpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% CPS`,
+
+    negativeBubbleReduction: (value) =>
+      `${Math.round(value * 100)}% reduced chance of negative bubbles`,
+
+    clickDiscount: (value) =>
+      `${Math.round(value * 100)}% click upgrade discount`,
+
+    goldenCatSpawnChanceBonus: (value) =>
+      `+${Math.round(value * 100)}% golden cat spawn chance`,
+
+    duplicateDustMultiplier: (value) =>
+      `+${Math.round((value - 1) * 100)}% dust from duplicate skins`,
+
+    generatorDiscount: (value) =>
+      `${Math.round(value * 100)}% generator discount`,
+
+    positiveBubbleChanceBonus: (value) =>
+      `+${Math.round(value * 100)}% positive bubble chance`,
+
+    bowlCpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% bowl CPS`,
+
+    toyCpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% toy CPS`,
+  };
+
+  for (const [key, value] of Object.entries(bonuses)) {
+    const formatter = bonusLabels[key];
+
+    if (formatter) {
+      descriptions.push(formatter(value));
+    }
+  }
+
+  return descriptions;
+}
+
+/* -------------------------------------------------------
+   Initialize Skins
+------------------------------------------------------- */
+
 export function initSkinsModal() {
   const skinsView = document.querySelector('[data-view="skins"]');
   const skinsList = document.getElementById("ownedSkinsList");
@@ -49,6 +97,10 @@ export function initSkinsModal() {
   renderSkins(skinsList);
 }
 
+/* -------------------------------------------------------
+   Render Skins
+------------------------------------------------------- */
+
 function renderSkins(container) {
   container.replaceChildren();
 
@@ -61,6 +113,7 @@ function renderSkins(container) {
   if (entries.length === 0) {
     const message = document.createElement("p");
     message.classList.add("no-owned-skins");
+
     message.textContent =
       selectedRarity === "all"
         ? "No skins found."
@@ -83,9 +136,24 @@ function renderSkins(container) {
     const isOwned = ownedSkins.includes(skinId);
     const isEquipped = equippedSkin === skinId;
 
+    const bonusDescriptions = getBonusDescriptions(skin.bonuses);
+    const hasBonuses = bonusDescriptions.length > 0;
+
+    /* Card */
+
     const card = document.createElement("div");
     card.classList.add("owned-skin-card");
     card.classList.toggle("equipped", isEquipped);
+
+    const cardInner = document.createElement("div");
+    cardInner.classList.add("owned-skin-card-inner");
+
+    /* ---------------------------------------------------
+       FRONT OF CARD
+    --------------------------------------------------- */
+
+    const front = document.createElement("div");
+    front.classList.add("owned-skin-front");
 
     const previewSection = document.createElement("div");
     previewSection.classList.add(
@@ -112,6 +180,30 @@ function renderSkins(container) {
 
     previewSection.append(preview, rarity);
 
+    /* Bonus information button */
+
+    if (hasBonuses) {
+      const bonusButton = document.createElement("button");
+
+      bonusButton.type = "button";
+      bonusButton.classList.add("skin-bonus-button");
+      bonusButton.textContent = "i";
+      bonusButton.setAttribute("aria-label", `Show ${skinName} bonuses`);
+      bonusButton.setAttribute("aria-expanded", "false");
+
+      bonusButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        const isFlipped = card.classList.toggle("is-flipped");
+
+        bonusButton.setAttribute("aria-expanded", String(isFlipped));
+      });
+
+      previewSection.appendChild(bonusButton);
+    }
+
+    /* Skin information */
+
     const infoSection = document.createElement("div");
     infoSection.classList.add("owned-skin-info");
 
@@ -134,9 +226,17 @@ function renderSkins(container) {
 
     infoTop.append(name, status);
 
+    /* Equip button */
+
     const equipButton = document.createElement("button");
+
     equipButton.type = "button";
-    equipButton.classList.add("btn", "btn-block", "btn-status", "equip-skin-btn");
+    equipButton.classList.add(
+      "btn",
+      "btn-block",
+      "btn-status",
+      "equip-skin-btn",
+    );
 
     if (!isOwned) {
       equipButton.textContent = "Locked";
@@ -152,7 +252,67 @@ function renderSkins(container) {
     }
 
     infoSection.append(infoTop, equipButton);
-    card.append(previewSection, infoSection);
+
+    front.append(previewSection, infoSection);
+
+    /* ---------------------------------------------------
+       BACK OF CARD
+    --------------------------------------------------- */
+
+    let back = null;
+
+    if (hasBonuses) {
+      back = document.createElement("div");
+      back.classList.add("owned-skin-back", `rarity-${skin.rarity}`);
+
+      const backHeader = document.createElement("div");
+      backHeader.classList.add("owned-skin-back-header");
+
+      const backTitle = document.createElement("h3");
+      backTitle.classList.add("owned-skin-back-title");
+      backTitle.textContent = "Skin Bonuses";
+
+      const backButton = document.createElement("button");
+      backButton.type = "button";
+      backButton.classList.add("skin-bonus-back-button");
+      backButton.textContent = "↩";
+      backButton.setAttribute("aria-label", "Return to skin preview");
+
+      backButton.addEventListener("click", () => {
+        card.classList.remove("is-flipped");
+      });
+
+      backHeader.append(backTitle, backButton);
+
+      const bonusSkinName = document.createElement("p");
+      bonusSkinName.classList.add("owned-skin-back-name");
+      bonusSkinName.textContent = skinName;
+
+      const bonusList = document.createElement("ul");
+      bonusList.classList.add("owned-skin-bonus-list");
+
+      bonusDescriptions.forEach((description) => {
+        const bonusItem = document.createElement("li");
+        bonusItem.textContent = description;
+        bonusList.appendChild(bonusItem);
+      });
+
+      back.append(backHeader, bonusSkinName, bonusList);
+    }
+
+    /* ---------------------------------------------------
+       Assemble Card
+    --------------------------------------------------- */
+
+    cardInner.appendChild(front);
+
+    if (back) {
+      cardInner.appendChild(back);
+    }
+
+    card.appendChild(cardInner);
+
+    /* Equip event */
 
     equipButton.addEventListener("click", (event) => {
       event.stopPropagation();
