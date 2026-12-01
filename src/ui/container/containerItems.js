@@ -1,59 +1,124 @@
 import { state } from "../../core/state.js";
 import { assetUrl } from "../../config/paths.js";
+import { CONTAINER_SKINS } from "../../config/containerSkins.js";
 
 const ITEMS = {
-  bed: {
+  beds: {
     className: "container-bed",
-    image: assetUrl("/skins/containerBed/bed.png"),
-    alt: "",
+    generator: "bed",
   },
 
-  bowl: {
+  bowls: {
     className: "container-bowl",
-    frames: [
-      assetUrl("/skins/containerBowl/frame1.png"),
-      assetUrl("/skins/containerBowl/frame2.png"),
-      assetUrl("/skins/containerBowl/frame3.png"),
-    ],
+    generator: "bowl",
     frameDuration: 500,
   },
 
-  toy: {
+  toys: {
     className: "container-toy",
-    frames: [
-      assetUrl("/skins/containerToy/frame1.png"),
-      assetUrl("/skins/containerToy/frame2.png"),
-      assetUrl("/skins/containerToy/frame3.png"),
-      assetUrl("/skins/containerToy/frame4.png"),
-      assetUrl("/skins/containerToy/frame5.png"),
-    ],
+    generator: "toy",
     frameDuration: 100,
     speed: 70,
   },
 };
 
-function getContainer() {
-  const container = document.querySelector(".cat-container");
+let container = null;
+let animationFrameId = null;
 
-  if (!container) {
+const animations = {
+  bowls: {
+    frames: [],
+    frameIndex: 0,
+    frameElapsed: 0,
+  },
+
+  toys: {
+    frames: [],
+    frameIndex: 0,
+    frameElapsed: 0,
+    x: 0,
+    velocity: ITEMS.toys.speed,
+  },
+};
+
+let previousTime = 0;
+
+/* -------------------------------------------------------
+CONTAINER
+------------------------------------------------------- */
+
+function getContainer() {
+  const element = document.querySelector(".cat-container");
+
+  if (!element) {
     console.warn("Container items: .cat-container not found.");
     return null;
   }
 
-  return container;
+  return element;
 }
 
-function createImage(container, config) {
-  if (container.querySelector(`.${config.className}`)) {
-    return null;
+/* -------------------------------------------------------
+SKIN HELPERS
+------------------------------------------------------- */
+
+function getDefaultSkin(category) {
+  const skins = CONTAINER_SKINS[category];
+
+  return (
+    Object.entries(skins).find(([, skin]) => skin.default)?.[0] ??
+    Object.keys(skins)[0]
+  );
+}
+
+function getEquippedSkin(category) {
+  const skins = CONTAINER_SKINS[category];
+  const equippedId = state.containerSkins?.[category];
+
+  if (equippedId && skins[equippedId]) {
+    return equippedId;
   }
 
-  const image = document.createElement("img");
+  return getDefaultSkin(category);
+}
 
-  image.className = config.className;
-  image.alt = config.alt ?? "";
+function getSkinFrames(skin) {
+  if (Array.isArray(skin.frames) && skin.frames.length > 0) {
+    return skin.frames.map((frame) => assetUrl(frame));
+  }
+
+  if (skin.image) {
+    return [assetUrl(skin.image)];
+  }
+
+  return [];
+}
+
+/* -------------------------------------------------------
+IMAGE HELPERS
+------------------------------------------------------- */
+
+function getImage(className) {
+  return container.querySelector(`.${className}`);
+}
+
+function createImage(className) {
+  let image = getImage(className);
+
+  if (image) {
+    return image;
+  }
+
+  image = document.createElement("img");
+
+  image.className = className;
+  image.alt = "";
   image.draggable = false;
   image.setAttribute("aria-hidden", "true");
+
+  image.addEventListener("error", () => {
+    console.error("Container item image failed to load:", image.src);
+  });
 
   container.appendChild(image);
 
@@ -67,152 +132,203 @@ function preloadFrames(frames) {
   });
 }
 
-function initBed(container) {
+/* -------------------------------------------------------
+BED
+------------------------------------------------------- */
+
+function updateBed() {
   if ((Number(state.generators?.bed) || 0) < 1) {
     return;
   }
 
-  const config = ITEMS.bed;
-  const bed = createImage(container, config);
+  const skinId = getEquippedSkin("beds");
+  const skin = CONTAINER_SKINS.beds[skinId];
 
-  if (!bed) {
+  if (!skin) return;
+
+  const bed = createImage(ITEMS.beds.className);
+
+  if (bed.dataset.skinId === skinId) {
     return;
   }
 
-  bed.src = config.image;
-
-  bed.addEventListener("error", () => {
-    console.error("Container bed image failed to load:", bed.src);
-    bed.remove();
-  });
+  bed.dataset.skinId = skinId;
+  bed.src = assetUrl(skin.image);
 }
 
-function animateFrames(image, frames, frameDuration, onUpdate) {
-  let frameIndex = 0;
-  let frameElapsed = 0;
-  let previousTime = 0;
-  let animationFrameId = null;
+/* -------------------------------------------------------
+BOWL
+------------------------------------------------------- */
 
-  function stopAnimation() {
-    if (animationFrameId !== null) {
-      cancelAnimationFrame(animationFrameId);
-      animationFrameId = null;
-    }
-  }
-
-  function animate(time) {
-    if (!image.isConnected) {
-      stopAnimation();
-      return;
-    }
-
-    if (previousTime === 0) {
-      previousTime = time;
-    }
-
-    const delta = Math.min((time - previousTime) / 1000, 0.05);
-    previousTime = time;
-
-    frameElapsed += delta * 1000;
-
-    if (frameElapsed >= frameDuration) {
-      frameElapsed %= frameDuration;
-      frameIndex = (frameIndex + 1) % frames.length;
-      image.src = frames[frameIndex];
-    }
-
-    if (typeof onUpdate === "function") {
-      onUpdate(delta);
-    }
-
-    animationFrameId = requestAnimationFrame(animate);
-  }
-
-  image.addEventListener(
-    "load",
-    () => {
-      if (animationFrameId === null && image.isConnected) {
-        animationFrameId = requestAnimationFrame(animate);
-      }
-    },
-    { once: true },
-  );
-
-  image.addEventListener("error", () => {
-    console.error("Container item image failed to load:", image.src);
-    stopAnimation();
-    image.remove();
-  });
-}
-
-function initBowl(container) {
+function updateBowl() {
   if ((Number(state.generators?.bowl) || 0) < 1) {
     return;
   }
 
-  const config = ITEMS.bowl;
-  const bowl = createImage(container, config);
+  const skinId = getEquippedSkin("bowls");
+  const skin = CONTAINER_SKINS.bowls[skinId];
 
-  if (!bowl) {
+  if (!skin) return;
+
+  const bowl = createImage(ITEMS.bowls.className);
+
+  if (bowl.dataset.skinId === skinId) {
     return;
   }
 
-  bowl.src = config.frames[0];
+  const frames = getSkinFrames(skin);
 
-  preloadFrames(config.frames);
+  if (!frames.length) {
+    console.error("No bowl images found for:", skinId);
+    return;
+  }
 
-  animateFrames(bowl, config.frames, config.frameDuration);
+  bowl.dataset.skinId = skinId;
+
+  animations.bowls.frames = frames;
+  animations.bowls.frameIndex = 0;
+  animations.bowls.frameElapsed = 0;
+
+  bowl.src = frames[0];
+
+  preloadFrames(frames);
 }
 
-function initToy(container) {
+/* -------------------------------------------------------
+TOY
+------------------------------------------------------- */
+
+function updateToy() {
   if ((Number(state.generators?.toy) || 0) < 1) {
     return;
   }
 
-  const config = ITEMS.toy;
-  const toy = createImage(container, config);
+  const skinId = getEquippedSkin("toys");
+  const skin = CONTAINER_SKINS.toys[skinId];
 
-  if (!toy) {
+  if (!skin) return;
+
+  const toy = createImage(ITEMS.toys.className);
+
+  if (toy.dataset.skinId === skinId) {
     return;
   }
 
-  toy.src = config.frames[0];
+  const frames = getSkinFrames(skin);
 
-  let x = 0;
-  let velocity = config.speed;
+  if (!frames.length) {
+    console.error("No toy images found for:", skinId);
+    return;
+  }
 
-  preloadFrames(config.frames);
+  toy.dataset.skinId = skinId;
 
-  animateFrames(toy, config.frames, config.frameDuration, (delta) => {
+  animations.toys.frames = frames;
+  animations.toys.frameIndex = 0;
+  animations.toys.frameElapsed = 0;
+
+  toy.src = frames[0];
+
+  preloadFrames(frames);
+}
+
+/* -------------------------------------------------------
+ANIMATION
+------------------------------------------------------- */
+
+function animateFrames(animation, image, delta, frameDuration) {
+  if (!image || !image.isConnected || animation.frames.length <= 1) {
+    return;
+  }
+
+  animation.frameElapsed += delta * 1000;
+
+  if (animation.frameElapsed >= frameDuration) {
+    animation.frameElapsed %= frameDuration;
+
+    animation.frameIndex = (animation.frameIndex + 1) % animation.frames.length;
+
+    image.src = animation.frames[animation.frameIndex];
+  }
+}
+
+function animate(time) {
+  if (!container || !container.isConnected) {
+    animationFrameId = null;
+    return;
+  }
+
+  if (previousTime === 0) {
+    previousTime = time;
+  }
+
+  const delta = Math.min((time - previousTime) / 1000, 0.05);
+
+  previousTime = time;
+
+  /* Bowl animation */
+
+  const bowl = getImage(ITEMS.bowls.className);
+
+  animateFrames(animations.bowls, bowl, delta, ITEMS.bowls.frameDuration);
+
+  /* Toy animation */
+
+  const toy = getImage(ITEMS.toys.className);
+
+  if (toy && toy.isConnected) {
+    animateFrames(animations.toys, toy, delta, ITEMS.toys.frameDuration);
+
     const maxX = Math.max(0, container.clientWidth - toy.offsetWidth);
 
-    x = Math.min(x, maxX);
-    x += velocity * delta;
+    const toyAnimation = animations.toys;
 
-    if (x >= maxX) {
-      x = maxX;
-      velocity = -config.speed;
-    } else if (x <= 0) {
-      x = 0;
-      velocity = config.speed;
+    toyAnimation.x = Math.min(toyAnimation.x, maxX);
+
+    toyAnimation.x += toyAnimation.velocity * delta;
+
+    if (toyAnimation.x >= maxX) {
+      toyAnimation.x = maxX;
+      toyAnimation.velocity = -ITEMS.toys.speed;
+    } else if (toyAnimation.x <= 0) {
+      toyAnimation.x = 0;
+      toyAnimation.velocity = ITEMS.toys.speed;
     }
 
-    toy.style.left = `${x}px`;
+    toy.style.left = `${toyAnimation.x}px`;
+
     toy.style.top = `${Math.max(
       0,
       container.clientHeight - toy.offsetHeight,
     )}px`;
-  });
+  }
+
+  animationFrameId = requestAnimationFrame(animate);
+}
+
+/* -------------------------------------------------------
+PUBLIC FUNCTIONS
+------------------------------------------------------- */
+
+export function updateContainerItems() {
+  container = getContainer();
+
+  if (!container) return;
+
+  updateBed();
+  updateBowl();
+  updateToy();
+
+  const hasAnimatedItems =
+    (Number(state.generators?.bowl) || 0) >= 1 ||
+    (Number(state.generators?.toy) || 0) >= 1;
+
+  if (hasAnimatedItems && animationFrameId === null) {
+    previousTime = 0;
+    animationFrameId = requestAnimationFrame(animate);
+  }
 }
 
 export function initContainerItems() {
-  const container = getContainer();
-
-  if (!container) {
-    return;
-  }
-
-  initBed(container);
-  initBowl(container);
-  initToy(container);
+  updateContainerItems();
 }

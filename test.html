@@ -435,15 +435,11 @@
         <!-- SHOP -->
 
         <section data-view="shop" class="shop-page" hidden>
-          <!-- Header -->
           <header class="shop-head">
             <div class="shop-head-info">
-              <h2 class="shop-head-title">
-                A few things for your favorite cat.
-              </h2>
+              <h2 class="shop-head-title">Shop</h2>
               <p class="shop-head-subtitle">
-                Put your dust to good use. A stronger click, a cozier room, a
-                new surprise.
+                Customize your cat's home with new backgrounds and cozy items!
               </p>
             </div>
 
@@ -453,11 +449,50 @@
             </div>
           </header>
 
+          <!-- Shop tabs -->
+          <div class="shop-tabs skin-rarity-filters">
+            <button
+              type="button"
+              class="tab rarity-button active"
+              data-shop-tab="backgrounds"
+              aria-pressed="true"
+            >
+              Backgrounds
+            </button>
+
+            <button
+              type="button"
+              class="tab rarity-button"
+              data-shop-tab="beds"
+              aria-pressed="false"
+            >
+              Beds
+            </button>
+
+            <button
+              type="button"
+              class="tab rarity-button"
+              data-shop-tab="bowls"
+              aria-pressed="false"
+            >
+              Bowls
+            </button>
+
+            <button
+              type="button"
+              class="tab rarity-button"
+              data-shop-tab="toys"
+              aria-pressed="false"
+            >
+              Toys
+            </button>
+          </div>
+
           <!-- Backgrounds -->
-          <section class="shop-section">
+          <section class="shop-category" data-shop-category="backgrounds">
             <div class="shop-section-head">
               <div>
-                <h3 class="shop-section-title">A change of scenery</h3>
+                <h3 class="shop-section-title">Backgrounds</h3>
                 <p class="shop-section-description">
                   Give your cat a new place to relax!
                 </p>
@@ -466,8 +501,49 @@
 
             <div id="backgroundList" class="background-list"></div>
           </section>
-        </section>
 
+          <!-- Beds -->
+          <section class="shop-category" data-shop-category="beds" hidden>
+            <div class="shop-section-head">
+              <div>
+                <h3 class="shop-section-title">Cat Beds</h3>
+                <p class="shop-section-description">
+                  Find the perfect cozy spot for your cat.
+                </p>
+              </div>
+            </div>
+
+            <div id="bedList" class="shop-item-grid"></div>
+          </section>
+
+          <!-- Bowls -->
+          <section class="shop-category" data-shop-category="bowls" hidden>
+            <div class="shop-section-head">
+              <div>
+                <h3 class="shop-section-title">Food Bowls</h3>
+                <p class="shop-section-description">
+                  Give your cat a stylish place to eat.
+                </p>
+              </div>
+            </div>
+
+            <div id="bowlList" class="shop-item-grid"></div>
+          </section>
+
+          <!-- Toys -->
+          <section class="shop-category" data-shop-category="toys" hidden>
+            <div class="shop-section-head">
+              <div>
+                <h3 class="shop-section-title">Cat Toys</h3>
+                <p class="shop-section-description">
+                  Get something fun for your cat to play with.
+                </p>
+              </div>
+            </div>
+
+            <div id="toyList" class="shop-item-grid"></div>
+          </section>
+        </section>
         <!-- SKILL TREE -->
 
         <section data-view="skilltree" hidden></section>
