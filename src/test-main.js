@@ -29,7 +29,10 @@ import {
   renderAchievements,
 } from "./ui/achievements/achievementsList.js";
 import { initDailyPage } from "./ui/daily/dailyRewards.js";
+import { initLootboxFlow } from "./loot/lootboxFlow.js";
+import { initBoxPoolList } from "./ui/boxpoollist.js";
 import { initShop } from "./ui/shop.js";
+import { claimReward } from "./loot/lootBox.js";
 
 function renderAll() {
   renderHeader();
@@ -42,10 +45,12 @@ function renderAll() {
 }
 
 load();
+if (state.pendingReward) claimReward();
 const offlineGained = applyOfflineGains();
 initOfflineModal(offlineGained);
 updateEnergy();
 renderAll();
+initLootboxFlow(renderAll);
 initContainerItems();
 applyEquippedSkin();
 initEquipSkin(renderAll);
@@ -56,6 +61,7 @@ initCatAnimation();
 initGenerators(renderAll);
 initClick(renderAll);
 initSkinsModal(renderAll);
+initBoxPoolList();
 initAchievementsPage();
 initBubbleEvents(() => {
   renderAll();
