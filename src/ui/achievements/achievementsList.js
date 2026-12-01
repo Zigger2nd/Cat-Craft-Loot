@@ -73,7 +73,7 @@ export function renderAchievements() {
   const total = ACHIEVEMENTS.length;
   const counts = { all: total, progress: total - doneCount, done: doneCount };
 
-  document.querySelectorAll(".achievements-tabs .ach-tab").forEach((tab) => {
+  document.querySelectorAll(".ach-tab").forEach((tab) => {
     tab.classList.toggle("active", tab.dataset.filter === currentFilter);
     tab.querySelector(".ach-tab-count").textContent =
       counts[tab.dataset.filter];

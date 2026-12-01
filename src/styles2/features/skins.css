@@ -383,6 +383,17 @@
   font-weight: 700;
 }
 
+/* "i" disappears as soon as the card starts flipping */
+.owned-skin-card.is-flipped .skin-bonus-button {
+  visibility: hidden;
+}
+
+/* only the visible side can be clicked */
+.owned-skin-card.is-flipped .owned-skin-front,
+.owned-skin-card:not(.is-flipped) .owned-skin-back {
+  pointer-events: none;
+}
+
 /* ---------- Back-side rarity colours ---------- */
 
 .owned-skin-back.rarity-rare {
