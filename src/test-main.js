@@ -23,6 +23,7 @@ import { initUfoEvent, triggerUfoEvent } from "./events/ufoEvent.js";
 import { initGoldenCoinEvent } from "./events/goldenCoinEvent.js";
 import { initSkinsModal } from "./ui/skins/skinsModal.js";
 import { initSecretCatsPage } from "./ui/secrets/secretCollection.js";
+import { initSecretPuzzle } from "./ui/secrets/secretCats.js";
 import { initIntroductionPage } from "./ui/introduction.js";
 import { initAdModal } from "./ui/adModal.js";
 import {
@@ -38,6 +39,7 @@ import {
   initSkillTree,
   renderSkillTree,
 } from "./ui/skillTree/skillTreeList.js";
+import { initPromo, renderPromo } from "./ui/promo.js";
 
 function renderAll() {
   renderHeader();
@@ -48,6 +50,7 @@ function renderAll() {
   renderDailyBanner();
   renderAchievements();
   renderSkillTree();
+  renderPromo();
 }
 
 load();
@@ -81,7 +84,8 @@ initIntroductionPage();
 initDailyPage();
 initShop(renderAll);
 initSkillTree(renderAll);
-
+initSecretPuzzle({ render: renderAll, notifyAchievements });
+initPromo(renderAll);
 startGameLoop({ render: renderAll, notifyAchievements });
 initRouter();
 if (import.meta.env.DEV) {
@@ -91,11 +95,11 @@ if (import.meta.env.DEV) {
 }
 
 // ############################Save Changes##################################
-/* document.addEventListener("visibilitychange", () => {
+document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") {
     save();
   }
 });
 
 window.addEventListener("pagehide", save);
-window.addEventListener("beforeunload", save); */
+window.addEventListener("beforeunload", save);

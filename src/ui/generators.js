@@ -11,6 +11,7 @@ import {
 import { assetUrl } from "../config/paths.js";
 import { save } from "../storage/save.js";
 import { initContainerItems } from "./container/containerItems.js";
+import { formatNumber } from "../utils/format.js";
 
 const list = document.getElementById("generatorList");
 const tpl = document.getElementById("generatorCardTpl");
@@ -90,16 +91,16 @@ export function renderGenerators() {
     if (id === "click") {
       level = state.clickLevel;
       cost = getClickCost();
-      effectText = `+${getClickPower().toLocaleString("en-US", { maximumFractionDigits: 1 })} treats / click`;
+      effectText = `+${formatNumber(getClickPower())} treats / click`;
     } else {
       level = state.generators[id] ?? 0;
       cost = getGeneratorCost(id);
       const totalCps = level * getGeneratorCps(id);
-      effectText = `+${totalCps.toLocaleString("en-US", { maximumFractionDigits: 1 })} treats / sec`;
+      effectText = `+${formatNumber(totalCps)} treats / sec`;
     }
 
     card.querySelector(".gen-level").textContent = `LV. ${level}`;
-    card.querySelector(".gen-cost").textContent = cost.toLocaleString("en-US");
+    card.querySelector(".gen-cost").textContent = formatNumber(cost);
     card.querySelector(".gen-cps").textContent = effectText;
     card.querySelector(".gen-buy").disabled = state.treats < cost;
   }

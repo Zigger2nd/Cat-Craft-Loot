@@ -1,6 +1,7 @@
 import { state } from "../../core/state.js";
 import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
+import { formatNumber } from "../../utils/format.js";
 
 const HINT_COST = 25;
 
@@ -10,6 +11,7 @@ const SECRET_HINTS = {
 
   alienCat:
     "When the forest lights up at night, something mysterious might appear in the sky.",
+  oxyCat: "When moment comes, u need to be ready",
 };
 
 export function initSecretCatsPage(options = {}) {
@@ -225,6 +227,15 @@ function getSecretProgress(skinId) {
     };
   }
 
+  if (skinId === "oxyCat") {
+    const owned = state.ownedSkins.includes("oxyCat");
+
+    return {
+      current: owned ? 2 : hasSkill("secretEvent") ? 1 : 0,
+      total: 2,
+    };
+  }
+
   return {
     current: 0,
     total: 1,
@@ -273,7 +284,7 @@ function updateDustCount() {
   const dustElement = document.getElementById("secretDustCount");
 
   if (dustElement) {
-    dustElement.textContent = Math.floor(state.dust ?? 0);
+    dustElement.textContent = formatNumber(Math.floor(state.dust ?? 0));
   }
 }
 

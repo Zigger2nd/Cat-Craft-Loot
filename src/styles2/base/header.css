@@ -99,6 +99,11 @@
   width: 42px;
   height: 42px;
 }
+.resource--PP .resource-icon {
+  background-image: url("/skillTree/PP.png");
+  width: 42px;
+  height: 42px;
+}
 .logo {
   display: flex;
   align-items: center;

@@ -3,6 +3,7 @@ import { state } from "../../core/state.js";
 import { assetUrl } from "../../config/paths.js";
 import { getStat } from "../../core/achievements.js";
 import { onViewShow } from "../router.js";
+import { formatNumber } from "../../utils/format.js";
 
 const list = document.getElementById("achievementsList");
 const tpl = document.getElementById("achievementCardTpl");
@@ -62,7 +63,7 @@ export function renderAchievements() {
     card.querySelector(".ach-fill").style.width =
       `${(current / a.target) * 100}%`;
     card.querySelector(".ach-progress-text").textContent =
-      `${current.toLocaleString("en-US")} / ${a.target.toLocaleString("en-US")} ${a.unit ?? ""}`;
+      `${formatNumber(current)} / ${formatNumber(a.target)} ${a.unit ?? ""}`;
 
     card.hidden =
       (currentFilter === "done" && !done) ||

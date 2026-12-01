@@ -150,9 +150,9 @@
 .skill-node-cost::before,
 .skill-detail-cost::before {
   content: "";
-  width: 16px;
-  height: 16px;
-  background: url("/skins/dust.png") center / contain no-repeat;
+  width: 18px;
+  height: 18px;
+  background: url("/skillTree/PP.png") center / contain no-repeat;
   image-rendering: pixelated;
 }
 
@@ -254,12 +254,12 @@
 .skill-detail-cost {
   gap: 8px;
   margin: 0;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .skill-detail-cost::before {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Detail card colour follows the state */
@@ -294,6 +294,18 @@
   margin: auto 0 0; /* pushed to the bottom of the panel */
   font-family: var(--font-mono);
   font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.rewind-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.rewind-next {
+  font-size: 12px;
   color: var(--color-text-muted);
 }
 
