@@ -16,13 +16,25 @@ section[data-view="home"] {
 }
 
 .scene {
+  /* Scene dimensions */
+  --scene-min-height: 320px;
+
+  /* Background adjustments */
+  --scene-background-size: 100% 100%;
+  --scene-background-x: center;
+  --scene-background-y: center;
+
   display: grid;
   place-items: center;
   position: relative;
-  min-height: 320px;
-  background-size: cover;
-  background-position: center;
+
+  min-height: var(--scene-min-height);
+
   background-image: url("/skins/background/bluebell_carpet.png");
+  background-size: var(--scene-background-size);
+  background-position: var(--scene-background-x) var(--scene-background-y);
+  background-repeat: no-repeat;
+
   border-radius: var(--radius-md);
   overflow: hidden;
 }

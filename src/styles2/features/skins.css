@@ -18,7 +18,6 @@
 
 /* ---------- Card grid ---------- */
 
-/* Same rule as the achievements grid: equal columns that share the width */
 .owned-skins-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -38,23 +37,29 @@
   }
 }
 
-/* "No skins found." */
+/* ---------- No skins found ---------- */
+
 .no-owned-skins {
   grid-column: 1 / -1;
   margin: 0;
   color: var(--color-text-muted);
 }
 
-/* ---------- Skin card ---------- */
+/* ========================================
+   SKIN CARD
+======================================== */
 
 .owned-skin-card {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
+  min-width: 0;
+  perspective: 1000px;
+
   background: var(--color-bg);
   border: 1.5px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
+
   transition:
     transform 0.2s ease,
     border-color 0.2s ease;
@@ -62,49 +67,99 @@
 
 .owned-skin-card:hover {
   border-color: var(--color-accent-border);
-  transform: translateY(-2px);
 }
 
 .owned-skin-card.equipped {
   border: 2px solid var(--color-accent);
 }
 
-/* Top half: coloured by rarity */
+/* ---------- Flip container ---------- */
+
+.owned-skin-card-inner {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.owned-skin-card.is-flipped .owned-skin-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Both sides occupy the same grid cell */
+
+.owned-skin-front,
+.owned-skin-back {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  border-radius: var(--radius-lg);
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* ========================================
+   FRONT SIDE
+======================================== */
+
+.owned-skin-front {
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+/* ---------- Preview section ---------- */
 
 .owned-skin-preview-section {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+
   height: 210px;
+  flex-shrink: 0;
+
   background: var(--rarity-color, var(--color-track));
 }
 
-/* Scoped to the skins card on purpose: the loot box reel and the
-   skin reward popup also put rarity-* classes on their elements. */
+/* Rarity backgrounds */
+
 .owned-skin-preview-section.rarity-common {
   --rarity-color: var(--rarity-common);
 }
+
 .owned-skin-preview-section.rarity-rare {
   --rarity-color: var(--rarity-rare);
 }
+
 .owned-skin-preview-section.rarity-epic {
   --rarity-color: var(--rarity-epic);
 }
+
 .owned-skin-preview-section.rarity-legendary {
   --rarity-color: var(--rarity-legendary);
 }
+
 .owned-skin-preview-section.rarity-secret {
   --rarity-color: var(--rarity-secret);
 }
 
-/* The cat sprite sheet: one frame fills the box (see catAnimation.js) */
+/* ---------- Cat preview ---------- */
+
 .owned-skin-preview {
   width: 192px;
   height: 192px;
+
   background-repeat: no-repeat;
   background-position: 0 0;
   background-size: 300% 400%;
+
   image-rendering: pixelated;
 }
 
@@ -112,21 +167,70 @@
   filter: brightness(0);
 }
 
+/* ---------- Rarity label ---------- */
+
 .owned-skin-rarity {
   position: absolute;
   top: 10px;
   left: 10px;
+
   font-size: 12px;
   font-weight: 700;
   color: var(--color-text);
 }
 
-/* Bottom half: name, status, equip button */
+/* ========================================
+   BONUS INFO BUTTON
+======================================== */
+
+.skin-bonus-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  border: 1px solid rgba(75, 56, 54, 0.2);
+  border-radius: 50%;
+
+  background: var(--color-bg);
+  color: var(--color-text);
+
+  font-size: 17px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.skin-bonus-button:hover {
+  background: var(--color-surface);
+  transform: scale(1.08);
+}
+
+.skin-bonus-button:active {
+  transform: scale(0.95);
+}
+
+/* ========================================
+   SKIN INFORMATION
+======================================== */
 
 .owned-skin-info {
   display: flex;
   flex-direction: column;
   gap: 10px;
+
   padding: 12px 14px 14px;
 }
 
@@ -140,8 +244,10 @@
 .owned-skin-name {
   margin: 0;
   min-width: 0;
+
   font-size: 20px;
   font-weight: 700;
+
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -162,4 +268,143 @@
   color: var(--color-accent);
 }
 
-/* Equip button: shared .btn .btn-block .btn-status + variant (skinsModal.js) */
+/* Equip button:
+   Shared .btn .btn-block .btn-status + variant (skinsModal.js) */
+
+/* ========================================
+   BACK SIDE - SKIN BONUSES
+======================================== */
+
+.owned-skin-back {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 18px;
+
+  background: var(--color-bg);
+  transform: rotateY(180deg);
+}
+
+/* ---------- Back header ---------- */
+
+.owned-skin-back-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.owned-skin-back-title {
+  margin: 0;
+
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ---------- Return button ---------- */
+
+.skin-bonus-return {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 0;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: 20px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.skin-bonus-return:hover {
+  background: var(--color-track);
+  transform: translateX(-2px);
+}
+
+/* ---------- Skin name ---------- */
+
+.owned-skin-back-name {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ---------- Bonus descriptions ---------- */
+
+.owned-skin-bonus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.owned-skin-bonus-list li {
+  position: relative;
+
+  padding: 10px 12px 10px 30px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.owned-skin-bonus-list li::before {
+  content: "✦";
+
+  position: absolute;
+  left: 11px;
+  top: 10px;
+
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* ---------- Back-side rarity colours ---------- */
+
+.owned-skin-back.rarity-rare {
+  background: var(--rarity-rare);
+}
+
+.owned-skin-back.rarity-epic {
+  background: var(--rarity-epic);
+}
+
+.owned-skin-back.rarity-legendary {
+  background: var(--rarity-legendary);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .owned-skin-card-inner,
+  .skin-bonus-button,
+  .skin-bonus-return {
+    transition: none;
+  }
+}
