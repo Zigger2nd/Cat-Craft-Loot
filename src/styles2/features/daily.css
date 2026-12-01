@@ -17,7 +17,7 @@
   padding: 5px 9px;
   background: var(--color-accent-passive);
   border-radius: var(--radius-sm);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   line-height: 12px;
   letter-spacing: 0.4px;
@@ -50,7 +50,7 @@
   padding: 5px 9px;
   background: var(--color-accent-daily);
   border-radius: var(--radius-sm);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 12px;
   letter-spacing: 0.4px;
@@ -60,7 +60,7 @@
 .daily-feature-title {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 31px;
+  font-size: 36px;
   font-weight: 700;
   line-height: 125%;
   letter-spacing: -1.1px;
@@ -69,7 +69,7 @@
 .daily-feature-description {
   max-width: 480px;
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 150%;
   color: var(--color-text-muted);
 }
@@ -104,7 +104,7 @@
   top: 14px;
   left: 16px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: var(--color-accent);
@@ -184,7 +184,7 @@
 .daily-sequence-heading h2 {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 130%;
   letter-spacing: -0.6px;
@@ -192,7 +192,7 @@
 
 .daily-sequence-heading p {
   margin: 0;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 150%;
   color: var(--color-text-muted);
 }
@@ -206,15 +206,15 @@
 }
 
 .daily-progress-count {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--color-text-muted);
 }
 
 /* Shared .progress-track / .progress-fill (components/progress.css);
    here only the size and colour. Fill width is set by JS. */
 .daily-progress-track {
-  width: 126px;
-  height: 6px;
+  width: 160px;
+  height: 8px;
 }
 
 .daily-progress-fill {
@@ -257,7 +257,7 @@
 
 .daily-card-day {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 18px;
   color: var(--color-text-muted);
@@ -332,6 +332,10 @@
 /* Future: default look, status without background */
 .daily-reward-card.is-future .daily-card-status {
   background: transparent;
+}
+
+.daily-claim-button {
+  font-size: 16px;
 }
 
 /* ---------- Narrow screens ---------- */

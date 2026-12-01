@@ -2,6 +2,9 @@ export const state = {
   version: 1,
   treats: 0,
   dust: 0,
+  prestige: 0,
+  prestigeEarned: 0,
+  rewinds: 0,
   energy: 10,
   clickLevel: 0,
   generators: { toy: 0, bowl: 0, bed: 0 },
@@ -24,4 +27,5 @@ export const state = {
   foundSecretCats: [],
   secretPuzzleCompleted: false,
   secretHints: {},
+  redeemedCodes: [],
 };

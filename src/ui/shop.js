@@ -5,6 +5,7 @@ import { updateContainerItems } from "./container/containerItems.js";
 import { CONTAINER_SKINS } from "../config/containerSkins.js";
 import { assetUrl } from "../config/paths.js";
 import { triggerUfoEvent } from "../events/ufoEvent.js";
+import { formatNumber } from "../utils/format.js";
 
 export function initShop(onChange) {
   const shopPage = document.querySelector('[data-view="shop"]');
@@ -338,7 +339,7 @@ export function initShop(onChange) {
   ------------------------------------------------------- */
 
   function renderShop() {
-    shopDustCount.textContent = Math.floor(state.dust);
+    shopDustCount.textContent = formatNumber(Math.floor(state.dust));
 
     renderBackgrounds();
 

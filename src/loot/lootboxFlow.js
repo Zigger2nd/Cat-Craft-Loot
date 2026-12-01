@@ -9,6 +9,8 @@ import { SKINS } from "../config/skins.js";
 import { showSkinReward } from "../ui/skins/skinReward.js";
 import { assetUrl } from "../config/paths.js";
 import { notifyAchievements } from "../core/achievements.js";
+import { state } from "../core/state.js";
+import { LOOTBOX } from "../config/balance.js";
 
 const lootboxSound = new Audio(assetUrl("/sounds/lootbox.mp3"));
 lootboxSound.volume = 0.5;
@@ -18,13 +20,18 @@ export function initLootboxFlow(render) {
   const openBoxBtn = document.getElementById("openBoxBtn");
   const closeBtn = document.getElementById("lootboxCloseBtn");
   const lootResult = document.getElementById("lootResult");
+  const againBtn = document.getElementById("lootboxAgainBtn");
 
-  if (!dialog || !openBoxBtn || !closeBtn || !lootResult) return;
+  if (!dialog || !openBoxBtn || !closeBtn || !lootResult || !againBtn) return;
 
   let isSpinning = false;
   let spinTimer = null;
 
-  openBoxBtn.addEventListener("click", () => {
+  // Both "Open box" and "One more time" start a spin
+  openBoxBtn.addEventListener("click", startSpin);
+  againBtn.addEventListener("click", startSpin);
+
+  function startSpin() {
     if (isSpinning) {
       return;
     }
@@ -37,7 +44,10 @@ export function initLootboxFlow(render) {
     save();
     render();
     lootResult.textContent = "";
-    dialog.showModal();
+    againBtn.hidden = true;
+    // "One more time" spins again inside the already open dialog;
+    // showModal() on an open dialog throws InvalidStateError
+    if (!dialog.open) dialog.showModal();
     renderReel(buildReelIds(res.id));
 
     isSpinning = true;
@@ -52,7 +62,7 @@ export function initLootboxFlow(render) {
     spinReel();
 
     spinTimer = setTimeout(finishSpin, 5200);
-  });
+  }
 
   function finishSpin() {
     if (!isSpinning) {
@@ -78,7 +88,15 @@ export function initLootboxFlow(render) {
         ? `${skin.name} (${skin.rarity}): duplicate, +${result.dust} dust`
         : `New skin: ${skin.name} (${skin.rarity})!`;
 
-      if (!result.duplicate) {
+      if (result.duplicate) {
+        const canAfford = state.energy >= LOOTBOX.energyCost;
+
+        againBtn.hidden = false;
+        againBtn.disabled = !canAfford;
+        againBtn.textContent = canAfford
+          ? `One more time · ${LOOTBOX.energyCost} energy`
+          : "Not enough energy";
+      } else {
         lootboxSound.currentTime = 0;
         lootboxSound.play().catch((error) => {
           console.warn("Could not play lootbox sound:", error);

@@ -16,6 +16,12 @@
   </head>
 
   <body>
+    <!-- SECRET CATS: hidden at the screen edges (visible on every page) -->
+    <img class="hidden-secret-cat" data-cat-id="secret_1" alt="Secret Cat" />
+    <img class="hidden-secret-cat" data-cat-id="secret_2" alt="Secret Cat" />
+    <img class="hidden-secret-cat" data-cat-id="secret_3" alt="Secret Cat" />
+    <img class="hidden-secret-cat" data-cat-id="secret_4" alt="Secret Cat" />
+
     <!-- ==================== HEADER ==================== -->
 
     <header class="game-header">
@@ -43,6 +49,15 @@
           <div class="resource-info">
             <span class="resource-label">Dust</span>
             <span class="resource-value dust-count">1000</span>
+          </div>
+        </div>
+
+        <div class="resource resource--PP">
+          <div class="resource-icon"></div>
+
+          <div class="resource-info">
+            <span class="resource-label">PP</span>
+            <span class="resource-value prestige-count">0</span>
           </div>
         </div>
 
@@ -133,7 +148,7 @@
             <p class="collection-hint">One cozy collection, growing.</p>
           </div>
 
-          <p class="sidebar-version">CAT CRAFT &amp; LOOT · v1.0</p>
+          <p class="sidebar-version">CAT CRAFT &amp; LOOT · v2.0</p>
         </div>
       </aside>
 
@@ -161,6 +176,11 @@
           <div class="home-main">
             <div class="scene cat-container">
               <div class="sprite" id="clickBtn"></div>
+              <img
+                class="hidden-secret-cat"
+                data-cat-id="secret_5"
+                alt="Secret Cat"
+              />
             </div>
 
             <div class="home-side">
@@ -236,6 +256,11 @@
           <!-- GENERATORS -->
 
           <section class="home-generators">
+            <img
+              class="hidden-secret-cat"
+              data-cat-id="secret_6"
+              alt="Secret Cat"
+            />
             <header class="home-section-head">
               <h2>A little help from your favorites</h2>
             </header>
@@ -268,6 +293,19 @@
               <p class="page-subtitle">
                 A little world of cats, each with their own story.
               </p>
+            </div>
+            <div class="promo-box" hidden>
+              <form id="promoForm" class="promo-form">
+                <input
+                  id="promoInput"
+                  class="promo-input"
+                  type="text"
+                  placeholder="Enter code"
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-primary">Redeem</button>
+              </form>
+              <p id="promoMessage" class="promo-message"></p>
             </div>
           </header>
 
@@ -343,7 +381,7 @@
           </header>
 
           <div class="secrets-discovery-panel">
-            <div class="secrets-discovery-icon">📖</div>
+            <div class="secrets-discovery-icon"></div>
 
             <div class="secrets-discovery-info">
               <h2>Your little book of almost-found cats</h2>
@@ -399,6 +437,11 @@
           </header>
           <div class="box-main">
             <div class="box-stage">
+              <img
+                class="hidden-secret-cat"
+                data-cat-id="secret_7"
+                alt="Secret Cat"
+              />
               <div class="box-text-border">
                 <p class="box-stage-text">Your next little surprise</p>
               </div>
@@ -493,6 +536,11 @@
 
           <!-- Backgrounds -->
           <section class="shop-category" data-shop-category="backgrounds">
+            <img
+              class="hidden-secret-cat"
+              data-cat-id="secret_8"
+              alt="Secret Cat"
+            />
             <div class="shop-section-head">
               <div>
                 <h3 class="shop-section-title">Backgrounds</h3>
@@ -555,9 +603,17 @@
               <h1 class="page-title">Skill Tree</h1>
 
               <p class="page-subtitle">
-                A little dust, a little pawgress. Grow your cat’s potential, one
+                A little PP, a little pawgress. Grow your cat's potential, one
                 skill at a time.
               </p>
+            </div>
+            <div class="rewind-box">
+              <button type="button" id="rewindBtn" class="btn btn-secondary">
+                Rewind +<span id="prestigeGain">0</span>
+              </button>
+              <span class="rewind-next"
+                >Next PP in <span id="prestigeNext">0</span> treats</span
+              >
             </div>
           </header>
           <div class="skill-board">
@@ -635,7 +691,7 @@
 
             <div class="ach-banner-progress">
               <div class="stat-row">
-                <span>Your achievement collection</span>
+                <span class="stat-value">Your achievement collection</span>
                 <span class="stat-value ach-count">0 / 0</span>
               </div>
 
@@ -667,6 +723,11 @@
           <!-- ACHIEVEMENT CARDS -->
 
           <div class="ach-list" id="achievementsList"></div>
+          <img
+            class="hidden-secret-cat"
+            data-cat-id="secret_9"
+            alt="Secret Cat"
+          />
         </section>
 
         <!-- DAILY REWARDS -->
@@ -787,6 +848,11 @@
           <!-- WELCOME BANNER -->
 
           <section class="intro-welcome">
+            <img
+              class="hidden-secret-cat"
+              data-cat-id="secret_10"
+              alt="Secret Cat"
+            />
             <div class="intro-welcome-logo">
               <img src="/skins/logo.png" alt="Cat Craft & Loot logo" />
             </div>
@@ -1052,9 +1118,19 @@
       </div>
 
       <p id="lootResult" class="lootbox-result"></p>
-      <button type="button" id="lootboxCloseBtn" class="btn btn-secondary">
-        Close
-      </button>
+      <div class="lootbox-actions">
+        <button
+          type="button"
+          id="lootboxAgainBtn"
+          class="btn btn-primary"
+          hidden
+        >
+          One more time
+        </button>
+        <button type="button" id="lootboxCloseBtn" class="btn btn-secondary">
+          Close
+        </button>
+      </div>
     </dialog>
 
     <!-- SKIN REWARD -->

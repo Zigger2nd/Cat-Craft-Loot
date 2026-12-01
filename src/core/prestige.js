@@ -1,0 +1,36 @@
+import { state } from "./state.js";
+import { PRESTIGE } from "../config/balance.js";
+import { save } from "../storage/save.js";
+
+export function getTotalPrestige() {
+  return Math.floor(Math.sqrt(state.stats.totalTreats / PRESTIGE.divisor));
+}
+
+export function getPrestigeGain() {
+  return Math.max(0, getTotalPrestige() - state.prestigeEarned);
+}
+
+export function getNextPrestigeAt() {
+  return (getTotalPrestige() + 1) ** 2 * PRESTIGE.divisor;
+}
+
+export function getTreatsToNextPrestige() {
+  return Math.max(0, getNextPrestigeAt() - state.stats.totalTreats);
+}
+
+export function rewind() {
+  const gain = getPrestigeGain();
+  if (gain <= 0) return 0;
+
+  state.prestige += gain;
+  state.prestigeEarned += gain;
+
+  state.treats = 0;
+  state.clickLevel = 0;
+  state.generators = { toy: 0, bowl: 0, bed: 0 };
+  state.rage = 0;
+  state.ragePhase = "idle";
+
+  save();
+  return gain;
+}

@@ -4,6 +4,13 @@ import { hasSkill, canBuySkill, buySkill } from "../../core/skillTree.js";
 import { state } from "../../core/state.js";
 import { save } from "../../storage/save.js";
 import { onViewShow } from "../router.js";
+import {
+  getPrestigeGain,
+  getNextPrestigeAt,
+  rewind,
+  getTreatsToNextPrestige,
+} from "../../core/prestige.js";
+import { formatNumber } from "../../utils/format.js";
 
 const CELL_X = 140; // horizontal step between columns (node + 20px gap)
 const CELL_Y = 132; // vertical step between rows (node + 12px gap)
@@ -28,6 +35,9 @@ const detailDesc = document.getElementById("skillDetailDesc");
 const detailCost = document.getElementById("skillDetailCost");
 const learned = document.getElementById("skillLearned");
 const detail = document.getElementById("skillDetail");
+
+const rewindBtn = document.getElementById("rewindBtn");
+const prestigeGain = document.getElementById("prestigeGain");
 
 // Which skill is shown on the right; clicking a node changes it
 let selectedId = "happyCat";
@@ -105,6 +115,15 @@ export function initSkillTree(onChange) {
 
     tree.appendChild(card);
   }
+
+  rewindBtn.addEventListener("click", () => {
+    const gain = getPrestigeGain();
+    if (!confirm(`Reset treats, click level and generators for ${gain} PP?`))
+      return;
+    rewind();
+    onChange();
+  });
+
   buyBtn.addEventListener("click", () => {
     if (!buySkill(selectedId)) return;
     save();
@@ -139,7 +158,7 @@ function renderSkillDetail() {
   detailImg.src = assetUrl(skill.img);
   detailName.textContent = skill.name;
   detailDesc.textContent = skill.desc;
-  detailCost.textContent = `${Object.values(skill.cost)[0]} dust`;
+  detailCost.textContent = `${Object.values(skill.cost)[0]} PP`;
 
   if (hasSkill(selectedId)) {
     detail.dataset.state = "owned";
@@ -159,9 +178,21 @@ function renderSkillDetail() {
   } else {
     detail.dataset.state = "locked";
     detailStatus.textContent = "Locked";
-    buyBtn.textContent = "Not enough dust";
+    buyBtn.textContent = "Not enough PP";
     buyBtn.disabled = true;
   }
+
+  document.getElementById("prestigeNext").textContent = formatNumber(
+    getTreatsToNextPrestige(),
+  );
+
+  const gain = getPrestigeGain();
+  prestigeGain.textContent = gain;
+  rewindBtn.disabled = gain === 0;
+  rewindBtn.title =
+    gain === 0
+      ? `Next PP at ${formatNumber(getNextPrestigeAt())} total treats`
+      : "";
 
   learned.textContent = `${state.skillTree.length} / ${Object.keys(SKILL_TREE).length} skills learned`;
 }

@@ -238,4 +238,10 @@ export const SKINS = {
     img: "/skins/cats/secret/alienCat.gif",
     frames: { cols: 1, rows: 1 },
   },
+  oxyCat: {
+    name: "Oxy Cat",
+    rarity: "secret",
+    img: "/skins/cats/secret/oxyCat.gif",
+    frames: { cols: 1, rows: 1 },
+  },
 };

@@ -4,6 +4,7 @@ import { checkDailyCount, claimDaily } from "../../core/offline.js";
 
 import { assetUrl } from "../../config/paths.js";
 import { save } from "../../storage/save.js";
+import { formatNumber } from "../../utils/format.js";
 
 const list = document.getElementById("dailyRewardList");
 const claimButton = document.getElementById("dailyClaimButton");
@@ -24,7 +25,7 @@ function createRewardRow(key, value, preview = false) {
 
   const amount = document.createElement("span");
   amount.classList.add("daily-reward-amount");
-  amount.textContent = `+${Number(value).toLocaleString("en-US")}`;
+  amount.textContent = `+${formatNumber(Number(value))}`;
 
   const label = document.createElement("span");
   label.classList.add("daily-reward-type");

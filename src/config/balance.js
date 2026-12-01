@@ -31,3 +31,5 @@ export const RAGE = {
 export const CRIT = { baseChance: 0, baseMultiplier: 2, maxChance: 1 };
 
 export const GOLDEN_CAT_MULTIPLIER = 10;
+
+export const PRESTIGE = { divisor: 1_000_000 };

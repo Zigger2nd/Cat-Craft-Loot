@@ -143,6 +143,14 @@ section[data-view="box"] {
   visibility: hidden;
 }
 
+/* Close + "One more time" (shown only after a duplicate) */
+.lootbox-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
 .lootbox-container {
   position: relative;
   width: 600px;
