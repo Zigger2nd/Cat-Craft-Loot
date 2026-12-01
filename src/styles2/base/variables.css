@@ -7,6 +7,16 @@
   --color-lootbox: #f5ebdd;
   --color-lootbox-skin: #eee5f7;
 
+  /* ---------- Skill tree ---------- */
+  --skill-owned-bg: #f1f5e8;
+  --skill-owned: #6f8352;
+  --skill-line-available: #c995a6;
+  --skill-line: #d9cdbf;
+  --skill-locked-bg: #f3f0eb;
+  --skill-locked-border: #cdc4ba;
+  --skill-locked-text: #837a71;
+  --color-divider: #ede4da;
+
   /* ----------Colors: tracks --------------*/
   --color-track: #ece5dc;
   --color-collection: #84709e;

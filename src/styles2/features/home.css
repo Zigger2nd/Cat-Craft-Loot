@@ -4,11 +4,9 @@
   gap: 24px;
   flex-grow: 1;
 }
+
 section[data-view="home"] {
   min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }
 
 .home-side {
