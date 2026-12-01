@@ -159,9 +159,17 @@
 
 .intro-resource-card {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  flex-direction: row;
+  gap: 8px;
   min-width: 0;
+  padding: 21px;
+  background: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .intro-resource-card > img {
