@@ -25,6 +25,7 @@ export function initAdModal(onChange) {
     }
     isWatching = false;
     addEnergy(AD_REWARD_ENERGY);
+    state.stats.adsWatched += 1;
     state.adReadyAt = Date.now() + AD_COOLDOWN_SECONDS * 1000;
     dialog.close();
     onChange();

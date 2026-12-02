@@ -34,7 +34,7 @@ section[data-view="home"] {
   background-size: var(--scene-background-size);
   background-position: var(--scene-background-x) var(--scene-background-y);
   background-repeat: no-repeat;
-
+  image-rendering: pixelated;
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -51,6 +51,7 @@ section[data-view="home"] {
 .stat-value {
   font-family: var(--font-mono);
   font-weight: 700;
+  font-size: 18px;
 }
 
 .home-card {
@@ -82,8 +83,8 @@ section[data-view="home"] {
   gap: 8px;
 }
 .stat-icon {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .stat-icon--energy {

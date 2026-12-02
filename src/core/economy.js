@@ -24,6 +24,7 @@ export function clickCat(multiplier = 1) {
   state.treats += amount;
   state.stats.totalTreats += amount;
   state.stats.totalClicks += 1;
+  if (isCrit) state.stats.crits += 1;
 
   addRage();
 

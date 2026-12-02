@@ -14,6 +14,9 @@ export function applyOfflineGains() {
   let rawSeconds = (now - state.lastSeen) / 1000;
   const elapsed = Math.min(Math.max(0, rawSeconds), MAXOFFLINETIME);
 
+  // away for the whole offline limit (8 h) — "Night Owl" achievement
+  if (rawSeconds >= MAXOFFLINETIME) state.stats.offlineMaxed += 1;
+
   gained = elapsed * getCps();
   state.treats += gained;
   state.stats.totalTreats += gained;
@@ -43,6 +46,7 @@ export function claimDaily() {
 
   for (const [key, value] of Object.entries(reward)) {
     state[key] += value;
+    if (key === "dust") state.stats.totalDust += value;
   }
   state.lastDailyClaim = now;
   return { ok: true, reward, streak: state.dailyStreak };

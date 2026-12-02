@@ -1,6 +1,21 @@
 import { state } from "../core/state.js";
 import { BACKGROUNDS } from "../config/backgrounds.js";
 
+// Every counter in state.stats (achievements read them)
+const STAT_FIELDS = [
+  "totalClicks",
+  "boxesOpened",
+  "totalTreats",
+  "totalDust",
+  "crits",
+  "rageActivations",
+  "duplicates",
+  "bubblesCaught",
+  "goldenCoins",
+  "adsWatched",
+  "offlineMaxed",
+];
+
 const NUMBER_FIELDS = [
   "treats",
   "dust",
@@ -60,6 +75,21 @@ export function load() {
     Array.isArray(state.generators)
   ) {
     state.generators = {};
+  }
+
+  // Old saves have no newer stat counters: every missing/broken one starts at 0
+  if (
+    !state.stats ||
+    typeof state.stats !== "object" ||
+    Array.isArray(state.stats)
+  ) {
+    state.stats = {};
+  }
+
+  for (const key of STAT_FIELDS) {
+    const value = Number(state.stats[key]);
+
+    state.stats[key] = Number.isFinite(value) && value >= 0 ? value : 0;
   }
 
   for (const id of ["toy", "bowl", "bed"]) {

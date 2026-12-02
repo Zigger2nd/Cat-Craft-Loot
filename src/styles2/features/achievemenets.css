@@ -59,12 +59,55 @@
   }
 }
 
+/* ---------- Card top: icon + 2 aligned rows ----------
+   [icon]  Name ............ REWARD    ← row 1, same baseline
+           IN PROGRESS ...... ✦ +50    ← row 2, same centre line
+   .ach-info and .ach-reward are only wrappers in the HTML: with
+   display: contents their children become cells of this grid. */
+.ach-top {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  row-gap: 4px;
+  align-items: baseline;
+}
+
+.ach-img {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+
+.ach-info,
 .ach-reward {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0px;
-  gap: 4px;
+  display: contents;
+}
+
+.ach-name {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ach-reward-label {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}
+
+.ach-status {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
+}
+
+.ach-reward .stat-label {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
 }
 
 .ach-name {
@@ -95,13 +138,12 @@
   width: 64px;
   height: 64px;
 }
-.ach-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 .stat-icon--dust {
   background-image: url("/skins/dust.png");
+}
+
+.stat-icon--prestige {
+  background-image: url("/skillTree/PP.png");
 }
 
 .ach-tabs {

@@ -1,3 +1,14 @@
+import { SKILL_TREE } from "./skilltree.js";
+import { SKINS } from "./skins.js";
+
+/*
+  ACHIEVEMENTS CONFIG (data only)
+
+  stat     name of a stat from STATS in core/achievements.js
+  target   value of the stat that unlocks the achievement
+  unit     word after the progress numbers ("120 / 1000 clicks")
+  reward   optional, same shape as other rewards: { dust: 50 } / { prestige: 1 }
+*/
 export const ACHIEVEMENTS = [
   {
     id: "click100",
@@ -53,5 +64,259 @@ export const ACHIEVEMENTS = [
     target: 7,
     unit: "days",
     reward: { dust: 50 },
+  },
+
+  // ---------- Clicks ----------
+  {
+    id: "click10000",
+    name: "Clicker Legend",
+    desc: "Click 10,000 times",
+    stat: "totalClicks",
+    img: "/achievements/legend.png",
+    target: 10_000,
+    unit: "clicks",
+  },
+  {
+    id: "clickLevel25",
+    name: "Strong Paws",
+    desc: "Reach click level 25",
+    stat: "clickLevel",
+    img: "/achievements/strong.png",
+    target: 25,
+    unit: "levels",
+  },
+  {
+    id: "crits100",
+    name: "Lucky Strike",
+    desc: "Land 100 critical clicks",
+    stat: "crits",
+    img: "/achievements/crit.png",
+    target: 100,
+    unit: "crits",
+  },
+  {
+    id: "rage10",
+    name: "RAGE MODE",
+    desc: "Fill the rage bar 10 times",
+    stat: "rageActivations",
+    img: "/achievements/rage.png",
+    target: 10,
+    unit: "times",
+  },
+
+  // ---------- Treats ----------
+  {
+    id: "treats1m",
+    name: "Snack Hoarder",
+    desc: "Earn 1M treats in total",
+    stat: "totalTreats",
+    img: "/achievements/hoarder.png",
+    target: 1_000_000,
+    unit: "treats",
+  },
+  {
+    id: "treats1b",
+    name: "Treat Tycoon",
+    desc: "Earn 1B treats in total",
+    stat: "totalTreats",
+    img: "/achievements/tycoon.png",
+    target: 1_000_000_000,
+    unit: "treats",
+  },
+  {
+    id: "treats1t",
+    name: "Treat Billionaire",
+    desc: "Earn 1T treats in total",
+    stat: "totalTreats",
+    img: "/achievements/treatsBil.png",
+    target: 1_000_000_000_000,
+    unit: "treats",
+    reward: { prestige: 1 },
+  },
+
+  // ---------- Generators & home ----------
+  {
+    id: "fullHouse",
+    name: "Full House",
+    desc: "Own every type of generator",
+    stat: "generatorTypes",
+    img: "/achievements/fullhouse.png",
+    target: 3,
+    unit: "types",
+  },
+  {
+    id: "backgrounds4",
+    name: "Interior Designer",
+    desc: "Buy 3 backgrounds",
+    stat: "backgroundsOwned",
+    img: "/achievements/designer.png",
+    target: 4, // the free starting room counts too
+    unit: "rooms",
+  },
+
+  // ---------- Loot boxes ----------
+  {
+    id: "box25",
+    name: "Box Addict",
+    desc: "Open 25 loot boxes",
+    stat: "boxesOpened",
+    img: "/achievements/boxaddict.png",
+    target: 25,
+    unit: "boxes",
+  },
+  {
+    id: "box100",
+    name: "Gambling Cat",
+    desc: "Open 100 loot boxes",
+    stat: "boxesOpened",
+    img: "/achievements/gambling.png",
+    target: 100,
+    unit: "boxes",
+    reward: { dust: 100 },
+  },
+  {
+    id: "duplicates50",
+    name: "Déjà Vu",
+    desc: "Get 50 duplicate skins",
+    stat: "duplicates",
+    img: "/achievements/dejavu.png",
+    target: 50,
+    unit: "duplicates",
+  },
+  {
+    id: "dust1000",
+    name: "Dust Collector",
+    desc: "Earn 1,000 dust in total",
+    stat: "totalDust",
+    img: "/achievements/dustCollect.png",
+    target: 1000,
+    unit: "dust",
+  },
+
+  // ---------- Events ----------
+  {
+    id: "bubbles25",
+    name: "Bubble Popper",
+    desc: "Catch 25 bubbles",
+    stat: "bubblesCaught",
+    img: "/achievements/bubble.png",
+    target: 25,
+    unit: "bubbles",
+  },
+  {
+    id: "golden10",
+    name: "Golden Paw",
+    desc: "Catch 10 golden coins",
+    stat: "goldenCoins",
+    img: "/achievements/golden.png",
+    target: 10,
+    unit: "coins",
+  },
+  {
+    id: "ads10",
+    name: "Ad Fan",
+    desc: "Watch 10 ads",
+    stat: "adsWatched",
+    img: "/achievements/adfan.png",
+    target: 10,
+    unit: "ads",
+  },
+  {
+    id: "nightOwl",
+    name: "Night Owl",
+    desc: "Come back after 8 hours away",
+    stat: "offlineMaxed",
+    img: "/achievements/nightOwl.png",
+    target: 1,
+    unit: "times",
+  },
+  {
+    id: "streak30",
+    name: "Monthly Regular",
+    desc: "30-day daily streak",
+    stat: "dailyStreak",
+    img: "/achievements/regular.png",
+    target: 30,
+    unit: "days",
+    reward: { dust: 200 },
+  },
+
+  // ---------- Prestige & skill tree ----------
+  {
+    id: "rewind1",
+    name: "Fresh Start",
+    desc: "Rewind for the first time",
+    stat: "rewinds",
+    img: "/achievements/fresh.png",
+    target: 1,
+    unit: "rewinds",
+  },
+  {
+    id: "rewind10",
+    name: "Time Traveler",
+    desc: "Rewind 10 times",
+    stat: "rewinds",
+    img: "/achievements/traveler.png",
+    target: 10,
+    unit: "rewinds",
+    reward: { prestige: 1 },
+  },
+  {
+    id: "prestige25",
+    name: "Enlightened",
+    desc: "Earn 25 PP in total",
+    stat: "prestigeEarned",
+    img: "/achievements/enlight.png",
+    target: 25,
+    unit: "PP",
+  },
+  {
+    id: "skill1",
+    name: "First Skill",
+    desc: "Learn a skill",
+    stat: "skillsLearned",
+    img: "/achievements/skill.png",
+    target: 1,
+    unit: "skills",
+  },
+  {
+    id: "skillsAll",
+    name: "Big Brain",
+    desc: "Learn every skill",
+    stat: "skillsLearned",
+    img: "/achievements/brain.png",
+    target: Object.keys(SKILL_TREE).length,
+    unit: "skills",
+    reward: { prestige: 1 },
+  },
+
+  // ---------- Secrets ----------
+  {
+    id: "secret1",
+    name: "Shadow Hunter",
+    desc: "Get a secret skin",
+    stat: "secretOwned",
+    img: "/achievements/shadow.png",
+    target: 1,
+    unit: "skins",
+  },
+  {
+    id: "skinsAll",
+    name: "Gotta Pet 'Em All",
+    desc: "Own every skin in the game",
+    stat: "skinsOwned",
+    img: "/achievements/allCats.png",
+    target: Object.keys(SKINS).length, // grows by itself when new skins are added
+    unit: "skins",
+    reward: { prestige: 2 },
+  },
+  {
+    id: "code1",
+    name: "Secret Agent",
+    desc: "Redeem a secret code",
+    stat: "codesRedeemed",
+    img: "/achievements/agent.png",
+    target: 1,
+    unit: "codes",
   },
 ];

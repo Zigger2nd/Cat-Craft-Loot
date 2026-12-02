@@ -95,7 +95,7 @@ if (import.meta.env.DEV) {
 }
 
 // ############################Save Changes##################################
-document.addEventListener("visibilitychange", () => {
+/* document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") {
     save();
   }
@@ -103,3 +103,4 @@ document.addEventListener("visibilitychange", () => {
 
 window.addEventListener("pagehide", save);
 window.addEventListener("beforeunload", save);
+ */
