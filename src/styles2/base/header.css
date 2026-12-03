@@ -22,7 +22,6 @@
   background-image: url("/skins/logo.png");
   background-size: contain;
   background-repeat: no-repeat;
-  image-rendering: pixelated;
 }
 
 .logo-text {

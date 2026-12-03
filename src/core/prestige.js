@@ -24,6 +24,7 @@ export function rewind() {
 
   state.prestige += gain;
   state.prestigeEarned += gain;
+  state.rewinds += 1;
 
   state.treats = 0;
   state.clickLevel = 0;

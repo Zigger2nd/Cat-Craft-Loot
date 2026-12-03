@@ -5,6 +5,8 @@ import { assetUrl } from "../config/paths.js";
 import { showClickEffect } from "../ui/click/clickEffect.js";
 import { getSkinBonuses } from "../core/skinBonuses.js";
 import { getSkillMultiplier } from "../core/skillTree.js";
+import { getCps, getClickPower } from "../core/economy.js";
+import { save } from "../storage/save.js";
 
 const BUBBLE_DURATION = 25_000;
 
@@ -20,8 +22,8 @@ const EVENTS = [
     cooldown: DAY,
     getReward: () => ({
       type: "treats",
-      amount: Math.floor(state.stats.totalTreats * 0.01),
-      description: "+1% lifetime treats",
+      amount: productionFor(10),
+      description: "+10 min of production",
     }),
   },
   {
@@ -30,8 +32,8 @@ const EVENTS = [
     cooldown: 7 * DAY,
     getReward: () => ({
       type: "treats",
-      amount: Math.floor(state.stats.totalTreats * 0.05),
-      description: "+5% lifetime treats",
+      amount: productionFor(60),
+      description: "+1 hour of production",
     }),
   },
   {
@@ -40,8 +42,8 @@ const EVENTS = [
     cooldown: 2 * DAY,
     getReward: () => ({
       type: "dust",
-      amount: 50,
-      description: "+50 dust",
+      amount: 10,
+      description: "+10 dust",
     }),
   },
   {
@@ -50,8 +52,8 @@ const EVENTS = [
     cooldown: 14 * DAY,
     getReward: () => ({
       type: "dust",
-      amount: 100,
-      description: "+100 dust",
+      amount: 20,
+      description: "+20 dust",
     }),
   },
   {
@@ -428,6 +430,7 @@ function collectReward(event) {
 
       case "dust":
         state.dust += reward.amount;
+        state.stats.totalDust += reward.amount;
         message = `+${reward.amount} dust`;
         break;
 
@@ -444,8 +447,10 @@ function collectReward(event) {
     getEventHistory()[event.id] = now;
   }
 
-  onChangeCallback();
+  state.stats.bubblesCaught += 1;
 
+  onChangeCallback();
+  save();
   if (typeof window.debugSaveGame === "function") {
     window.debugSaveGame();
   }
@@ -466,4 +471,9 @@ export function initBubbleEvents(onChange = () => {}) {
 
   removeBubble();
   scheduleNextSpawn();
+}
+
+// "N minutes of production", at least 50 clicks — so it's useful even without generators
+function productionFor(minutes) {
+  return Math.floor(Math.max(getCps() * minutes * 60, getClickPower() * 50));
 }

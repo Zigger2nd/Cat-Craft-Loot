@@ -18,6 +18,7 @@ export function addRage() {
 
   if (state.rage >= RAGE.max) {
     state.ragePhase = "active";
+    state.stats.rageActivations += 1;
   }
 }
 

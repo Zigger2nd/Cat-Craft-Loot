@@ -58,6 +58,8 @@ export function claimReward() {
     dust = Math.ceil(baseDust * multiplier);
 
     state.dust += dust;
+    state.stats.totalDust += dust;
+    state.stats.duplicates += 1;
   } else {
     state.ownedSkins.push(id);
   }

@@ -167,6 +167,7 @@ function activateGoldenCat() {
   };
 
   state.goldenCatActive = true;
+  state.stats.goldenCoins += 1;
   sprite.dataset.goldenCatActive = "true";
 
   sprite.style.backgroundImage = `url("${GOLDEN_CAT}")`;

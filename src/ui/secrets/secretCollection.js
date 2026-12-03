@@ -11,7 +11,7 @@ const SECRET_HINTS = {
 
   alienCat:
     "When the forest lights up at night, something mysterious might appear in the sky.",
-  oxyCat: "When moment comes, u need to be ready",
+  oxyCat: "A shadow unlocks the box. A legendary verse unlocks the cat. Round!",
 };
 
 export function initSecretCatsPage(options = {}) {

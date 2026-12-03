@@ -1,4 +1,8 @@
-import { DAILY_REWARDS, REWARD_ICONS } from "../../config/dailyrewards.js";
+import {
+  DAILY_REWARDS,
+  REWARD_ICONS,
+  MILESTONE_DAYS,
+} from "../../config/dailyrewards.js";
 
 import { checkDailyCount, claimDaily } from "../../core/offline.js";
 
@@ -39,6 +43,10 @@ function createRewardRow(key, value, preview = false) {
 function createRewardCard(id, reward) {
   const card = document.createElement("article");
   card.classList.add("daily-reward-card");
+  card.classList.toggle(
+    "is-milestone",
+    MILESTONE_DAYS.includes(Number(id) + 1),
+  );
   card.dataset.id = id;
 
   const header = document.createElement("div");

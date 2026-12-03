@@ -52,7 +52,9 @@ export function renderAchievements() {
     const a = ACHIEVEMENTS.find((item) => item.id === card.dataset.id);
 
     const done = state.achievements.includes(a.id);
-    const current = Math.min(getStat(a.stat), a.target);
+    // A finished achievement stays full even if its stat drops later
+    // (Rewind resets click level and generators, a bubble can take a skin)
+    const current = done ? a.target : Math.min(getStat(a.stat), a.target);
 
     if (done) doneCount++;
 
