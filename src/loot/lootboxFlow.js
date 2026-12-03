@@ -12,8 +12,15 @@ import { notifyAchievements } from "../core/achievements.js";
 import { state } from "../core/state.js";
 import { LOOTBOX } from "../config/balance.js";
 
+// Sound played when the lootbox reel starts spinning.
 const lootboxSound = new Audio(assetUrl("/sounds/lootbox.mp3"));
+lootboxSound.preload = "auto";
 lootboxSound.volume = 0.5;
+
+// Sound played when the player receives a new skin.
+const rewardSound = new Audio(assetUrl("/sounds/reward.mp3"));
+rewardSound.preload = "auto";
+rewardSound.volume = 0.5;
 
 export function initLootboxFlow(render) {
   const dialog = document.getElementById("lootboxDialog");
@@ -22,14 +29,32 @@ export function initLootboxFlow(render) {
   const lootResult = document.getElementById("lootResult");
   const againBtn = document.getElementById("lootboxAgainBtn");
 
-  if (!dialog || !openBoxBtn || !closeBtn || !lootResult || !againBtn) return;
+  if (!dialog || !openBoxBtn || !closeBtn || !lootResult || !againBtn) {
+    return;
+  }
 
   let isSpinning = false;
   let spinTimer = null;
 
-  // Both "Open box" and "One more time" start a spin
+  // Both "Open box" and "One more time" start a spin.
   openBoxBtn.addEventListener("click", startSpin);
   againBtn.addEventListener("click", startSpin);
+
+  function playLootboxSound() {
+    lootboxSound.currentTime = 0;
+
+    lootboxSound.play().catch((error) => {
+      console.warn("Could not play lootbox sound:", error);
+    });
+  }
+
+  function playRewardSound() {
+    rewardSound.currentTime = 0;
+
+    rewardSound.play().catch((error) => {
+      console.warn("Could not play reward sound:", error);
+    });
+  }
 
   function startSpin() {
     if (isSpinning) {
@@ -41,13 +66,18 @@ export function initLootboxFlow(render) {
     if (!res || !res.ok) {
       return;
     }
+
     save();
     render();
+
     lootResult.textContent = "";
     againBtn.hidden = true;
-    // "One more time" spins again inside the already open dialog;
-    // showModal() on an open dialog throws InvalidStateError
-    if (!dialog.open) dialog.showModal();
+
+    // Avoid calling showModal() when the dialog is already open.
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
     renderReel(buildReelIds(res.id));
 
     isSpinning = true;
@@ -56,9 +86,15 @@ export function initLootboxFlow(render) {
     const ribbon = document.querySelector(".lootbox-ribbon");
 
     if (ribbon) {
-      ribbon.addEventListener("transitionend", finishSpin, { once: true });
+      ribbon.addEventListener("transitionend", finishSpin, {
+        once: true,
+      });
     }
 
+    // Play the reel sound when the button is pressed.
+    playLootboxSound();
+
+    // Start the reel animation.
     spinReel();
 
     spinTimer = setTimeout(finishSpin, 5200);
@@ -70,6 +106,7 @@ export function initLootboxFlow(render) {
     }
 
     clearTimeout(spinTimer);
+
     isSpinning = false;
     dialog.dataset.spinning = "false";
 
@@ -93,15 +130,16 @@ export function initLootboxFlow(render) {
 
         againBtn.hidden = false;
         againBtn.disabled = !canAfford;
+
         againBtn.textContent = canAfford
           ? `One more time · ${LOOTBOX.energyCost} energy`
           : "Not enough energy";
       } else {
-        lootboxSound.currentTime = 0;
-        lootboxSound.play().catch((error) => {
-          console.warn("Could not play lootbox sound:", error);
-        });
+        // Play the reward sound for a newly obtained skin.
+        playRewardSound();
+
         dialog.close();
+
         showSkinReward({
           ...skin,
           image: assetUrl(skin.img),
@@ -119,8 +157,12 @@ export function initLootboxFlow(render) {
       event.preventDefault();
     }
   });
+
   closeBtn.addEventListener("click", () => {
-    if (dialog.dataset.spinning === "true") return;
+    if (dialog.dataset.spinning === "true") {
+      return;
+    }
+
     dialog.close();
   });
 }
