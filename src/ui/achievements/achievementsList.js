@@ -4,6 +4,10 @@ import { assetUrl } from "../../config/paths.js";
 import { getStat } from "../../core/achievements.js";
 import { onViewShow } from "../router.js";
 import { formatNumber } from "../../utils/format.js";
+import { createSound } from "../../core/audio.js";
+
+// same click as the sidebar, for switching tabs
+const playTabSound = createSound("/sounds/sidebar.mp3", 0.4);
 
 const list = document.getElementById("achievementsList");
 const tpl = document.getElementById("achievementCardTpl");
@@ -36,6 +40,7 @@ export function initAchievementsPage() {
   }
   document.querySelectorAll(".ach-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
+      if (tab.dataset.filter !== currentFilter) playTabSound();
       currentFilter = tab.dataset.filter;
       renderAchievements();
     });

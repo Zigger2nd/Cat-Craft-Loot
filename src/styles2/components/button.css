@@ -129,3 +129,22 @@ button {
   background: var(--color-text);
   color: var(--color-bg);
 }
+
+/* Phones: a row of filter tabs scrolls sideways instead of overflowing the page */
+@media (max-width: 768px) {
+  .ach-tabs,
+  .skin-rarity-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ach-tabs::-webkit-scrollbar,
+  .skin-rarity-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex-shrink: 0;
+  }
+}

@@ -2,6 +2,10 @@ import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
 import { state } from "../../core/state.js";
 import { save } from "../../storage/save.js";
+import { createSound } from "../../core/audio.js";
+
+// played on every equip: Skins page and Secret cats both go through "skinSelected"
+const playChangeSound = createSound("/sounds/change.mp3", 0.5);
 
 export function applyEquippedSkin() {
   const sprite = document.getElementById("clickBtn");
@@ -40,6 +44,7 @@ export function initEquipSkin(render) {
 
     state.equippedSkin = skinId;
 
+    playChangeSound();
     applyEquippedSkin();
     save();
     render();

@@ -159,3 +159,30 @@
 .ach-desc {
   margin: 0;
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 768px) {
+  /* banner: icon + text on top, progress bar on its own row */
+  .ach-banner {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 16px;
+  }
+
+  .ach-banner-text {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .ach-banner-progress {
+    flex: 1 1 100%;
+  }
+
+  .achievements-banner-title {
+    font-size: 20px;
+  }
+
+  .ach-list {
+    gap: 12px;
+  }
+}

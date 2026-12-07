@@ -11,6 +11,12 @@ import {
   getTreatsToNextPrestige,
 } from "../../core/prestige.js";
 import { formatNumber } from "../../utils/format.js";
+import { createSound } from "../../core/audio.js";
+
+// Played when a skill is learned with the Buy button
+const playSkillSound = createSound("/sounds/skill.mp3", 0.5);
+// played after the player confirms a Rewind
+const playRewindSound = createSound("/sounds/rewind.mp3", 0.5);
 
 const CELL_X = 140; // horizontal step between columns (node + 20px gap)
 const CELL_Y = 132; // vertical step between rows (node + 12px gap)
@@ -121,17 +127,32 @@ export function initSkillTree(onChange) {
     if (!confirm(`Reset treats, click level and generators for ${gain} PP?`))
       return;
     rewind();
+    playRewindSound();
     onChange();
   });
 
   buyBtn.addEventListener("click", () => {
     if (!buySkill(selectedId)) return;
+    playSkillSound();
     save();
     onChange();
     renderSkillTree();
   });
   onViewShow("skilltree", renderSkillTree);
+  onViewShow("skilltree", centerTreeOnce);
   renderSkillTree();
+}
+
+// On a narrow screen the tree is wider than its box and scrolls sideways.
+// The first time the page opens, scroll to the middle so the root skill is visible
+// (the view is hidden at init, so it can't be measured earlier).
+let treeCentered = false;
+function centerTreeOnce() {
+  if (treeCentered) return;
+  const scroller = document.querySelector(".skill-tree-scroll");
+  if (!scroller || scroller.clientWidth === 0) return;
+  scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+  treeCentered = true;
 }
 
 export function renderSkillTree() {

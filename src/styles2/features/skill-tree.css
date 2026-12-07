@@ -321,3 +321,25 @@
     border-top: 1px solid var(--color-divider);
   }
 }
+
+/* ---------- Phones: tree scrolls sideways inside its box ---------- */
+@media (max-width: 768px) {
+  .skill-board-tree {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .skill-board-top {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .skill-legend {
+    gap: 16px;
+    margin: 0;
+  }
+
+  .rewind-box {
+    align-items: flex-start;
+  }
+}

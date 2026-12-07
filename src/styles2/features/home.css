@@ -201,3 +201,26 @@ section[data-view="home"] {
 .banner-icon {
   background-image: url("/sidebar/daily.png");
 }
+
+/*################################PHONES###################################*/
+/* One column: the cat scene on top, the cards under it, full-width generators */
+@media (max-width: 900px) {
+  .home-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .scene {
+    --scene-min-height: 300px;
+  }
+
+  /* 1 column on phones, 2 on tablets */
+  .generators {
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 12px;
+  }
+
+  .daily-banner {
+    padding: 14px 16px;
+  }
+}

@@ -1,5 +1,6 @@
 import { SKILL_TREE } from "./skilltree.js";
 import { SKINS } from "./skins.js";
+import { GENERATORS } from "./generators.js";
 
 /*
   ACHIEVEMENTS CONFIG (data only)
@@ -141,7 +142,7 @@ export const ACHIEVEMENTS = [
     desc: "Own every type of generator",
     stat: "generatorTypes",
     img: "/achievements/fullhouse.png",
-    target: 3,
+    target: Object.keys(GENERATORS).length, // includes Box, unlocked in the skill tree
     unit: "types",
   },
   {

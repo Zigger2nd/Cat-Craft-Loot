@@ -27,5 +27,10 @@
   .page-head {
     flex-direction: column;
     align-items: flex-start;
+    gap: 16px;
+  }
+
+  .page-title {
+    font-size: 28px;
   }
 }

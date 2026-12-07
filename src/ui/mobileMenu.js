@@ -1,22 +1,42 @@
-export function initMobileMenu() {
-  const bar = document.getElementById("topMenu");
-  const toggle = document.getElementById("menuToggleBtn");
-  if (!bar || !toggle) return;
+// src/ui/mobileMenu.js
+// Phones: the sidebar is hidden off-screen and slides in with the ☰ button.
+// On a wide screen the button and the backdrop are hidden by CSS, so none of this is visible.
 
-  function setOpen(open) {
-    bar.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
+const toggle = document.querySelector(".menu-toggle");
+const backdrop = document.querySelector(".sidebar-backdrop");
+
+// same width as the @media in styles2/base/mobile.css
+const mobileQuery = matchMedia("(max-width: 900px)");
+
+export function setMenuOpen(open) {
+  if (!toggle) return;
+  document.body.classList.toggle("menu-open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+
+export function isMobileLayout() {
+  return mobileQuery.matches;
+}
+
+export function initMobileMenu() {
+  if (!toggle) return;
+
+  toggle.addEventListener("click", () => {
+    setMenuOpen(!document.body.classList.contains("menu-open"));
+  });
+
+  backdrop?.addEventListener("click", () => setMenuOpen(false));
+
+  // picking a page closes the menu
+  for (const btn of document.querySelectorAll(".sidebar [data-nav]")) {
+    btn.addEventListener("click", () => setMenuOpen(false));
   }
 
-  toggle.addEventListener("click", () =>
-    setOpen(!bar.classList.contains("open")),
-  );
-
-  bar.addEventListener("click", (e) => {
-    if (e.target.closest("button") && e.target !== toggle) setOpen(false);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setMenuOpen(false);
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setOpen(false);
-  });
+  // phone turned to landscape / window made wider: no menu state left behind
+  mobileQuery.addEventListener("change", () => setMenuOpen(false));
 }

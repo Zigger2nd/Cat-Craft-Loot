@@ -6,6 +6,12 @@ import { CONTAINER_SKINS } from "../config/containerSkins.js";
 import { assetUrl } from "../config/paths.js";
 import { triggerUfoEvent } from "../events/ufoEvent.js";
 import { formatNumber } from "../utils/format.js";
+import { createSound } from "../core/audio.js";
+
+// same click as the sidebar, for switching tabs
+const playTabSound = createSound("/sounds/sidebar.mp3", 0.4);
+// buying / equipping a background or a bed, bowl, toy
+const playChangeSound = createSound("/sounds/change.mp3", 0.5);
 
 export function initShop(onChange) {
   const shopPage = document.querySelector('[data-view="shop"]');
@@ -132,6 +138,8 @@ export function initShop(onChange) {
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
+      // no sound on the tab that is already open
+      if (!tab.classList.contains("active")) playTabSound();
       selectShopTab(tab.dataset.shopTab);
     });
   });
@@ -251,6 +259,7 @@ export function initShop(onChange) {
 
           state.equippedBackground = id;
 
+          playChangeSound();
           applyShopBackground();
           triggerUfoEvent();
 
@@ -309,6 +318,7 @@ export function initShop(onChange) {
 
           state.containerSkins[category] = id;
 
+          playChangeSound();
           updateContainerItems();
 
           save();

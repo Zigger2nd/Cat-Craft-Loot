@@ -61,10 +61,18 @@
 }
 
 /* "Back to my cozy corner": shared .btn .btn-primary .btn-lg, pushed to the right */
-.intro-home-btn {
-  font-size: 16px;
+/* "Replay guide" + "Back to my cozy corner", pushed to the right of the banner */
+.intro-welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-left: auto;
   flex-shrink: 0;
+}
+
+.intro-home-btn,
+.intro-replay-btn {
+  font-size: 16px;
 }
 
 /* ---------- Game guide ---------- */
@@ -210,7 +218,7 @@
     align-items: flex-start;
   }
 
-  .intro-home-btn {
+  .intro-welcome-actions {
     margin-left: 0;
   }
 

@@ -1,0 +1,202 @@
+/* mobile.css — page frame on phones and small tablets:
+   compact header, sidebar as a slide-in menu. Page contents have their own
+   @media rules in their feature files. Keep 900px in sync with ui/mobileMenu.js */
+
+/* ☰ button and backdrop exist only on small screens */
+.menu-toggle,
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  body {
+    height: 100dvh; /* 100vh is taller than the visible area on mobile browsers */
+  }
+
+  /* ---------- Header ---------- */
+
+  .game-header {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    padding: 8px 16px 10px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0 11px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+
+  .menu-toggle-bar {
+    width: 100%; /* the global button style centers items, so no stretch */
+    height: 2px;
+    border-radius: 1px;
+    background: var(--color-text);
+    transition:
+      transform 0.2s,
+      opacity 0.2s;
+  }
+
+  /* ☰ turns into ✕ while the menu is open */
+  .menu-open .menu-toggle-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-open .menu-toggle-bar:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-open .menu-toggle-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .logo {
+    margin-right: auto;
+    gap: 8px;
+  }
+
+  .logo-image {
+    width: 44px;
+    height: 44px;
+  }
+
+  .logo-title {
+    font-size: 18px;
+    line-height: 20px;
+  }
+
+  .logo-subtitle {
+    font-size: 12px;
+    line-height: 14px;
+  }
+
+  /* resources: their own full-width row, 4 equal chips */
+  .resources {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .resource {
+    min-width: 0;
+    gap: 6px;
+    padding: 4px 8px;
+  }
+
+  .resource-info {
+    min-width: 0;
+  }
+
+  .resource-label {
+    font-size: 10px;
+    line-height: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .resource-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  .resource--treats .resource-icon,
+  .resource--dust .resource-icon,
+  .resource--energy .resource-icon,
+  .resource--PP .resource-icon {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+  }
+
+  /* ---------- Layout ---------- */
+
+  .game-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .view-host {
+    padding: 12px 16px 24px;
+  }
+
+  /* ---------- Sidebar → slide-in menu ---------- */
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60; /* above bubbles (20) and the UFO (12), below the tutorial (1000) */
+    width: min(300px, 85vw);
+    background: var(--color-bg);
+    box-shadow: 4px 0 24px rgba(75, 56, 54, 0.2);
+    transform: translateX(-100%);
+    visibility: hidden; /* closed menu can't be reached with Tab */
+    transition:
+      transform 0.25s ease,
+      visibility 0.25s;
+  }
+
+  .menu-open .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 59;
+    background: rgba(75, 56, 54, 0.4);
+  }
+
+  .menu-open .sidebar-backdrop {
+    display: block;
+  }
+
+  /* no page scrolling behind the open menu */
+  .menu-open .view-host {
+    overflow: hidden;
+  }
+}
+
+/* narrow phones: the chips get too tight for icon + text side by side */
+@media (max-width: 480px) {
+  .logo-text {
+    display: none;
+  }
+
+  .resource {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px;
+    text-align: center;
+  }
+
+  .resource-info {
+    align-items: center;
+    width: 100%;
+  }
+
+  .resource-value {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  .resource--treats .resource-icon,
+  .resource--dust .resource-icon,
+  .resource--energy .resource-icon,
+  .resource--PP .resource-icon {
+    width: 22px;
+    height: 22px;
+  }
+}

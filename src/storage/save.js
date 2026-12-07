@@ -1,5 +1,6 @@
 import { state } from "../core/state.js";
 import { BACKGROUNDS } from "../config/backgrounds.js";
+import { GENERATORS } from "../config/generators.js";
 
 // Every counter in state.stats (achievements read them)
 const STAT_FIELDS = [
@@ -92,7 +93,12 @@ export function load() {
     state.stats[key] = Number.isFinite(value) && value >= 0 ? value : 0;
   }
 
-  for (const id of ["toy", "bowl", "bed"]) {
+  // drop generators that are no longer in the config (e.g. an old "Box" key)
+  for (const id of Object.keys(state.generators)) {
+    if (!Object.hasOwn(GENERATORS, id)) delete state.generators[id];
+  }
+
+  for (const id of Object.keys(GENERATORS)) {
     const level = Number(state.generators[id] ?? 0);
 
     state.generators[id] = Number.isInteger(level) && level >= 0 ? level : 0;

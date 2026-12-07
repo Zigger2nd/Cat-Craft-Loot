@@ -377,5 +377,19 @@
 
   .daily-reward-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  /* day cards are ~170px wide here: smaller icons, and two rewards
+     (milestone days) side by side must fit inside the card */
+  .daily-reward-row .daily-reward-icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  .daily-card-rewards:has(.daily-reward-row + .daily-reward-row)
+    .daily-reward-icon {
+    width: 52px;
+    height: 52px;
   }
 }

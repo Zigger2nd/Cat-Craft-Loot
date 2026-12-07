@@ -2,10 +2,12 @@ import { save } from "../../storage/save.js";
 import { showClickEffect } from "./clickEffect.js";
 import { clickCat, buyClick } from "../../core/economy.js";
 import { notifyAchievements } from "../../core/achievements.js";
-import { assetUrl } from "../../config/paths.js";
+import { createSound } from "../../core/audio.js";
+import { state } from "../../core/state.js";
 
-const catMeow = new Audio(assetUrl("/sounds/cat_meow.mp3"));
-catMeow.volume = 0.5;
+const playMeow = createSound("/sounds/cat_meow.mp3", 0.5);
+// while the Golden Cat event is on, a click sounds like a coin instead of a meow
+const playCoinClick = createSound("/sounds/coinClick.mp3", 0.5);
 
 let lastMeowTime = 0;
 
@@ -20,11 +22,8 @@ export function initClick(render) {
 
       if (now - lastMeowTime >= 300) {
         lastMeowTime = now;
-        catMeow.currentTime = 0;
-
-        catMeow.play().catch((error) => {
-          console.warn("Could not play cat meow:", error);
-        });
+        if (state.goldenCatActive) playCoinClick();
+        else playMeow();
       }
 
       const { amount, isCrit } = clickCat();

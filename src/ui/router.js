@@ -2,7 +2,11 @@
 // One page, several "views". Only one <section data-view="..."> is visible.
 // Nav buttons: <button data-nav="skins">. The current view lives in the URL hash (#skins).
 
+import { createSound } from "../core/audio.js";
+
 const DEFAULT_VIEW = "home";
+
+const playNavSound = createSound("/sounds/sidebar.mp3", 0.4);
 
 const hooks = {}; // viewId -> [functions to run when the view opens]
 let current = null;
@@ -53,7 +57,19 @@ export function showView(id) {
 /** Call LAST in main.js, after every onViewShow() is registered. */
 export function initRouter() {
   for (const btn of document.querySelectorAll("[data-nav]")) {
-    btn.addEventListener("click", () => showView(btn.dataset.nav));
+    btn.addEventListener("click", () => {
+      // sound only when the page really changes (not on the already open one)
+      if (btn.dataset.nav !== current) playNavSound();
+      showView(btn.dataset.nav);
+    });
+  }
+
+  // plain links to a view (<a href="#home">: the logo, "Back to my cozy corner")
+  // change the page through the hash, so they need the sound here too
+  for (const link of document.querySelectorAll('a[href^="#"]')) {
+    link.addEventListener("click", () => {
+      if (link.getAttribute("href").slice(1) !== current) playNavSound();
+    });
   }
 
   window.addEventListener("hashchange", () => {

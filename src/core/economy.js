@@ -4,7 +4,13 @@ import { GENERATORS } from "../config/generators.js";
 import { addRage, isRageActive } from "./rage.js";
 import { getSkinBonuses } from "./skinBonuses.js";
 import { RAGE, CRIT, GOLDEN_CAT_MULTIPLIER } from "../config/balance.js";
-import { getSkillBonus, getSkillMultiplier } from "./skillTree.js";
+import { getSkillBonus, getSkillMultiplier, hasSkill } from "./skillTree.js";
+
+// A generator with `unlockSkill` in its config can be bought only after that skill
+export function isGeneratorUnlocked(id) {
+  const skill = GENERATORS[id]?.unlockSkill;
+  return !skill || hasSkill(skill);
+}
 
 export function getCritChance() {
   return Math.min(
@@ -87,6 +93,8 @@ export function getGeneratorCost(id) {
 }
 
 export function buyGenerator(id) {
+  if (!isGeneratorUnlocked(id)) return false;
+
   const cost = getGeneratorCost(id);
 
   if (state.treats < cost) return false;
