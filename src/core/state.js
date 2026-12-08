@@ -40,4 +40,9 @@ export const state = {
   secretPuzzleCompleted: false,
   secretHints: {},
   redeemedCodes: [],
+  containerItemPositions: {
+    beds: null,
+    bowls: null,
+    toys: null,
+  },
 };
