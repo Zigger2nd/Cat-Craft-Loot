@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { ACHIEVEMENTS } from "../../config/achievements.js";
 import { state } from "../../core/state.js";
 import { assetUrl } from "../../config/paths.js";
@@ -22,8 +23,8 @@ export function initAchievementsPage() {
     card.dataset.id = item.id;
 
     card.querySelector(".ach-img").src = assetUrl(item.img);
-    card.querySelector(".ach-name").textContent = item.name;
-    card.querySelector(".ach-desc").textContent = item.desc;
+    card.querySelector(".ach-name").textContent = t(item.name);
+    card.querySelector(".ach-desc").textContent = t(item.desc);
 
     const reward = card.querySelector(".ach-reward");
     const [type, amount] = Object.entries(item.reward ?? {})[0] ?? [];
@@ -65,12 +66,12 @@ export function renderAchievements() {
 
     card.classList.toggle("is-done", done);
     card.querySelector(".ach-status").textContent = done
-      ? "Completed"
-      : "In progress";
+      ? t("Completed")
+      : t("In progress");
     card.querySelector(".ach-fill").style.width =
       `${(current / a.target) * 100}%`;
     card.querySelector(".ach-progress-text").textContent =
-      `${formatNumber(current)} / ${formatNumber(a.target)} ${a.unit ?? ""}`;
+      `${formatNumber(current)} / ${formatNumber(a.target)} ${t(a.unit ?? "")}`;
 
     card.hidden =
       (currentFilter === "done" && !done) ||

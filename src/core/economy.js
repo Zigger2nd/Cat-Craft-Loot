@@ -15,26 +15,42 @@ export function isGeneratorUnlocked(id) {
 export function getCritChance() {
   return Math.min(
     CRIT.maxChance,
-    CRIT.baseChance + getSkillBonus("critChance"),
+    CRIT.baseChance +
+      getSkillBonus("critChance") +
+      (getSkinBonuses().critChanceBonus ?? 0),
   );
 }
 export function getCritMultiplier() {
-  return CRIT.baseMultiplier + getSkillBonus("critDamage");
+  return (
+    CRIT.baseMultiplier +
+    getSkillBonus("critDamage") +
+    (getSkinBonuses().critDamageBonus ?? 0)
+  );
 }
 
+const STREAK_MULTIPLIER = 10; // winnerCat: every Nth click is worth ×10
+
 export function clickCat(multiplier = 1) {
-  const isCrit = Math.random(1) < getCritChance();
+  const isCrit = Math.random() < getCritChance();
+
+  // winnerCat: every 10th click (by the lifetime counter) is a "streak" click
+  state.stats.totalClicks += 1;
+  const every = getSkinBonuses().streakClickEvery ?? 0;
+  const isStreak = every > 0 && state.stats.totalClicks % every === 0;
+
   const amount =
-    getClickPower() * multiplier * (isCrit ? getCritMultiplier() : 1);
+    getClickPower() *
+    multiplier *
+    (isCrit ? getCritMultiplier() : 1) *
+    (isStreak ? STREAK_MULTIPLIER : 1);
 
   state.treats += amount;
   state.stats.totalTreats += amount;
-  state.stats.totalClicks += 1;
   if (isCrit) state.stats.crits += 1;
 
   addRage();
 
-  return { amount, isCrit };
+  return { amount, isCrit, isStreak };
 }
 
 export function getClickPower() {
@@ -50,6 +66,7 @@ export function getClickPower() {
   return (
     (base + totalTreatsBonus) *
     (1 + getSkillBonus("clickBonus")) *
+    (getSkinBonuses().clickPowerMultiplier ?? 1) *
     (isRageActive()
       ? RAGE.clickMultiplier * getSkillMultiplier("rageEffect")
       : 1) *
@@ -112,18 +129,13 @@ export function getGeneratorCps(id) {
   const bonuses = getSkinBonuses();
   let multiplier = 1;
 
-  if (id === "toy") {
-    multiplier *=
-      (1 + getSkillBonus("ballCpsBonus")) * (bonuses.toyCpsMultiplier ?? 1);
-  }
-  if (id === "bowl") {
-    multiplier *=
-      (1 + getSkillBonus("bowlCpsBonus")) * (bonuses.bowlCpsMultiplier ?? 1);
-  }
-  if (id === "bed") {
-    multiplier *=
-      (1 + getSkillBonus("bedCpsBonus")) * (bonuses.bedCpsMultiplier ?? 1);
-  }
+  // skills that boost one generator
+  if (id === "toy") multiplier *= 1 + getSkillBonus("ballCpsBonus");
+  if (id === "bowl") multiplier *= 1 + getSkillBonus("bowlCpsBonus");
+  if (id === "bed") multiplier *= 1 + getSkillBonus("bedCpsBonus");
+
+  // skin bonus for this generator: toyCpsMultiplier, boxCpsMultiplier, …
+  multiplier *= bonuses[`${id}CpsMultiplier`] ?? 1;
 
   return generator.cps * multiplier;
 }

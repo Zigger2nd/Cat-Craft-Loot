@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { state } from "../../core/state.js";
 import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
@@ -63,7 +64,7 @@ function renderSecretCats(container, options = {}) {
   if (entries.length === 0) {
     const message = document.createElement("p");
     message.classList.add("no-owned-skins");
-    message.textContent = "No secret cats found.";
+    message.textContent = t("No secret cats found.");
 
     container.appendChild(message);
     return;
@@ -72,9 +73,9 @@ function renderSecretCats(container, options = {}) {
   for (const [skinId, skin] of entries) {
     const imageUrl = assetUrl(skin.img);
 
-    const skinName = skin.name
-      .replace(/([a-z])([A-Z])/g, "$1 $2")
-      .replace(/[_-]/g, " ");
+    const skinName = t(
+      skin.name.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]/g, " "),
+    );
 
     const isDiscovered = ownedSkins.includes(skinId);
     const isEquipped = equippedSkin === skinId;
@@ -96,7 +97,7 @@ function renderSecretCats(container, options = {}) {
     badge.classList.add("secret-skin-badge");
 
     const badgeText = document.createElement("span");
-    badgeText.textContent = isDiscovered ? "DISCOVERED" : "UNDISCOVERED";
+    badgeText.textContent = isDiscovered ? t("DISCOVERED") : t("UNDISCOVERED");
 
     badge.appendChild(badgeText);
     discoveryStatus.appendChild(badge);
@@ -124,7 +125,7 @@ function renderSecretCats(container, options = {}) {
 
     const progressLabel = document.createElement("p");
     progressLabel.classList.add("secret-skin-progress-label");
-    progressLabel.textContent = `Discovery progress: ${current}/${total}`;
+    progressLabel.textContent = t("Discovery progress: {n}/{total}", { n: current, total });
 
     const progressTrack = document.createElement("div");
     progressTrack.classList.add("secret-skin-progress-track");
@@ -151,7 +152,7 @@ function renderSecretCats(container, options = {}) {
     );
 
     if (!isDiscovered) {
-      actionButton.textContent = hint ? "Hint Revealed" : "Reveal Hint";
+      actionButton.textContent = hint ? t("Hint Revealed") : t("Reveal Hint");
 
       if (hint) {
         // same look as "Locked" on the Skins page
@@ -162,7 +163,7 @@ function renderSecretCats(container, options = {}) {
 
         // .btn is a flex row: its gap separates the two parts, a leading space would be trimmed
         const cost = document.createElement("span");
-        cost.textContent = `· ${HINT_COST} Dust`;
+        cost.textContent = t("· {n} Dust", { n: HINT_COST });
 
         actionButton.appendChild(cost);
 
@@ -173,12 +174,12 @@ function renderSecretCats(container, options = {}) {
         });
       }
     } else if (isEquipped) {
-      actionButton.textContent = "Equipped";
+      actionButton.textContent = t("Equipped");
       actionButton.disabled = true;
       actionButton.classList.add("btn-primary");
     } else {
       actionButton.classList.add("btn-secondary");
-      actionButton.textContent = "Equip";
+      actionButton.textContent = t("Equip");
 
       actionButton.addEventListener("click", (event) => {
         event.stopPropagation();
@@ -194,10 +195,10 @@ function renderSecretCats(container, options = {}) {
       hintSection.classList.add("secret-cat-hint");
 
       const hintTitle = document.createElement("span");
-      hintTitle.textContent = "Your hint";
+      hintTitle.textContent = t("Your hint");
 
       const hintText = document.createElement("p");
-      hintText.textContent = hint;
+      hintText.textContent = t(hint);
 
       hintSection.append(hintTitle, hintText);
 
@@ -296,14 +297,14 @@ function revealHint(skinId, container, options = {}) {
   }
 
   if ((state.dust ?? 0) < HINT_COST) {
-    showFeedback(`You need ${HINT_COST} Dust to reveal a hint.`);
+    showFeedback(t("You need {n} Dust to reveal a hint.", { n: HINT_COST }));
     return;
   }
 
   const hint = SECRET_HINTS[skinId];
 
   if (!hint) {
-    showFeedback("No hint is available for this cat yet.");
+    showFeedback(t("No hint is available for this cat yet."));
     return;
   }
 
@@ -314,7 +315,7 @@ function revealHint(skinId, container, options = {}) {
 
   renderSecretCats(container, options);
 
-  showFeedback(`You spent ${HINT_COST} Dust and revealed a hint!`);
+  showFeedback(t("You spent {n} Dust and revealed a hint!", { n: HINT_COST }));
 }
 
 function equipSecretSkin(skinId, skin, container, options = {}) {
@@ -339,7 +340,7 @@ function equipSecretSkin(skinId, skin, container, options = {}) {
 
   renderSecretCats(container, options);
 
-  showFeedback(`${skin.name} is now equipped!`);
+  showFeedback(t("{name} is now equipped!", { name: t(skin.name) }));
 }
 
 function saveProgress(options = {}) {

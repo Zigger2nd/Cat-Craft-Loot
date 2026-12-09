@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { state } from "../core/state.js";
 import { GENERATORS } from "../config/generators.js";
 import {
@@ -39,7 +40,7 @@ export function initGenerators(onChange) {
 
   list.innerHTML = "";
 
-  createCard("click", "Clicker", "/skins/cursor/cursor3.png", () => {
+  createCard("click", t("Clicker"), "/skins/cursor/cursor3.png", () => {
     if (!buyClick()) return;
     playUpgradeSound();
     save();
@@ -48,7 +49,7 @@ export function initGenerators(onChange) {
   });
 
   for (const [id, generator] of Object.entries(GENERATORS)) {
-    createCard(id, generator.name, generator.image, () => {
+    createCard(id, t(generator.name), generator.image, () => {
       const purchased = buyGenerator(id);
 
       if (!purchased) {
@@ -83,7 +84,7 @@ export function renderGenerators() {
     if (id === "click") {
       level = state.clickLevel;
       cost = getClickCost();
-      effectText = `+${formatNumber(getClickPower())} treats / click`;
+      effectText = t("+{n} treats / click", { n: formatNumber(getClickPower()) });
     } else {
       // locked generators (e.g. Box before its skill) are not shown at all
       card.hidden = !isGeneratorUnlocked(id);
@@ -91,7 +92,7 @@ export function renderGenerators() {
       level = state.generators[id] ?? 0;
       cost = getGeneratorCost(id);
       const totalCps = level * getGeneratorCps(id);
-      effectText = `+${formatNumber(totalCps)} treats / sec`;
+      effectText = t("+{n} treats / sec", { n: formatNumber(totalCps) });
     }
 
     card.querySelector(".gen-level").textContent = `LV. ${level}`;

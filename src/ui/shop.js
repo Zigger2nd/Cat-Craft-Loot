@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { state } from "../core/state.js";
 import { save } from "../storage/save.js";
 import { BACKGROUNDS } from "../config/backgrounds.js";
@@ -20,6 +21,8 @@ export function initShop(onChange) {
   const bedList = document.getElementById("bedList");
   const bowlList = document.getElementById("bowlList");
   const toyList = document.getElementById("toyList");
+  const boxList = document.getElementById("boxList");
+  const scratcherList = document.getElementById("scratcherList");
 
   const shopDustCount = document.getElementById("shopDustCount");
 
@@ -31,6 +34,8 @@ export function initShop(onChange) {
     !bedList ||
     !bowlList ||
     !toyList ||
+    !boxList ||
+    !scratcherList ||
     !shopDustCount
   ) {
     console.error("Shop elements are missing from index.html.", {
@@ -39,6 +44,8 @@ export function initShop(onChange) {
       bedList,
       bowlList,
       toyList,
+      boxList,
+      scratcherList,
       shopDustCount,
     });
 
@@ -202,23 +209,23 @@ export function initShop(onChange) {
 
     const itemName = document.createElement("h3");
     itemName.classList.add("background-name");
-    itemName.textContent = name;
+    itemName.textContent = t(name);
 
     const itemPrice = document.createElement("p");
     itemPrice.classList.add("background-price");
-    itemPrice.textContent = price === 0 ? "Free" : `${price} dust`;
+    itemPrice.textContent = price === 0 ? t("Free") : t("{n} dust", { n: price });
 
     const button = document.createElement("button");
     button.type = "button";
     button.classList.add("btn", "btn-primary", "background-action");
 
     if (equipped) {
-      button.textContent = "Equipped";
+      button.textContent = t("Equipped");
       button.disabled = true;
     } else if (owned) {
-      button.textContent = "Equip";
+      button.textContent = t("Equip");
     } else {
-      button.textContent = "Buy";
+      button.textContent = t("Buy");
       button.disabled = state.dust < price;
     }
 
@@ -356,6 +363,8 @@ export function initShop(onChange) {
     renderContainerSkins("beds", bedList);
     renderContainerSkins("bowls", bowlList);
     renderContainerSkins("toys", toyList);
+    renderContainerSkins("boxes", boxList);
+    renderContainerSkins("scratchers", scratcherList);
   }
 
   /* -------------------------------------------------------

@@ -153,4 +153,57 @@ export const CONTAINER_SKINS = {
       price: 150,
     },
   },
+
+  // kittens in boxes: shown in the scene once the Box generator is bought
+  boxes: {
+    box1: {
+      name: "Kraft Box",
+      image: "/skins/box/box32_1_kraft.png",
+      price: 0,
+      default: true,
+    },
+    box2: {
+      name: "Teal Box",
+      image: "/skins/box/box32_2_teal.png",
+      price: 50,
+    },
+    box3: {
+      name: "Pink Box",
+      image: "/skins/box/box32_3_pink.png",
+      price: 100,
+    },
+    box4: {
+      name: "Navy Box",
+      image: "/skins/box/box32_4_navy.png",
+      price: 150,
+    },
+  },
+
+  // scratching posts: shown in the scene once the Scratcher generator is bought
+  scratchers: {
+    scratcher1: {
+      name: "Kraft Scratcher",
+      image: "/skins/scratcher/scratcher32_1_kraft.png",
+      price: 0,
+      default: true,
+    },
+    scratcher2: {
+      name: "Teal Scratcher",
+      image: "/skins/scratcher/scratcher32_2_teal.png",
+      price: 50,
+    },
+    scratcher3: {
+      name: "Pink Scratcher",
+      image: "/skins/scratcher/scratcher32_3_pink.png",
+      price: 100,
+    },
+    scratcher4: {
+      name: "Navy Scratcher",
+      image: "/skins/scratcher/scratcher32_4_navy.png",
+      price: 150,
+    },
+  },
+
+
+
 };

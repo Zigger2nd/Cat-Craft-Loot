@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import {
   DAILY_REWARDS,
   REWARD_ICONS,
@@ -33,7 +34,7 @@ function createRewardRow(key, value, preview = false) {
 
   const label = document.createElement("span");
   label.classList.add("daily-reward-type");
-  label.textContent = key.charAt(0).toUpperCase() + key.slice(1);
+  label.textContent = t(key.charAt(0).toUpperCase() + key.slice(1));
 
   row.append(icon, label, amount);
 
@@ -54,7 +55,7 @@ function createRewardCard(id, reward) {
 
   const day = document.createElement("span");
   day.classList.add("daily-card-day");
-  day.textContent = `DAY ${Number(id) + 1}`;
+  day.textContent = t("DAY {n}", { n: Number(id) + 1 });
 
   const status = document.createElement("span");
   status.classList.add("daily-card-status");
@@ -89,11 +90,11 @@ function renderCurrentReward(todayIndex, canClaim) {
   const [id, reward] = rewardEntries[safeIndex];
   const dayNumber = Number(id) + 1;
 
-  badge.textContent = `TODAY'S LITTLE GIFT · DAY ${dayNumber}`;
+  badge.textContent = t("TODAY'S LITTLE GIFT · DAY {n}", { n: dayNumber });
 
   readyBadge.textContent = canClaim
-    ? `DAY ${dayNumber} IS READY`
-    : `DAY ${dayNumber} COLLECTED`;
+    ? t("DAY {n} IS READY", { n: dayNumber })
+    : t("DAY {n} COLLECTED", { n: dayNumber });
 
   preview.replaceChildren();
 
@@ -104,7 +105,7 @@ function renderCurrentReward(todayIndex, canClaim) {
   const previewDay = document.getElementById("dailyPreviewDay");
 
   if (previewDay) {
-    previewDay.textContent = `DAY ${dayNumber}`;
+    previewDay.textContent = t("DAY {n}", { n: dayNumber });
   }
 }
 
@@ -115,7 +116,7 @@ function renderProgress(claimedCount) {
   const safeCount = Math.min(claimedCount, totalDays);
 
   if (count) {
-    count.textContent = `${safeCount} of ${totalDays} rewards collected`;
+    count.textContent = t("{n} of {total} rewards collected", { n: safeCount, total: totalDays });
   }
 
   if (fill) {
@@ -180,10 +181,10 @@ export function renderDailyList() {
 
     if (status) {
       status.textContent = claimed
-        ? "Collected"
+        ? t("Collected")
         : today
-          ? "Today"
-          : "Coming up";
+          ? t("Today")
+          : t("Coming up");
     }
   }
 
@@ -193,10 +194,10 @@ export function renderDailyList() {
   claimButton.disabled = !canClaim;
 
   if (canClaim) {
-    claimButton.textContent = "Claim my reward";
+    claimButton.textContent = t("Claim my reward");
   } else if (claimedCount >= totalDays) {
-    claimButton.textContent = "All rewards collected!";
+    claimButton.textContent = t("All rewards collected!");
   } else {
-    claimButton.textContent = "Already collected";
+    claimButton.textContent = t("Already collected");
   }
 }

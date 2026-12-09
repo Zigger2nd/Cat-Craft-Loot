@@ -15,6 +15,7 @@
   font-family: var(--font-mono);
   font-size: 14px;
   color: var(--color-text-muted);
+  margin: 0;
 }
 .page-head > div {
   display: flex;

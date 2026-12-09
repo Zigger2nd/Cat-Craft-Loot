@@ -61,6 +61,7 @@ export const SKINS = {
     img: "/skins/cats/rare/batBear.png",
     bonuses: {
       cpsMultiplier: 1.05,
+      offlineMultiplier: 1.25,
     },
   },
   medCat: {
@@ -78,6 +79,7 @@ export const SKINS = {
     img: "/skins/cats/rare/ninjaCat.png",
     bonuses: {
       cpsMultiplier: 1.05,
+      critChanceBonus: 0.05,
     },
   },
   officeCat: {
@@ -95,6 +97,7 @@ export const SKINS = {
     img: "/skins/cats/rare/pervertCat.png",
     bonuses: {
       cpsMultiplier: 1.05,
+      clickPowerMultiplier: 1.1,
     },
   },
   scruffyCat: {
@@ -103,6 +106,7 @@ export const SKINS = {
     img: "/skins/cats/rare/scruffyCat.png",
     bonuses: {
       cpsMultiplier: 1.05,
+      duplicateDustMultiplier: 1.1,
     },
   },
   swimCat: {
@@ -111,6 +115,7 @@ export const SKINS = {
     img: "/skins/cats/rare/swimCat.png",
     bonuses: {
       cpsMultiplier: 1.05,
+      bubbleRewardMultiplier: 1.2,
     },
   },
   winnerCat: {
@@ -119,6 +124,7 @@ export const SKINS = {
     img: "/skins/cats/rare/winnerCat.png",
     bonuses: {
       cpsMultiplier: 1.05,
+      streakClickEvery: 10,
     },
   },
   zoroCat: {
@@ -137,7 +143,7 @@ export const SKINS = {
     img: "/skins/cats/epic/adventureCat.png",
     bonuses: {
       cpsMultiplier: 1.15,
-      duplicateDustMultiplier: 1.05,
+      bubbleSpawnMultiplier: 1.25,
     },
   },
   angelCat: {
@@ -155,6 +161,7 @@ export const SKINS = {
     img: "/skins/cats/epic/devilCat.png",
     bonuses: {
       cpsMultiplier: 1.15,
+      rageDurationMultiplier: 2,
     },
   },
   mageCat: {
@@ -172,6 +179,7 @@ export const SKINS = {
     img: "/skins/cats/epic/pumpkinCat.png",
     bonuses: {
       cpsMultiplier: 1.15,
+      bedCpsMultiplier: 1.2,
     },
   },
   watermelonCat: {
@@ -199,6 +207,7 @@ export const SKINS = {
     img: "/skins/cats/legendary/helloCat.png",
     bonuses: {
       cpsMultiplier: 1.25,
+      clickPowerMultiplier: 1.5,
     },
   },
   lordCat: {
@@ -207,6 +216,8 @@ export const SKINS = {
     img: "/skins/cats/legendary/lordCat.png",
     bonuses: {
       cpsMultiplier: 1.25,
+      critChanceBonus: 0.5,
+      critDamageBonus: 1,
     },
   },
   pinkBear: {
@@ -215,6 +226,7 @@ export const SKINS = {
     img: "/skins/cats/legendary/pinkBear.png",
     bonuses: {
       cpsMultiplier: 1.25,
+      energyRegenMultiplier: 1.5,
     },
   },
   pinkpervCat: {
@@ -231,17 +243,32 @@ export const SKINS = {
     rarity: "secret",
     img: "/skins/cats/secret/secretCat.png",
     frames: { cols: 1, rows: 1 },
+    bonuses: {
+      cpsMultiplier: 1.35,
+      critChanceBonus: 0.1,
+      goldenCatSpawnChanceBonus: 0.1,
+    },
   },
   alienCat: {
     name: "Alien Cat",
     rarity: "secret",
     img: "/skins/cats/secret/alienCat.gif",
     frames: { cols: 1, rows: 1 },
+    bonuses: {
+      cpsMultiplier: 1.35,
+      boxCpsMultiplier: 2,
+      scratcherCpsMultiplier: 2,
+    },
   },
   oxyCat: {
     name: "Oxy Cat",
     rarity: "secret",
     img: "/skins/cats/secret/oxyCat.gif",
     frames: { cols: 1, rows: 1 },
+    bonuses: {
+      cpsMultiplier: 1.35,
+      clickPowerMultiplier: 1.5,
+      rageGainMultiplier: 1.5,
+    },
   },
 };

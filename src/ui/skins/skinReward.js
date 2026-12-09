@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
 
 const rewardDialog = document.getElementById("skinRewardDialog");
@@ -25,8 +26,8 @@ export function showSkinReward(skin) {
   rewardSkinImage.style.backgroundPosition = "0 0";
   rewardSkinImage.style.backgroundRepeat = "no-repeat";
 
-  rewardSkinName.textContent = skin.name;
-  rewardSkinRarity.textContent = skin.rarity.toUpperCase();
+  rewardSkinName.textContent = t(skin.name);
+  rewardSkinRarity.textContent = t(capitalize(skin.rarity)).toUpperCase();
 
   rewardSkinRarity.className = `reward-rarity rarity-${skin.rarity.toLowerCase()}`;
 
@@ -43,3 +44,7 @@ function closeReward() {
 
 closeRewardBtn?.addEventListener("click", closeReward);
 claimRewardBtn?.addEventListener("click", closeReward);
+
+function capitalize(word) {
+  return word.charAt(0).toUpperCase() + word.slice(1);
+}

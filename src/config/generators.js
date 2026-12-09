@@ -24,14 +24,14 @@ export const GENERATORS = {
   },
   scratcher: {
     name: "Scratcher",
-    image: "/skins/containerBed/bed.png",
+    image: "/skins/scratcher/scratcher32_1_kraft.png",
     baseCost: 150000,
     growth: 1.15,
     cps: 1000,
   },
   box: {
     name: "Box",
-    image: "/skins/containerBed/bed.png",
+    image: "/skins/box/box32_1_kraft.png",
     baseCost: 1500000,
     growth: 1.15,
     cps: 10000,

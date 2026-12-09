@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { redeemCode } from "../core/promo.js";
 import { SKINS } from "../config/skins.js";
 import { assetUrl } from "../config/paths.js";
@@ -20,7 +21,7 @@ export function initPromo(onChange) {
 
     if (!result.ok) {
       message.textContent =
-        result.reason === "used" ? "Code already used" : "Wrong code";
+        result.reason === "used" ? t("Code already used") : t("Wrong code");
       return;
     }
 

@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { assetUrl } from "../../config/paths.js";
 import { PUZZLE, PUZZLE_IMG, PUZZLE_REWARD_SKIN } from "../../config/puzzle.js";
 import { findSecretCat } from "../../core/puzzle.js";
@@ -34,7 +35,7 @@ export function initSecretPuzzle({ notifyAchievements, render }) {
     element.addEventListener("click", () => {
       const result = findSecretCat(catId);
       if (!result.ok) return;
-      showToast("Secret Cat Found!", `${result.count}/${PUZZLE.length}`);
+      showToast(t("Secret Cat Found!"), `${result.count}/${PUZZLE.length}`);
       if (result.justCompleted) {
         const skin = SKINS[PUZZLE_REWARD_SKIN];
 

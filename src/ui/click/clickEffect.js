@@ -1,6 +1,7 @@
+import { t } from "../../i18n/i18n.js";
 import { formatNumber } from "../../utils/format.js";
 
-export function showClickEffect(event, amount, isCrit) {
+export function showClickEffect(event, amount, isCrit, isStreak = false) {
   const container = document.querySelector(".cat-container");
 
   if (!container) {
@@ -20,8 +21,9 @@ export function showClickEffect(event, amount, isCrit) {
         }`
       : amount;
 
-  effect.textContent = isCrit ? `CRIT! ${formattedAmount}` : formattedAmount;
-  effect.classList.toggle("crit", isCrit);
+  const label = [isStreak && t("STREAK!"), isCrit && t("CRIT!")].filter(Boolean);
+  effect.textContent = [...label, formattedAmount].join(" ");
+  effect.classList.toggle("crit", Boolean(isCrit || isStreak));
 
   effect.style.left = `${event.clientX - rect.left}px`;
   effect.style.top = `${event.clientY - rect.top}px`;

@@ -93,7 +93,7 @@
 .collection-card {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 6px;
   padding: 16px;
 }
 
@@ -117,6 +117,7 @@
 .collection-hint {
   font-size: 14px;
   color: var(--color-text-muted);
+  margin: 2px;
 }
 
 .sidebar-version {
@@ -152,4 +153,19 @@
   margin: 0;
   accent-color: var(--color-accent);
   cursor: pointer;
+}
+
+/* EN / RU / LV (uses the shared .tab look) */
+.lang-switch {
+  display: flex;
+  gap: 4px;
+}
+
+.lang-btn {
+  flex: 1;
+  justify-content: center;
+  height: 32px;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
 }
