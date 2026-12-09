@@ -15,8 +15,8 @@
     clickBonus        + fraction to click power        (0.1  = +10%)
     cpsBonus          + fraction to total CPS          (0.1  = +10%)
     ballCpsBonus      + fraction to ball generators    (5    = +500%)
-    bowlCpsBonus      + fraction to bowl generators    (1    = +100%)
-    bedCpsBonus       + fraction to bed generators     (0.3  = +30%)
+    bowlCpsBonus      + fraction to bowl generators    (2    = +200%)
+    bedCpsBonus       + fraction to bed generators     (1    = +100%)
     critChance        + crit chance                    (0.2  = +20%)
     critDamage        + crit damage                    (0.5  = +50%)
     rageCooldown      + change of rage cooldown        (-0.5 = -50%)
@@ -75,7 +75,7 @@ export const SKILL_TREE = {
   //+
   bowl: {
     name: "Breakfast",
-    desc: "Bowl CPS +100%",
+    desc: "Bowl CPS +200%",
     img: "/skillTree/catSkill3_2.png",
     parent: "fish",
     pos: { col: 2, row: 3 },
@@ -116,12 +116,12 @@ export const SKILL_TREE = {
   //+
   bed: {
     name: "Cozy Bed",
-    desc: "Bed CPS +30%",
+    desc: "Bed CPS +100%",
     img: "/skillTree/catSkill4_2.png",
     parent: "bowl",
     pos: { col: 2, row: 4 },
     cost: { prestige: 4 },
-    effects: [{ type: "bedCpsBonus", value: 0.3 }],
+    effects: [{ type: "bedCpsBonus", value: 1 }],
   },
   //+
   criticalStrike: {
@@ -210,7 +210,7 @@ export const SKILL_TREE = {
   },
   exponentialClick: {
     name: "Rage of the Cat",
-    desc: "Exponential click upgrade",
+    desc: "Each click also gives 1% of your CPS",
     img: "/skillTree/catSkill6_3.png",
     parent: "skinEffect",
     pos: { col: 3, row: 6 },

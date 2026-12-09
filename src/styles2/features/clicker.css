@@ -79,19 +79,6 @@
   }
 }
 
-.container-bowl {
-  position: absolute;
-  width: 100px;
-  height: 100px;
-  right: 20px;
-  bottom: 90px;
-  object-fit: contain;
-  image-rendering: pixelated;
-  pointer-events: none;
-  user-select: none;
-  z-index: 2;
-}
-
 /* Box generator: a kitten in a box, on the floor between the cat and the bowl */
 .container-box {
   position: absolute;
@@ -101,9 +88,8 @@
   bottom: 70px;
   object-fit: contain;
   image-rendering: pixelated;
-  pointer-events: none;
   user-select: none;
-  z-index: 0; /* behind the cat (z-index 1) if they overlap */
+  z-index: 0; /* behind the cat (.sprite z-index 2) if they overlap */
 }
 
 /* phones: the scene is narrow and the cat fills the middle,
@@ -127,9 +113,8 @@
   bottom: 110px;
   object-fit: contain;
   image-rendering: pixelated;
-  pointer-events: none;
   user-select: none;
-  z-index: 0; /* behind the bed and the cat */
+  z-index: 0; /* behind the cat (.sprite z-index 2) */
 }
 
 @media (max-width: 900px) {
@@ -141,22 +126,6 @@
   }
 }
 
-.container-toy {
-  position: absolute;
-  left: 0;
-  top: 0;
-
-  width: 96px;
-  height: 96px;
-
-  object-fit: contain;
-  image-rendering: pixelated;
-
-  pointer-events: none;
-  user-select: none;
-
-  z-index: 0;
-}
 /* =========================================
    CAT CONTAINER
 ========================================= */

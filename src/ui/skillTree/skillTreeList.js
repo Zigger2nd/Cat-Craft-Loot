@@ -12,6 +12,7 @@ import {
   getTreatsToNextPrestige,
 } from "../../core/prestige.js";
 import { formatNumber } from "../../utils/format.js";
+import { getPrestigeMultiplier } from "../../core/economy.js";
 import { createSound } from "../../core/audio.js";
 
 // Played when a skill is learned with the Buy button
@@ -208,6 +209,10 @@ function renderSkillDetail() {
 
   document.getElementById("prestigeNext").textContent = formatNumber(
     getTreatsToNextPrestige(),
+  );
+
+  document.getElementById("prestigeBonus").textContent = formatNumber(
+    Math.round((getPrestigeMultiplier() - 1) * 100),
   );
 
   const gain = getPrestigeGain();

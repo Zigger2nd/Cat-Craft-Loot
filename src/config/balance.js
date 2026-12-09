@@ -32,4 +32,8 @@ export const CRIT = { baseChance: 0, baseMultiplier: 2, maxChance: 1 };
 
 export const GOLDEN_CAT_MULTIPLIER = 10;
 
-export const PRESTIGE = { divisor: 1_000_000 };
+export const PRESTIGE = {
+  divisor: 2_000_000, // PP = floor(sqrt(total treats / divisor)): bigger = slower prestige
+  // every PP earned by Rewind (even if spent in the skill tree): +10% CPS and click
+  bonusPerPoint: 0.1,
+};

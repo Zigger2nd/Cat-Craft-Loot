@@ -3,13 +3,18 @@ import { CLICK_UPGRADE } from "../config/upgrades.js";
 import { GENERATORS } from "../config/generators.js";
 import { addRage, isRageActive } from "./rage.js";
 import { getSkinBonuses } from "./skinBonuses.js";
-import { RAGE, CRIT, GOLDEN_CAT_MULTIPLIER } from "../config/balance.js";
+import { RAGE, CRIT, GOLDEN_CAT_MULTIPLIER, PRESTIGE } from "../config/balance.js";
 import { getSkillBonus, getSkillMultiplier, hasSkill } from "./skillTree.js";
 
 // A generator with `unlockSkill` in its config can be bought only after that skill
 export function isGeneratorUnlocked(id) {
   const skill = GENERATORS[id]?.unlockSkill;
   return !skill || hasSkill(skill);
+}
+
+// Permanent Rewind bonus: each PP earned so far adds PRESTIGE.bonusPerPoint
+export function getPrestigeMultiplier() {
+  return 1 + (Number(state.prestigeEarned) || 0) * PRESTIGE.bonusPerPoint;
 }
 
 export function getCritChance() {
@@ -28,6 +33,7 @@ export function getCritMultiplier() {
   );
 }
 
+const CPS_PER_CLICK = 0.01; // "Rage of the Cat": a click also gives 1% of CPS
 const STREAK_MULTIPLIER = 10; // winnerCat: every Nth click is worth ×10
 
 export function clickCat(multiplier = 1) {
@@ -56,17 +62,18 @@ export function clickCat(multiplier = 1) {
 export function getClickPower() {
   const base = 1 + state.clickLevel * CLICK_UPGRADE.powerPerLevel;
 
-  const hasExponentialClick = getSkillBonus("exponentialClick") > 0;
-
-  let totalTreatsBonus = 0;
-  if (hasExponentialClick && state.stats?.totalTreats > 0) {
-    totalTreatsBonus = Math.floor(Math.log10(state.stats.totalTreats + 1) * 15);
-  }
+  // "Rage of the Cat" skill: every click also gives 1% of the current CPS.
+  // Added after the click bonuses below: CPS already contains the PP bonus,
+  // so it must not be multiplied by it a second time (that snowballs)
+  const cpsShare =
+    getSkillBonus("exponentialClick") > 0 ? getCps() * CPS_PER_CLICK : 0;
 
   return (
-    (base + totalTreatsBonus) *
-    (1 + getSkillBonus("clickBonus")) *
-    (getSkinBonuses().clickPowerMultiplier ?? 1) *
+    (base *
+      (1 + getSkillBonus("clickBonus")) *
+      (getSkinBonuses().clickPowerMultiplier ?? 1) *
+      getPrestigeMultiplier() +
+      cpsShare) *
     (isRageActive()
       ? RAGE.clickMultiplier * getSkillMultiplier("rageEffect")
       : 1) *
@@ -140,15 +147,29 @@ export function getGeneratorCps(id) {
   return generator.cps * multiplier;
 }
 
+// Multipliers that apply to the whole CPS: "Fish" skill, cat skin, PP bonus
+function getGlobalCpsMultiplier() {
+  return (
+    (1 + getSkillBonus("cpsBonus")) *
+    (getSkinBonuses().cpsMultiplier ?? 1) *
+    getPrestigeMultiplier()
+  );
+}
+
+// What all owned generators of one type really give per second
+// (shown on its card on Home; the cards add up to getCps())
+export function getGeneratorTotalCps(id) {
+  return (
+    (state.generators[id] ?? 0) * getGeneratorCps(id) * getGlobalCpsMultiplier()
+  );
+}
+
 export function getCps() {
   let totalCps = 0;
-  const bonuses = getSkinBonuses();
 
   for (const id of Object.keys(GENERATORS)) {
     totalCps += (state.generators[id] ?? 0) * getGeneratorCps(id);
   }
 
-  return (
-    totalCps * (1 + getSkillBonus("cpsBonus")) * (bonuses.cpsMultiplier ?? 1)
-  );
+  return totalCps * getGlobalCpsMultiplier();
 }

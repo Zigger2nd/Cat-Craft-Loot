@@ -57,7 +57,16 @@ export function load() {
         typeof savedData === "object" &&
         !Array.isArray(savedData)
       ) {
-        Object.assign(state, savedData);
+        if (savedData.version === state.version) {
+          Object.assign(state, savedData);
+        } else {
+          // save from an older version of the game: progress is reset,
+          // the player starts a new game (the checks below still run)
+          console.info(
+            `Old save (version ${savedData.version}) was reset to version ${state.version}.`,
+          );
+          localStorage.removeItem("save");
+        }
       }
     }
   } catch (error) {

@@ -4,7 +4,7 @@ import { GENERATORS } from "../config/generators.js";
 import {
   getGeneratorCost,
   buyGenerator,
-  getGeneratorCps,
+  getGeneratorTotalCps,
   buyClick,
   getClickCost,
   getClickPower,
@@ -91,7 +91,7 @@ export function renderGenerators() {
 
       level = state.generators[id] ?? 0;
       cost = getGeneratorCost(id);
-      const totalCps = level * getGeneratorCps(id);
+      const totalCps = getGeneratorTotalCps(id);
       effectText = t("+{n} treats / sec", { n: formatNumber(totalCps) });
     }
 
