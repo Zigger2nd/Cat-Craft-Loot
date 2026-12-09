@@ -4,6 +4,7 @@ import { BACKGROUNDS } from "../config/backgrounds.js";
 import { SKINS } from "../config/skins.js";
 import { assetUrl } from "../config/paths.js";
 import { showSkinReward } from "../ui/skins/skinReward.js";
+import { createSound } from "../core/audio.js";
 
 const FOREST_BACKGROUND_ID = "forest_fireflies_night";
 const ALIEN_SKIN_ID = "alienCat";
@@ -14,6 +15,8 @@ const UFO_BEAM_IMAGE = assetUrl("/skins/ufoEvent/UFO_beam.gif");
 const ALIEN_CAT_IMAGE = assetUrl("/skins/cats/secret/alienCat.gif");
 
 const UFO_SIZE = 160;
+
+const playUfoSound = createSound("/sounds/ufo.mp3", 0.5);
 
 const FIRST_UFO_DURATION = 5_000;
 const SECOND_UFO_DURATION = 10_000;
@@ -154,6 +157,7 @@ function finishUfoEvent() {
 
   clearEventTimers();
   removeUfoElements();
+  playUfoSound.stop();
 
   eventRunning = false;
 
@@ -187,6 +191,7 @@ export function triggerUfoEvent() {
   container.classList.add("ufo-event-active");
 
   showFirstUfo(container);
+  playUfoSound();
 
   scheduleEventAction(() => {
     showSecondUfo();

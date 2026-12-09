@@ -25,6 +25,19 @@
     <!-- ==================== HEADER ==================== -->
 
     <header class="game-header">
+      <!-- phones only: opens the sidebar as a slide-in menu -->
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Open menu"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+        <span class="menu-toggle-bar"></span>
+      </button>
+
       <a href="#home" class="logo" aria-label="Cat Craft & Loot: go to home">
         <div class="logo-image"></div>
         <div class="logo-text">
@@ -77,7 +90,7 @@
     <div class="game-layout">
       <!-- SIDEBAR -->
 
-      <aside class="sidebar">
+      <aside class="sidebar" id="sidebar">
         <div class="sidebar-top">
           <p class="sidebar-caption">A little world of cats</p>
 
@@ -148,9 +161,37 @@
             <p class="collection-hint">One cozy collection, growing.</p>
           </div>
 
+          <div class="volume-controls">
+            <label class="volume-row">
+              <span class="volume-label">Music</span>
+              <input
+                type="range"
+                id="musicVolume"
+                class="volume-slider"
+                min="0"
+                max="1"
+                step="0.05"
+              />
+            </label>
+            <label class="volume-row">
+              <span class="volume-label">Sounds</span>
+              <input
+                type="range"
+                id="sfxVolume"
+                class="volume-slider"
+                min="0"
+                max="1"
+                step="0.05"
+              />
+            </label>
+          </div>
+
           <p class="sidebar-version">CAT CRAFT &amp; LOOT · v2.0</p>
         </div>
       </aside>
+
+      <!-- phones only: dark layer behind the open menu, a tap closes it -->
+      <div class="sidebar-backdrop"></div>
 
       <!-- ==================== MAIN CONTENT ==================== -->
 
@@ -867,10 +908,19 @@
               </p>
             </div>
 
-            <a href="#home" class="btn btn-primary btn-lg intro-home-btn">
-              Back to my cozy corner
-              <span aria-hidden="true">→</span>
-            </a>
+            <div class="intro-welcome-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-lg intro-replay-btn"
+              >
+                Replay guide
+              </button>
+
+              <a href="#home" class="btn btn-primary btn-lg intro-home-btn">
+                Back to my cozy corner
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </section>
 
           <!-- GAME GUIDE -->
@@ -1004,11 +1054,14 @@
               </article>
 
               <article class="intro-resource-card">
-                <img src="/skins/rage.png" alt="Rage icon" />
+                <img src="/skillTree/PP.png" alt="Prestige Points icon" />
 
                 <div class="intro-resource-definition">
-                  <h3>Rage</h3>
-                  <p>A separate progress indicator as you click.</p>
+                  <h3>PP</h3>
+                  <p>
+                    Prestige Points from a Rewind. Spend them on permanent
+                    skills in the Skill Tree.
+                  </p>
                 </div>
               </article>
             </div>
@@ -1187,6 +1240,30 @@
     <!-- TOAST NOTIFICATIONS -->
 
     <div id="toastContainer" class="toast-container" popover="manual"></div>
+
+    <!-- TUTORIAL -->
+    <div id="tutorial" class="tutorial" hidden>
+      <div class="tutorial-blocker"></div>
+      <div class="tutorial-spotlight"></div>
+
+      <div class="tutorial-card" role="dialog" aria-live="polite">
+        <span class="tutorial-step"></span>
+        <h2 class="tutorial-title"></h2>
+        <p class="tutorial-text"></p>
+
+        <div class="tutorial-actions">
+          <button type="button" class="btn btn-secondary tutorial-skip">
+            Skip
+          </button>
+          <button type="button" class="btn btn-secondary tutorial-back">
+            Back
+          </button>
+          <button type="button" class="btn btn-primary tutorial-next">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== SCRIPTS ==================== -->
 

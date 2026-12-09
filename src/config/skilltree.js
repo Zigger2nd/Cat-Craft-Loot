@@ -159,13 +159,13 @@ export const SKILL_TREE = {
   },
   newGenerator: {
     name: "Cardboard Box",
-    desc: "Adds a new generator WIP",
+    desc: "Unlocks the Box generator",
     img: "/skillTree/catSkill5_2.png",
     parent: "bed",
     pos: { col: 2, row: 5 },
     cost: { prestige: 5 },
+    // the generator itself checks this skill: see `unlockSkill` in config/generators.js
     effects: [{ type: "unlock", value: "generator" }],
-    wip: true,
   },
   //+
   skinEffect: {

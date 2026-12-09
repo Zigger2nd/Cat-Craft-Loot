@@ -40,7 +40,10 @@ import {
   renderSkillTree,
 } from "./ui/skillTree/skillTreeList.js";
 import { initPromo, renderPromo } from "./ui/promo.js";
+import { initTutorial } from "./ui/tutorial.js";
+import { initMobileMenu } from "./ui/mobileMenu.js";
 
+import { initMusic } from "./ui/music.js";
 function renderAll() {
   renderHeader();
   renderHome();
@@ -87,7 +90,10 @@ initSkillTree(renderAll);
 initSecretPuzzle({ render: renderAll, notifyAchievements });
 initPromo(renderAll);
 startGameLoop({ render: renderAll, notifyAchievements });
+initMusic();
+initMobileMenu();
 initRouter();
+initTutorial();
 if (import.meta.env.DEV) {
   window.debugGameState = state;
   window.applyBackground = applyBackground;
@@ -95,7 +101,7 @@ if (import.meta.env.DEV) {
 }
 
 // ############################Save Changes##################################
-/* document.addEventListener("visibilitychange", () => {
+document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") {
     save();
   }
@@ -103,4 +109,3 @@ if (import.meta.env.DEV) {
 
 window.addEventListener("pagehide", save);
 window.addEventListener("beforeunload", save);
- */

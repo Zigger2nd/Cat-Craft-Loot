@@ -3,6 +3,7 @@
 @import "./base/layout.css";
 @import "./base/header.css";
 @import "./base/navBar.css";
+@import "./base/mobile.css";
 
 @import "./components/button.css";
 @import "./components/icon.css";
@@ -27,3 +28,4 @@
 @import "./features/lootbox.css";
 @import "./features/shop.css";
 @import "./features/skill-tree.css";
+@import "./features/tutorials.css";

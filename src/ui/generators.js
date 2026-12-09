@@ -7,8 +7,10 @@ import {
   buyClick,
   getClickCost,
   getClickPower,
+  isGeneratorUnlocked,
 } from "../core/economy.js";
 import { assetUrl } from "../config/paths.js";
+import { createSound } from "../core/audio.js";
 import { save } from "../storage/save.js";
 import { initContainerItems } from "./container/containerItems.js";
 import { formatNumber } from "../utils/format.js";
@@ -16,11 +18,8 @@ import { formatNumber } from "../utils/format.js";
 const list = document.getElementById("generatorList");
 const tpl = document.getElementById("generatorCardTpl");
 
-const generatorSounds = {
-  toy: new Audio(assetUrl("/sounds/toy2.mp3")),
-  bowl: new Audio(assetUrl("/sounds/bowl2.mp3")),
-  bed: new Audio(assetUrl("/sounds/sleep.mp3")),
-};
+// One sound for every upgrade on the Home page (Clicker and all generators)
+const playUpgradeSound = createSound("/sounds/upgrade.mp3", 0.5);
 
 function createCard(id, name, image, onBuy) {
   const card = tpl.content.firstElementChild.cloneNode(true);
@@ -42,6 +41,7 @@ export function initGenerators(onChange) {
 
   createCard("click", "Clicker", "/skins/cursor/cursor3.png", () => {
     if (!buyClick()) return;
+    playUpgradeSound();
     save();
     onChange();
     renderGenerators();
@@ -55,15 +55,7 @@ export function initGenerators(onChange) {
         return;
       }
 
-      const sound = generatorSounds[id];
-
-      if (sound) {
-        sound.currentTime = 0;
-
-        sound.play().catch((error) => {
-          console.warn("Could not play generator sound:", error);
-        });
-      }
+      playUpgradeSound();
 
       initContainerItems();
 
@@ -93,6 +85,9 @@ export function renderGenerators() {
       cost = getClickCost();
       effectText = `+${formatNumber(getClickPower())} treats / click`;
     } else {
+      // locked generators (e.g. Box before its skill) are not shown at all
+      card.hidden = !isGeneratorUnlocked(id);
+
       level = state.generators[id] ?? 0;
       cost = getGeneratorCost(id);
       const totalCps = level * getGeneratorCps(id);

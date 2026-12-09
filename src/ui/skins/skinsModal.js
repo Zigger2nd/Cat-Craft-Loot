@@ -1,6 +1,10 @@
 import { state } from "../../core/state.js";
 import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
+import { createSound } from "../../core/audio.js";
+
+// same click as the sidebar, for switching tabs
+const playTabSound = createSound("/sounds/sidebar.mp3", 0.4);
 
 const rarities = ["all", "common", "rare", "epic", "legendary"];
 
@@ -79,6 +83,7 @@ export function initSkinsModal() {
       const rarity = button.dataset.rarity;
 
       if (!rarities.includes(rarity)) return;
+      if (rarity !== selectedRarity) playTabSound();
 
       selectedRarity = rarity;
 

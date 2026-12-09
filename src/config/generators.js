@@ -22,4 +22,19 @@ export const GENERATORS = {
     growth: 1.15,
     cps: 100,
   },
+  scratcher: {
+    name: "Scratcher",
+    image: "/skins/containerBed/bed.png",
+    baseCost: 150000,
+    growth: 1.15,
+    cps: 1000,
+  },
+  box: {
+    name: "Box",
+    image: "/skins/containerBed/bed.png",
+    baseCost: 1500000,
+    growth: 1.15,
+    cps: 10000,
+    unlockSkill: "newGenerator", // hidden until "Cardboard Box" is learned in the skill tree
+  },
 };

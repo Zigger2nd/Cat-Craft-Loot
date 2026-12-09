@@ -11,16 +11,13 @@ import { assetUrl } from "../config/paths.js";
 import { notifyAchievements } from "../core/achievements.js";
 import { state } from "../core/state.js";
 import { LOOTBOX } from "../config/balance.js";
+import { createSound } from "../core/audio.js";
 
 // Sound played when the lootbox reel starts spinning.
-const lootboxSound = new Audio(assetUrl("/sounds/lootbox.mp3"));
-lootboxSound.preload = "auto";
-lootboxSound.volume = 0.5;
+const playLootboxSound = createSound("/sounds/lootbox.mp3", 0.5);
 
 // Sound played when the player receives a new skin.
-const rewardSound = new Audio(assetUrl("/sounds/reward.mp3"));
-rewardSound.preload = "auto";
-rewardSound.volume = 0.5;
+const playRewardSound = createSound("/sounds/reward.mp3", 0.5);
 
 export function initLootboxFlow(render) {
   const dialog = document.getElementById("lootboxDialog");
@@ -39,22 +36,6 @@ export function initLootboxFlow(render) {
   // Both "Open box" and "One more time" start a spin.
   openBoxBtn.addEventListener("click", startSpin);
   againBtn.addEventListener("click", startSpin);
-
-  function playLootboxSound() {
-    lootboxSound.currentTime = 0;
-
-    lootboxSound.play().catch((error) => {
-      console.warn("Could not play lootbox sound:", error);
-    });
-  }
-
-  function playRewardSound() {
-    rewardSound.currentTime = 0;
-
-    rewardSound.play().catch((error) => {
-      console.warn("Could not play reward sound:", error);
-    });
-  }
 
   function startSpin() {
     if (isSpinning) {

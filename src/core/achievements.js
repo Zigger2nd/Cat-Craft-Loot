@@ -3,7 +3,7 @@ import { ACHIEVEMENTS } from "../config/achievements.js";
 import { SKINS } from "../config/skins.js";
 import { showToast } from "../ui/toast.js";
 import { save } from "../storage/save.js";
-import { assetUrl } from "../config/paths.js";
+import { createSound } from "./audio.js";
 
 const countSkins = (rarity) =>
   state.ownedSkins.filter((id) => SKINS[id]?.rarity === rarity).length;
@@ -66,18 +66,15 @@ function checkAchievements() {
   return unlocked;
 }
 
-const achievementSound = new Audio(assetUrl("/sounds/achievement.mp3"));
-achievementSound.volume = 1;
+const playAchievementSound = createSound("/sounds/achievement.mp3", 1);
 
 export function notifyAchievements() {
   const unlocked = checkAchievements();
 
   for (const a of unlocked) {
-    showToast("Achievement unlocked!", a.name);
-    achievementSound.currentTime = 0;
-    achievementSound.play().catch((error) => {
-      console.warn("Could not play achievement sound:", error);
-    });
+    // own jingle below, so no generic notification sound
+    showToast("Achievement unlocked!", a.name, { sound: false });
+    playAchievementSound();
   }
 
   if (unlocked.length > 0) {

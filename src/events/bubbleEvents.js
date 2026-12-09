@@ -7,6 +7,9 @@ import { getSkinBonuses } from "../core/skinBonuses.js";
 import { getSkillMultiplier } from "../core/skillTree.js";
 import { getCps, getClickPower } from "../core/economy.js";
 import { save } from "../storage/save.js";
+import { createSound } from "../core/audio.js";
+
+const playBubblePop = createSound("/sounds/bubblePop.mp3", 0.5);
 
 const BUBBLE_DURATION = 25_000;
 
@@ -267,6 +270,7 @@ function spawnBubble(event) {
       return;
     }
 
+    playBubblePop();
     const message = collectReward(event);
 
     if (message) {

@@ -1,6 +1,7 @@
 import { state } from "./state.js";
 import { PRESTIGE } from "../config/balance.js";
 import { save } from "../storage/save.js";
+import { GENERATORS } from "../config/generators.js";
 
 export function getTotalPrestige() {
   return Math.floor(Math.sqrt(state.stats.totalTreats / PRESTIGE.divisor));
@@ -28,7 +29,10 @@ export function rewind() {
 
   state.treats = 0;
   state.clickLevel = 0;
-  state.generators = { toy: 0, bowl: 0, bed: 0 };
+  // every generator from the config back to 0 (new ones are included automatically)
+  state.generators = Object.fromEntries(
+    Object.keys(GENERATORS).map((id) => [id, 0]),
+  );
   state.rage = 0;
   state.ragePhase = "idle";
 
