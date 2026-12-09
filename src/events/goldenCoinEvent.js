@@ -15,8 +15,8 @@ const SPINNING_COIN = assetUrl("/skins/coins/gold_spin.png");
 
 const BASE_GOLDEN_CAT_SPAWN_CHANCE = 0.2;
 
-const MIN_SPAWN_DELAY = 6_000;
-const MAX_SPAWN_DELAY = 18_000;
+const MIN_SPAWN_DELAY = 60_000;
+const MAX_SPAWN_DELAY = 180_000;
 
 const COIN_LIFETIME = 25_000;
 const RAIN_DURATION = 60_000;
