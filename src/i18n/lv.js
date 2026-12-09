@@ -45,8 +45,8 @@ export default {
   "Skins collected": "Savākti tērpi",
   "Explore my collection": "Skatīt kolekciju",
   "A little help from your favorites": "Neliela palīdzība no mīluļiem",
-  "A little something is waiting. Your Day 3 reward is ready!":
-    "Tevi kaut kas gaida. Dienas balva ir gatava!",
+  "A little something is waiting. Your Day {n} reward is ready!":
+    "Tevi kaut kas gaida. {n}. dienas balva ir gatava!",
   "Collect daily reward →": "Saņemt balvu →",
   Upgrade: "Uzlabot",
   Clicker: "Klikšķis",
@@ -235,6 +235,9 @@ export default {
   "PP bonus: +": "PP bonuss: +",
   "% treats": "% gardumu",
   "Every PP earned by Rewind: +10% treats": "Katrs ar Rewind iegūtais PP: +10% gardumu",
+  "Next ad in {time}": "Nākamā reklāma pēc {time}",
+  "Ad is ready": "Reklāma ir pieejama",
+  "Golden Cat ×{n} · {time}": "Zelta kaķis ×{n} · {time}",
   "Next PP in": "Nākamais PP pēc",
   treats: "gardumiem",
   Owned: "Apgūts",

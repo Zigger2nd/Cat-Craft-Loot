@@ -69,3 +69,36 @@
     transform: translate3d(var(--coin-drift, 30px), 600px, 0);
   }
 }
+
+/* "Golden Cat ×10 · 0:42" badge at the top of the scene while the event runs
+   (created and removed by events/goldenCoinEvent.js) */
+.golden-timer {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 20; /* over the cat and the falling coins */
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: #fff4cc;
+  border: 2px solid #e0b445;
+  border-radius: var(--radius-md);
+  box-shadow: 0 3px 0 rgb(160 120 30 / 25%);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #7a5410;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: goldenCoinAppear 0.35s ease-out;
+}
+
+.golden-timer.is-ending {
+  animation: goldenTimerPulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes goldenTimerPulse {
+  to {
+    scale: 1.08;
+    border-color: #c98a1a;
+  }
+}

@@ -119,6 +119,10 @@ export function initSkillTree(onChange) {
     card.addEventListener("click", () => {
       selectedId = id;
       renderSkillTree();
+      // tablets/phones: the details panel is under the tree, bring the Buy button into view
+      if (PANEL_UNDER_TREE.matches) {
+        detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     });
 
     tree.appendChild(card);
@@ -141,20 +145,32 @@ export function initSkillTree(onChange) {
     renderSkillTree();
   });
   onViewShow("skilltree", renderSkillTree);
-  onViewShow("skilltree", centerTreeOnce);
+  onViewShow("skilltree", fitTree);
+  window.addEventListener("resize", fitTree);
   renderSkillTree();
+  fitTree(); // when the game opens right on #skilltree
 }
 
-// On a narrow screen the tree is wider than its box and scrolls sideways.
-// The first time the page opens, scroll to the middle so the root skill is visible
-// (the view is hidden at init, so it can't be measured earlier).
-let treeCentered = false;
-function centerTreeOnce() {
-  if (treeCentered) return;
+// same breakpoints as skill-tree.css
+const PANEL_UNDER_TREE = window.matchMedia("(max-width: 1200px)");
+const PHONE = window.matchMedia("(max-width: 600px)");
+
+// Phones: the tree (~680px) is much wider than the screen, so it is zoomed out
+// to fit the box exactly (node names are hidden there, see skill-tree.css).
+// Wider screens: normal size, the tree scrolls sideways if it has to.
+// Runs when the page is shown: while it is hidden it can't be measured.
+function fitTree() {
+  const tree = document.getElementById("skillTree");
   const scroller = document.querySelector(".skill-tree-scroll");
-  if (!scroller || scroller.clientWidth === 0) return;
+  if (!tree || !scroller || scroller.clientWidth === 0) return;
+
+  const fullWidth = x(maxCol) + NODE;
+  tree.style.zoom = PHONE.matches
+    ? String(Math.min(1, scroller.clientWidth / fullWidth))
+    : "";
+
+  // if it still scrolls sideways, start from the middle (the root skill)
   scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
-  treeCentered = true;
 }
 
 export function renderSkillTree() {

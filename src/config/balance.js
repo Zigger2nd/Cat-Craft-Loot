@@ -1,4 +1,4 @@
-export const ENERGY = { max: 10, regenSeconds: 30 };
+export const ENERGY = { max: 10, regenSeconds: 1800 }; // 1 energy every 30 min
 export const LOOTBOX = { energyCost: 5 };
 export const LOOT_WEIGHTS = { common: 60, rare: 34, epic: 5, legendary: 1 };
 export const DUST_FOR_DUPLICATE = {
@@ -17,7 +17,7 @@ export const RARITIES = {
 export const MAXOFFLINETIME = 8 * 3600;
 
 export const AD_REWARD_ENERGY = 5;
-export const AD_COOLDOWN_SECONDS = 30;
+export const AD_COOLDOWN_SECONDS = 15 * 60; // 15 min between ads
 
 export const RAGE = {
   max: 100,

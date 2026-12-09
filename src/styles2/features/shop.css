@@ -24,30 +24,6 @@
   gap: 5px;
 }
 
-.shop-dust-display {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--color-text);
-
-  white-space: nowrap;
-}
-
-.shop-dust-icon {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
 /* =========================================
    SHOP SECTION
 ========================================= */

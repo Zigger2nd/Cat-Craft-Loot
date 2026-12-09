@@ -297,14 +297,17 @@
   color: var(--color-text-muted);
 }
 
-.rewind-box {
+/* .ad-box / .ad-next: the "Watch ad" button on the Open Box page looks the same */
+.rewind-box,
+.ad-box {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
 }
 
-.rewind-next {
+.rewind-next,
+.ad-next {
   font-size: 12px;
   color: var(--color-text-muted);
 }
@@ -341,5 +344,42 @@
 
   .rewind-box {
     align-items: flex-start;
+  }
+}
+
+/* ---------- Small phones: the whole tree fits the screen ----------
+   skillTreeList.js zooms the tree out (~0.47 on a 390px phone).
+   Names would be ~5px there, so only a bigger icon + price are shown;
+   the name and description are in the details panel under the tree. */
+@media (max-width: 600px) {
+  .skill-tree-card {
+    justify-content: center;
+    gap: 2px;
+    padding: 0;
+  }
+
+  .skill-node-name {
+    display: none;
+  }
+
+  .skill-tree-img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .skill-node-cost {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .skill-node-cost::before {
+    width: 26px;
+    height: 26px;
+  }
+
+  .skill-node-wip {
+    top: -14px;
+    font-size: 18px;
+    line-height: 22px;
   }
 }

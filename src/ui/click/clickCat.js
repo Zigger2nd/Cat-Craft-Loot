@@ -7,7 +7,7 @@ import { state } from "../../core/state.js";
 
 const playMeow = createSound("/sounds/cat_meow.mp3", 0.2);
 // while the Golden Cat event is on, a click sounds like a coin instead of a meow
-const playCoinClick = createSound("/sounds/coinClick.mp3", 0.5);
+const playCoinClick = createSound("/sounds/coinClick.wav", 0.5);
 
 let lastMeowTime = 0;
 

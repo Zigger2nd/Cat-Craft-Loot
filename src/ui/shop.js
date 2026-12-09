@@ -6,7 +6,6 @@ import { updateContainerItems } from "./container/containerItems.js";
 import { CONTAINER_SKINS } from "../config/containerSkins.js";
 import { assetUrl } from "../config/paths.js";
 import { triggerUfoEvent } from "../events/ufoEvent.js";
-import { formatNumber } from "../utils/format.js";
 import { createSound } from "../core/audio.js";
 
 // same click as the sidebar, for switching tabs
@@ -24,8 +23,6 @@ export function initShop(onChange) {
   const boxList = document.getElementById("boxList");
   const scratcherList = document.getElementById("scratcherList");
 
-  const shopDustCount = document.getElementById("shopDustCount");
-
   const catContainer = document.querySelector(".cat-container");
 
   if (
@@ -35,8 +32,7 @@ export function initShop(onChange) {
     !bowlList ||
     !toyList ||
     !boxList ||
-    !scratcherList ||
-    !shopDustCount
+    !scratcherList
   ) {
     console.error("Shop elements are missing from index.html.", {
       shopPage,
@@ -46,7 +42,6 @@ export function initShop(onChange) {
       toyList,
       boxList,
       scratcherList,
-      shopDustCount,
     });
 
     return;
@@ -356,8 +351,6 @@ export function initShop(onChange) {
   ------------------------------------------------------- */
 
   function renderShop() {
-    shopDustCount.textContent = formatNumber(Math.floor(state.dust));
-
     renderBackgrounds();
 
     renderContainerSkins("beds", bedList);
