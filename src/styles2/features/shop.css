@@ -99,13 +99,13 @@
    SHOP TABS
 ========================================= */
 
-.shop-tabs {
+.shop-tab {
   display: flex;
-  align-items: center;
   gap: 8px;
+  font-size: 16px;
 }
 
-.shop-tabs .tab {
+.shop-tab .tab {
   flex: 1;
 }
 
