@@ -1,16 +1,20 @@
 import { state } from "../../core/state.js";
+import { save } from "../../storage/save.js";
 import { assetUrl } from "../../config/paths.js";
 import { CONTAINER_SKINS } from "../../config/containerSkins.js";
+
+/* =========================================
+   CONFIGURATION
+========================================= */
 
 const ITEMS = {
   beds: {
     className: "container-bed",
-    generator: "bed",
+    frameDuration: 0,
   },
 
   bowls: {
     className: "container-bowl",
-    generator: "bowl",
     frameDuration: 500,
   },
 
@@ -26,14 +30,22 @@ const ITEMS = {
 
   toys: {
     className: "container-toy",
-    generator: "toy",
     frameDuration: 100,
     speed: 70,
   },
 };
 
+/* =========================================
+   STATE
+========================================= */
+
 let container = null;
 let animationFrameId = null;
+let previousTime = 0;
+let resizeListenerAdded = false;
+
+let containerResizeObserver = null;
+let observedContainer = null;
 
 const animations = {
   bowls: {
@@ -51,11 +63,9 @@ const animations = {
   },
 };
 
-let previousTime = 0;
-
-/* -------------------------------------------------------
-CONTAINER
-------------------------------------------------------- */
+/* =========================================
+   CONTAINER
+========================================= */
 
 function getContainer() {
   const element = document.querySelector(".cat-container");
@@ -68,9 +78,138 @@ function getContainer() {
   return element;
 }
 
-/* -------------------------------------------------------
-SKIN HELPERS
-------------------------------------------------------- */
+/* =========================================
+   POSITION STORAGE
+========================================= */
+
+function getPositionStorage() {
+  if (!state.containerItemPositions) {
+    state.containerItemPositions = {
+      beds: null,
+      bowls: null,
+      toys: null,
+      boxes: null,
+      scratchers: null,
+    };
+  }
+
+  return state.containerItemPositions;
+}
+
+function clamp(value, min, max) {
+  return Math.min(Math.max(value, min), max);
+}
+
+function getAvailableSpace(image) {
+  if (!container || !image) {
+    return { width: 0, height: 0 };
+  }
+
+  return {
+    width: Math.max(0, container.clientWidth - image.offsetWidth),
+    height: Math.max(0, container.clientHeight - image.offsetHeight),
+  };
+}
+
+function getContainerCoordinates(event) {
+  const rect = container.getBoundingClientRect();
+
+  return {
+    x: event.clientX - rect.left - container.clientLeft,
+    y: event.clientY - rect.top - container.clientTop,
+  };
+}
+
+/* =========================================
+   SET POSITION
+========================================= */
+
+function setItemPosition(image, category, x, y, savePosition = true) {
+  if (!container || !image) return;
+
+  const available = getAvailableSpace(image);
+
+  x = clamp(x, 0, available.width);
+  y = clamp(y, 0, available.height);
+
+  image.style.position = "absolute";
+  image.style.left = `${x}px`;
+  image.style.top = `${y}px`;
+  image.style.right = "auto";
+  image.style.bottom = "auto";
+
+  if (category === "toys") {
+    animations.toys.x = x;
+  }
+
+  if (savePosition) {
+    const positions = getPositionStorage();
+
+    positions[category] = {
+      x: available.width > 0 ? x / available.width : 0,
+      y: available.height > 0 ? y / available.height : 0,
+    };
+  }
+}
+
+/* =========================================
+   INITIALIZE POSITION
+========================================= */
+
+function initializeItemPosition(image, category) {
+  if (!container || !image) return;
+
+  if (image.dataset.positionReady === "true") {
+    return;
+  }
+
+  /*
+   * Wait until the container has real dimensions.
+   * ResizeObserver will initialize the item later.
+   */
+  if (container.clientWidth <= 0 || container.clientHeight <= 0) {
+    return;
+  }
+
+  const available = getAvailableSpace(image);
+
+  if (image.offsetWidth <= 0 || image.offsetHeight <= 0) {
+    return;
+  }
+
+  const positions = getPositionStorage();
+  const savedPosition = positions[category];
+
+  let x = 0;
+  let y = 0;
+
+  if (
+    savedPosition &&
+    Number.isFinite(savedPosition.x) &&
+    Number.isFinite(savedPosition.y)
+  ) {
+    x = savedPosition.x * available.width;
+    y = savedPosition.y * available.height;
+  } else {
+    /*
+     * Preserve the original CSS position
+     * when no saved position exists.
+     */
+    const imageRect = image.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+
+    x = imageRect.left - containerRect.left - container.clientLeft;
+    y = imageRect.top - containerRect.top - container.clientTop;
+  }
+
+  image.dataset.positionReady = "true";
+
+  setItemPosition(image, category, x, y);
+}
+
+/* =========================================
+   SKIN HELPERS
+========================================= */
 
 function getDefaultSkin(category) {
   const skins = CONTAINER_SKINS[category];
@@ -104,15 +243,15 @@ function getSkinFrames(skin) {
   return [];
 }
 
-/* -------------------------------------------------------
-IMAGE HELPERS
-------------------------------------------------------- */
+/* =========================================
+   IMAGE HELPERS
+========================================= */
 
 function getImage(className) {
-  return container.querySelector(`.${className}`);
+  return container?.querySelector(`.${className}`);
 }
 
-function createImage(className) {
+function createImage(className, category) {
   let image = getImage(className);
 
   if (image) {
@@ -124,6 +263,7 @@ function createImage(className) {
   image.className = className;
   image.alt = "";
   image.draggable = false;
+
   image.setAttribute("aria-hidden", "true");
 
   image.addEventListener("error", () => {
@@ -131,6 +271,10 @@ function createImage(className) {
   });
 
   container.appendChild(image);
+
+  initializeItemPosition(image, category);
+
+  enableDragging(image, category);
 
   return image;
 }
@@ -142,27 +286,117 @@ function preloadFrames(frames) {
   });
 }
 
-/* -------------------------------------------------------
-BED
-------------------------------------------------------- */
+/* =========================================
+   DRAGGING
+========================================= */
 
-function updateBed() {
-  if ((Number(state.generators?.bed) || 0) < 1) {
+function enableDragging(image, category) {
+  if (image.dataset.dragInitialized === "true") {
     return;
   }
+
+  image.dataset.dragInitialized = "true";
+
+  let isDragging = false;
+  let pointerOffsetX = 0;
+  let pointerOffsetY = 0;
+
+  function startDragging(event) {
+    if (event.button !== undefined && event.button !== 0) {
+      return;
+    }
+
+    if (!container || !image.isConnected) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+
+    initializeItemPosition(image, category);
+
+    const imageRect = image.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+
+    const pointer = getContainerCoordinates(event);
+
+    pointerOffsetX =
+      pointer.x - (imageRect.left - containerRect.left - container.clientLeft);
+
+    pointerOffsetY =
+      pointer.y - (imageRect.top - containerRect.top - container.clientTop);
+
+    isDragging = true;
+
+    image.dataset.dragging = "true";
+    image.classList.add("is-dragging");
+
+    image.setPointerCapture(event.pointerId);
+  }
+
+  function moveDragging(event) {
+    if (!isDragging || !container) return;
+
+    event.preventDefault();
+
+    const pointer = getContainerCoordinates(event);
+
+    const x = pointer.x - pointerOffsetX;
+    const y = pointer.y - pointerOffsetY;
+
+    setItemPosition(image, category, x, y);
+  }
+
+  function stopDragging() {
+    if (!isDragging) return;
+
+    isDragging = false;
+
+    image.dataset.dragging = "false";
+    image.classList.remove("is-dragging");
+
+    const positions = getPositionStorage();
+    const available = getAvailableSpace(image);
+
+    const x = parseFloat(image.style.left) || 0;
+    const y = parseFloat(image.style.top) || 0;
+
+    positions[category] = {
+      x: available.width > 0 ? x / available.width : 0,
+      y: available.height > 0 ? y / available.height : 0,
+    };
+
+    if (category === "toys") {
+      animations.toys.x = x;
+    }
+
+    save();
+  }
+
+  image.addEventListener("pointerdown", startDragging);
+  image.addEventListener("pointermove", moveDragging);
+  image.addEventListener("pointerup", stopDragging);
+  image.addEventListener("pointercancel", stopDragging);
+  image.addEventListener("lostpointercapture", stopDragging);
+}
+
+/* =========================================
+   BED
+========================================= */
+
+function updateBed() {
+  if ((Number(state.generators?.bed) || 0) < 1) return;
 
   const skinId = getEquippedSkin("beds");
   const skin = CONTAINER_SKINS.beds[skinId];
 
   if (!skin) return;
 
-  const bed = createImage(ITEMS.beds.className);
+  const bed = createImage(ITEMS.beds.className, "beds");
 
-  if (bed.dataset.skinId === skinId) {
-    return;
-  }
+  if (bed.dataset.skinId === skinId) return;
 
   bed.dataset.skinId = skinId;
+
+  // Change the image without resetting its position.
   bed.src = assetUrl(skin.image);
 }
 
@@ -180,7 +414,7 @@ function updateBox() {
 
   if (!skin) return;
 
-  const box = createImage(ITEMS.boxes.className);
+  const box = createImage(ITEMS.boxes.className, "boxes");
 
   if (box.dataset.skinId === skinId) {
     return;
@@ -204,7 +438,7 @@ function updateScratcher() {
 
   if (!skin) return;
 
-  const scratcher = createImage(ITEMS.scratchers.className);
+  const scratcher = createImage(ITEMS.scratchers.className, "scratchers");
 
   if (scratcher.dataset.skinId === skinId) {
     return;
@@ -219,20 +453,16 @@ BOWL
 ------------------------------------------------------- */
 
 function updateBowl() {
-  if ((Number(state.generators?.bowl) || 0) < 1) {
-    return;
-  }
+  if ((Number(state.generators?.bowl) || 0) < 1) return;
 
   const skinId = getEquippedSkin("bowls");
   const skin = CONTAINER_SKINS.bowls[skinId];
 
   if (!skin) return;
 
-  const bowl = createImage(ITEMS.bowls.className);
+  const bowl = createImage(ITEMS.bowls.className, "bowls");
 
-  if (bowl.dataset.skinId === skinId) {
-    return;
-  }
+  if (bowl.dataset.skinId === skinId) return;
 
   const frames = getSkinFrames(skin);
 
@@ -252,25 +482,21 @@ function updateBowl() {
   preloadFrames(frames);
 }
 
-/* -------------------------------------------------------
-TOY
-------------------------------------------------------- */
+/* =========================================
+   TOY
+========================================= */
 
 function updateToy() {
-  if ((Number(state.generators?.toy) || 0) < 1) {
-    return;
-  }
+  if ((Number(state.generators?.toy) || 0) < 1) return;
 
   const skinId = getEquippedSkin("toys");
   const skin = CONTAINER_SKINS.toys[skinId];
 
   if (!skin) return;
 
-  const toy = createImage(ITEMS.toys.className);
+  const toy = createImage(ITEMS.toys.className, "toys");
 
-  if (toy.dataset.skinId === skinId) {
-    return;
-  }
+  if (toy.dataset.skinId === skinId) return;
 
   const frames = getSkinFrames(skin);
 
@@ -285,14 +511,15 @@ function updateToy() {
   animations.toys.frameIndex = 0;
   animations.toys.frameElapsed = 0;
 
+  // Reuse the same image element and preserve its position.
   toy.src = frames[0];
 
   preloadFrames(frames);
 }
 
-/* -------------------------------------------------------
-ANIMATION
-------------------------------------------------------- */
+/* =========================================
+   FRAME ANIMATION
+========================================= */
 
 function animateFrames(animation, image, delta, frameDuration) {
   if (!image || !image.isConnected || animation.frames.length <= 1) {
@@ -310,6 +537,40 @@ function animateFrames(animation, image, delta, frameDuration) {
   }
 }
 
+/* =========================================
+   TOY MOVEMENT
+========================================= */
+
+function animateToy(toy, delta) {
+  if (!toy || !toy.isConnected) return;
+
+  // Pause only while the toy is being dragged.
+  if (toy.dataset.dragging === "true") return;
+
+  const available = getAvailableSpace(toy);
+  const maxX = available.width;
+
+  const toyAnimation = animations.toys;
+
+  toyAnimation.x = clamp(toyAnimation.x, 0, maxX);
+
+  toyAnimation.x += toyAnimation.velocity * delta;
+
+  if (toyAnimation.x >= maxX) {
+    toyAnimation.x = maxX;
+    toyAnimation.velocity = -ITEMS.toys.speed;
+  } else if (toyAnimation.x <= 0) {
+    toyAnimation.x = 0;
+    toyAnimation.velocity = ITEMS.toys.speed;
+  }
+
+  toy.style.left = `${toyAnimation.x}px`;
+}
+
+/* =========================================
+   MAIN ANIMATION LOOP
+========================================= */
+
 function animate(time) {
   if (!container || !container.isConnected) {
     animationFrameId = null;
@@ -324,49 +585,88 @@ function animate(time) {
 
   previousTime = time;
 
-  /* Bowl animation */
-
   const bowl = getImage(ITEMS.bowls.className);
 
   animateFrames(animations.bowls, bowl, delta, ITEMS.bowls.frameDuration);
-
-  /* Toy animation */
 
   const toy = getImage(ITEMS.toys.className);
 
   if (toy && toy.isConnected) {
     animateFrames(animations.toys, toy, delta, ITEMS.toys.frameDuration);
 
-    const maxX = Math.max(0, container.clientWidth - toy.offsetWidth);
-
-    const toyAnimation = animations.toys;
-
-    toyAnimation.x = Math.min(toyAnimation.x, maxX);
-
-    toyAnimation.x += toyAnimation.velocity * delta;
-
-    if (toyAnimation.x >= maxX) {
-      toyAnimation.x = maxX;
-      toyAnimation.velocity = -ITEMS.toys.speed;
-    } else if (toyAnimation.x <= 0) {
-      toyAnimation.x = 0;
-      toyAnimation.velocity = ITEMS.toys.speed;
-    }
-
-    toy.style.left = `${toyAnimation.x}px`;
-
-    toy.style.top = `${Math.max(
-      0,
-      container.clientHeight - toy.offsetHeight,
-    )}px`;
+    animateToy(toy, delta);
   }
 
   animationFrameId = requestAnimationFrame(animate);
 }
 
-/* -------------------------------------------------------
-PUBLIC FUNCTIONS
-------------------------------------------------------- */
+/* =========================================
+   RESIZE POSITIONS
+========================================= */
+
+export function updateItemPositions() {
+  if (!container) return;
+
+  const positions = getPositionStorage();
+
+  Object.entries(ITEMS).forEach(([category, config]) => {
+    const image = getImage(config.className);
+
+    if (!image || !image.isConnected) return;
+
+    if (image.dataset.dragging === "true") return;
+
+    /*
+     * If the image was created before the container
+     * finished laying out, initialize it now.
+     */
+    if (image.dataset.positionReady !== "true") {
+      initializeItemPosition(image, category);
+    }
+
+    if (image.dataset.positionReady !== "true") return;
+
+    const savedPosition = positions[category];
+
+    if (!savedPosition) return;
+
+    const available = getAvailableSpace(image);
+
+    const x = savedPosition.x * available.width;
+    const y = savedPosition.y * available.height;
+
+    // Do not overwrite the saved normalized position.
+    setItemPosition(image, category, x, y, false);
+  });
+}
+
+/* =========================================
+   CONTAINER RESIZE OBSERVER
+========================================= */
+
+function observeContainerSize() {
+  if (!container || !("ResizeObserver" in window)) return;
+
+  if (!containerResizeObserver) {
+    containerResizeObserver = new ResizeObserver(() => {
+      updateItemPositions();
+    });
+  }
+
+  if (observedContainer === container) return;
+
+  if (observedContainer) {
+    containerResizeObserver.unobserve(observedContainer);
+  }
+
+  observedContainer = container;
+
+  containerResizeObserver.observe(container);
+}
+
+/* =========================================
+   PUBLIC FUNCTIONS
+========================================= */
 
 export function updateContainerItems() {
   container = getContainer();
@@ -379,6 +679,8 @@ export function updateContainerItems() {
   updateBowl();
   updateToy();
 
+  observeContainerSize();
+
   const hasAnimatedItems =
     (Number(state.generators?.bowl) || 0) >= 1 ||
     (Number(state.generators?.toy) || 0) >= 1;
@@ -387,8 +689,18 @@ export function updateContainerItems() {
     previousTime = 0;
     animationFrameId = requestAnimationFrame(animate);
   }
+
+  // Recalculate after the browser has completed layout.
+  requestAnimationFrame(() => {
+    updateItemPositions();
+  });
 }
 
 export function initContainerItems() {
   updateContainerItems();
+
+  if (!resizeListenerAdded) {
+    window.addEventListener("resize", updateItemPositions);
+    resizeListenerAdded = true;
+  }
 }

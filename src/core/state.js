@@ -41,4 +41,9 @@ export const state = {
   secretHints: {},
   redeemedCodes: [],
   tutorialDone: false,
+  containerItemPositions: {
+    beds: null,
+    bowls: null,
+    toys: null,
+  },
 };

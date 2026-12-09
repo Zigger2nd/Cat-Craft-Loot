@@ -9,8 +9,7 @@ export const CONTAINER_SKINS = {
     bed2: {
       name: "Cozy Bed",
       image: "/skins/beds/bed1.png",
-      price: 0,
-      default: true,
+      price: 20,
     },
     bed3: {
       name: "Bed 2",
@@ -63,8 +62,7 @@ export const CONTAINER_SKINS = {
     bowl2: {
       name: "Cozy Bowl",
       image: "/skins/bowls/bowl1.png",
-      price: 0,
-      default: true,
+      price: 20,
     },
     bowl3: {
       name: "Bowl 2",
@@ -125,8 +123,7 @@ export const CONTAINER_SKINS = {
         "/skins/balls/frame9.png",
         "/skins/balls/frame10.png",
       ],
-      price: 0,
-      default: true,
+      price: 20,
     },
 
     white_ball: {
