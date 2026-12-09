@@ -288,10 +288,24 @@
   gap: 8px;
 }
 
+/* two rewards side by side: each takes half of the card and the icons
+   shrink to fit, so they never stick out on narrow cards (laptops) */
+.daily-card-rewards:has(.daily-reward-row + .daily-reward-row) {
+  width: 100%;
+}
+
+.daily-card-rewards:has(.daily-reward-row + .daily-reward-row)
+  .daily-reward-row {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .daily-card-rewards:has(.daily-reward-row + .daily-reward-row)
   .daily-reward-icon {
-  width: 96px;
-  height: 96px;
+  width: 100%;
+  max-width: 72px;
+  height: auto;
+  aspect-ratio: 1;
 }
 
 /* ---------- Card states (classes set by JS) ---------- */

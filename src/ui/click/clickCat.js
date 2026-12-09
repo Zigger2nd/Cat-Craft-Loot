@@ -5,7 +5,7 @@ import { notifyAchievements } from "../../core/achievements.js";
 import { createSound } from "../../core/audio.js";
 import { state } from "../../core/state.js";
 
-const playMeow = createSound("/sounds/cat_meow.mp3", 0.5);
+const playMeow = createSound("/sounds/cat_meow.mp3", 0.2);
 // while the Golden Cat event is on, a click sounds like a coin instead of a meow
 const playCoinClick = createSound("/sounds/coinClick.mp3", 0.5);
 
@@ -26,8 +26,8 @@ export function initClick(render) {
         else playMeow();
       }
 
-      const { amount, isCrit } = clickCat();
-      showClickEffect(event, amount, isCrit);
+      const { amount, isCrit, isStreak } = clickCat();
+      showClickEffect(event, amount, isCrit, isStreak);
       notifyAchievements();
       render();
     });

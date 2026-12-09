@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { state } from "./state.js";
 import { ACHIEVEMENTS } from "../config/achievements.js";
 import { SKINS } from "../config/skins.js";
@@ -73,7 +74,7 @@ export function notifyAchievements() {
 
   for (const a of unlocked) {
     // own jingle below, so no generic notification sound
-    showToast("Achievement unlocked!", a.name, { sound: false });
+    showToast(t("Achievement unlocked!"), t(a.name), { sound: false });
     playAchievementSound();
   }
 

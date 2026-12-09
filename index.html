@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=PT+Mono&family=Space+Mono:wght@400;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -159,6 +159,18 @@
             </div>
 
             <p class="collection-hint">One cozy collection, growing.</p>
+          </div>
+
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="tab lang-btn" data-lang="en">
+              EN
+            </button>
+            <button type="button" class="tab lang-btn" data-lang="ru">
+              RU
+            </button>
+            <button type="button" class="tab lang-btn" data-lang="lv">
+              LV
+            </button>
           </div>
 
           <div class="volume-controls">
@@ -524,8 +536,8 @@
         <section data-view="shop" class="shop-page" hidden>
           <header class="shop-head">
             <div class="shop-head-info">
-              <h2 class="shop-head-title">Shop</h2>
-              <p class="shop-head-subtitle">
+              <h1 class="page-title">Shop</h1>
+              <p class="page-subtitle">
                 Customize your cat's home with new backgrounds and cozy items!
               </p>
             </div>
@@ -572,6 +584,24 @@
               aria-pressed="false"
             >
               Toys
+            </button>
+
+            <button
+              type="button"
+              class="tab shop-tab"
+              data-shop-tab="boxes"
+              aria-pressed="false"
+            >
+              Boxes
+            </button>
+
+            <button
+              type="button"
+              class="tab shop-tab"
+              data-shop-tab="scratchers"
+              aria-pressed="false"
+            >
+              Scratchers
             </button>
           </div>
 
@@ -635,6 +665,34 @@
 
             <div id="toyList" class="shop-item-grid"></div>
           </section>
+
+          <!-- Boxes -->
+          <section class="shop-category" data-shop-category="boxes" hidden>
+            <div class="shop-section-head">
+              <div>
+                <h3 class="shop-section-title">Cat Boxes</h3>
+                <p class="shop-section-description">
+                  A cozy box is the best place in the world.
+                </p>
+              </div>
+            </div>
+
+            <div id="boxList" class="shop-item-grid"></div>
+          </section>
+
+          <!-- Scratchers -->
+          <section class="shop-category" data-shop-category="scratchers" hidden>
+            <div class="shop-section-head">
+              <div>
+                <h3 class="shop-section-title">Scratching Posts</h3>
+                <p class="shop-section-description">
+                  Claws need care too.
+                </p>
+              </div>
+            </div>
+
+            <div id="scratcherList" class="shop-item-grid"></div>
+          </section>
         </section>
         <!-- SKILL TREE -->
 
@@ -654,6 +712,9 @@
               </button>
               <span class="rewind-next"
                 >Next PP in <span id="prestigeNext">0</span> treats</span
+              >
+              <span class="rewind-next" title="Every PP earned by Rewind: +10% treats"
+                >PP bonus: +<span id="prestigeBonus">0</span>% treats</span
               >
             </div>
           </header>

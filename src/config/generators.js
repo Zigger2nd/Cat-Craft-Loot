@@ -2,7 +2,7 @@ export const GENERATORS = {
   toy: {
     name: "Toy",
     image: "/skins/balls/frame1.png",
-    baseCost: 150,
+    baseCost: 15,
     growth: 1.15,
     cps: 0.1,
   },
@@ -10,7 +10,7 @@ export const GENERATORS = {
   bowl: {
     name: "Bowl",
     image: "/skins/containerBowl/frame3.png",
-    baseCost: 1500,
+    baseCost: 150,
     growth: 1.15,
     cps: 1,
   },
@@ -24,14 +24,14 @@ export const GENERATORS = {
   },
   scratcher: {
     name: "Scratcher",
-    image: "/skins/containerBed/bed.png",
+    image: "/skins/scratcher/scratcher32_1_kraft.png",
     baseCost: 150000,
     growth: 1.15,
     cps: 1000,
   },
   box: {
     name: "Box",
-    image: "/skins/containerBed/bed.png",
+    image: "/skins/box/box32_1_kraft.png",
     baseCost: 1500000,
     growth: 1.15,
     cps: 10000,

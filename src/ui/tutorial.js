@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { TUTORIAL_STEPS } from "../config/tutorial.js";
 import { state } from "../core/state.js";
 import { save } from "../storage/save.js";
@@ -66,11 +67,11 @@ function showStep() {
 
   root.querySelector(".tutorial-step").textContent =
     `${index + 1} / ${TUTORIAL_STEPS.length}`;
-  root.querySelector(".tutorial-title").textContent = step.title;
-  root.querySelector(".tutorial-text").textContent = step.text;
+  root.querySelector(".tutorial-title").textContent = t(step.title);
+  root.querySelector(".tutorial-text").textContent = t(step.text);
   root.querySelector(".tutorial-back").hidden = index === 0;
   root.querySelector(".tutorial-next").textContent =
-    index === TUTORIAL_STEPS.length - 1 ? "Let's play!" : "Next";
+    index === TUTORIAL_STEPS.length - 1 ? t("Let's play!") : t("Next");
 
   const target = step.target && document.querySelector(step.target);
 

@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { state } from "../core/state.js";
 import { addEnergy } from "../loot/energy.js";
 import { GENERATORS } from "../config/generators.js";
@@ -223,8 +224,10 @@ function scheduleNextSpawn() {
     clearTimeout(spawnTimer);
   }
 
+  // adventureCat: bubbles come more often (shorter wait)
   const delay =
-    MIN_SPAWN_DELAY + Math.random() * (MAX_SPAWN_DELAY - MIN_SPAWN_DELAY);
+    (MIN_SPAWN_DELAY + Math.random() * (MAX_SPAWN_DELAY - MIN_SPAWN_DELAY)) /
+    (getSkinBonuses().bubbleSpawnMultiplier ?? 1);
 
   spawnTimer = setTimeout(() => {
     spawnTimer = null;
@@ -259,7 +262,7 @@ function spawnBubble(event) {
 
   bubble.type = "button";
   bubble.className = "event-bubble";
-  bubble.setAttribute("aria-label", "Collect event reward");
+  bubble.setAttribute("aria-label", t("Collect event reward"));
   bubble.style.backgroundImage = `url("${assetUrl(`/skins/emotes/${event.image}`)}")`;
 
   container.appendChild(bubble);
@@ -303,7 +306,7 @@ function collectReward(event) {
     const amount = Math.floor(1 * getSkillMultiplier("bubbleEffect"));
     const generatorName = GENERATORS[event.generator].name ?? event.generator;
 
-    message = `+${amount} ${generatorName}`;
+    message = `+${amount} ${t(generatorName)}`;
     getEventHistory()[event.id] = now;
   } else if (event.type) {
     switch (event.type) {
@@ -317,11 +320,11 @@ function collectReward(event) {
         state.treats = Math.max(0, state.treats - amount);
 
         if (reduction > 0 && amount < originalLoss) {
-          message = `Med Cat reduced the loss to ${amount} treats!`;
+          message = t("Med Cat reduced the loss to {n} treats!", { n: amount });
         } else if (amount > 0) {
-          message = `Lost ${amount} treats!`;
+          message = t("Lost {n} treats!", { n: amount });
         } else {
-          message = "No treats lost!";
+          message = t("No treats lost!");
         }
 
         break;
@@ -337,11 +340,11 @@ function collectReward(event) {
         state.dust = Math.max(0, state.dust - amount);
 
         if (reduction > 0 && amount < originalLoss) {
-          message = `Med Cat reduced the loss to ${amount} dust!`;
+          message = t("Med Cat reduced the loss to {n} dust!", { n: amount });
         } else if (amount > 0) {
-          message = `Lost ${amount} dust!`;
+          message = t("Lost {n} dust!", { n: amount });
         } else {
-          message = "No dust lost!";
+          message = t("No dust lost!");
         }
 
         break;
@@ -354,7 +357,7 @@ function collectReward(event) {
           bonuses.negativeBubbleReduction &&
           Math.random() < bonuses.negativeBubbleReduction
         ) {
-          message = "Med Cat protected your generators!";
+          message = t("Med Cat protected your generators!");
           break;
         }
 
@@ -363,7 +366,7 @@ function collectReward(event) {
         );
 
         if (ownedGenerators.length === 0) {
-          message = "No generators lost!";
+          message = t("No generators lost!");
           break;
         }
 
@@ -372,7 +375,7 @@ function collectReward(event) {
 
         state.generators[randomId] -= 1;
 
-        message = `Lost one ${GENERATORS[randomId].name}!`;
+        message = t("Lost one {name}!", { name: t(GENERATORS[randomId].name) });
 
         break;
       }
@@ -381,7 +384,7 @@ function collectReward(event) {
         const ownedSkins = state.ownedSkins;
 
         if (!Array.isArray(ownedSkins) || ownedSkins.length <= 1) {
-          message = "No skin lost!";
+          message = t("No skin lost!");
           break;
         }
 
@@ -412,7 +415,7 @@ function collectReward(event) {
           }
         }
 
-        message = "-1 skin";
+        message = t("-1 skin");
         break;
       }
 
@@ -425,22 +428,30 @@ function collectReward(event) {
   } else {
     const reward = event.getReward();
     reward.amount *= getSkillMultiplier("bubbleEffect");
+    // swimCat: bigger rewards from good bubbles (whole numbers for dust / energy)
+    const rewardBonus = getSkinBonuses().bubbleRewardMultiplier ?? 1;
+    if (rewardBonus !== 1) {
+      reward.amount =
+        reward.type === "treats"
+          ? reward.amount * rewardBonus
+          : Math.round(reward.amount * rewardBonus);
+    }
     switch (reward.type) {
       case "treats":
         state.treats += reward.amount;
         state.stats.totalTreats += reward.amount;
-        message = `+${reward.amount} treats`;
+        message = t("+{n} treats", { n: reward.amount });
         break;
 
       case "dust":
         state.dust += reward.amount;
         state.stats.totalDust += reward.amount;
-        message = `+${reward.amount} dust`;
+        message = t("+{n} dust", { n: reward.amount });
         break;
 
       case "energy":
         addEnergy(reward.amount);
-        message = `+${reward.amount} energy`;
+        message = t("+{n} energy", { n: reward.amount });
         break;
 
       default:

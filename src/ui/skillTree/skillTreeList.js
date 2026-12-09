@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { assetUrl } from "../../config/paths.js";
 import { SKILL_TREE } from "../../config/skilltree.js";
 import { hasSkill, canBuySkill, buySkill } from "../../core/skillTree.js";
@@ -11,6 +12,7 @@ import {
   getTreatsToNextPrestige,
 } from "../../core/prestige.js";
 import { formatNumber } from "../../utils/format.js";
+import { getPrestigeMultiplier } from "../../core/economy.js";
 import { createSound } from "../../core/audio.js";
 
 // Played when a skill is learned with the Buy button
@@ -61,7 +63,7 @@ export function initSkillTree(onChange) {
   tree.style.height = `${y(tiers) + NODE}px`;
 
   document.getElementById("skillSummary").textContent =
-    `${nodes.length} skills · ${tiers} tiers`;
+    t("{n} skills · {tiers} tiers", { n: nodes.length, tiers });
 
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "skill-tree-lines");
@@ -87,8 +89,8 @@ export function initSkillTree(onChange) {
     card.classList.add("skill-tree-card");
     card.style.left = `${x(node.pos.col)}px`;
     card.style.top = `${y(node.pos.row)}px`;
-    card.title = `${node.name}: ${node.desc}`;
-    card.setAttribute("aria-label", `${node.name}. ${node.desc}`);
+    card.title = `${t(node.name)}: ${t(node.desc)}`;
+    card.setAttribute("aria-label", `${t(node.name)}. ${t(node.desc)}`);
 
     if (node.img) {
       const image = document.createElement("img");
@@ -99,7 +101,7 @@ export function initSkillTree(onChange) {
     }
     const name = document.createElement("span");
     name.classList.add("skill-node-name");
-    name.textContent = node.name;
+    name.textContent = t(node.name);
 
     const cost = document.createElement("span");
     cost.classList.add("skill-node-cost");
@@ -124,7 +126,7 @@ export function initSkillTree(onChange) {
 
   rewindBtn.addEventListener("click", () => {
     const gain = getPrestigeGain();
-    if (!confirm(`Reset treats, click level and generators for ${gain} PP?`))
+    if (!confirm(t("Reset treats, click level and generators for {n} PP?", { n: gain })))
       return;
     rewind();
     playRewindSound();
@@ -177,29 +179,31 @@ function renderSkillDetail() {
   const skill = SKILL_TREE[selectedId];
 
   detailImg.src = assetUrl(skill.img);
-  detailName.textContent = skill.name;
-  detailDesc.textContent = skill.desc;
+  detailName.textContent = t(skill.name);
+  detailDesc.textContent = t(skill.desc);
   detailCost.textContent = `${Object.values(skill.cost)[0]} PP`;
 
   if (hasSkill(selectedId)) {
     detail.dataset.state = "owned";
-    detailStatus.textContent = "Learned";
-    buyBtn.textContent = "Learned";
+    detailStatus.textContent = t("Learned");
+    buyBtn.textContent = t("Learned");
     buyBtn.disabled = true;
   } else if (canBuySkill(selectedId)) {
     detail.dataset.state = "available";
-    detailStatus.textContent = "Available to learn";
-    buyBtn.textContent = "Buy";
+    detailStatus.textContent = t("Available to learn");
+    buyBtn.textContent = t("Buy");
     buyBtn.disabled = false;
   } else if (skill.parent && !hasSkill(skill.parent)) {
     detail.dataset.state = "locked";
-    detailStatus.textContent = "Locked";
-    buyBtn.textContent = `Learn ${SKILL_TREE[skill.parent].name} first`;
+    detailStatus.textContent = t("Locked");
+    buyBtn.textContent = t("Learn {name} first", {
+      name: t(SKILL_TREE[skill.parent].name),
+    });
     buyBtn.disabled = true;
   } else {
     detail.dataset.state = "locked";
-    detailStatus.textContent = "Locked";
-    buyBtn.textContent = "Not enough PP";
+    detailStatus.textContent = t("Locked");
+    buyBtn.textContent = t("Not enough PP");
     buyBtn.disabled = true;
   }
 
@@ -207,13 +211,20 @@ function renderSkillDetail() {
     getTreatsToNextPrestige(),
   );
 
+  document.getElementById("prestigeBonus").textContent = formatNumber(
+    Math.round((getPrestigeMultiplier() - 1) * 100),
+  );
+
   const gain = getPrestigeGain();
   prestigeGain.textContent = gain;
   rewindBtn.disabled = gain === 0;
   rewindBtn.title =
     gain === 0
-      ? `Next PP at ${formatNumber(getNextPrestigeAt())} total treats`
+      ? t("Next PP at {n} total treats", { n: formatNumber(getNextPrestigeAt()) })
       : "";
 
-  learned.textContent = `${state.skillTree.length} / ${Object.keys(SKILL_TREE).length} skills learned`;
+  learned.textContent = t("{n} / {total} skills learned", {
+    n: state.skillTree.length,
+    total: Object.keys(SKILL_TREE).length,
+  });
 }

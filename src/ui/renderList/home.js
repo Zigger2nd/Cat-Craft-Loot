@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { state } from "../../core/state.js";
 import { getClickPower, getCps } from "../../core/economy.js";
 import { LOOTBOX } from "../../config/balance.js";
@@ -18,13 +19,13 @@ export function renderHome() {
   );
 
   document.querySelector(".energy-cost").textContent =
-    `· ${LOOTBOX.energyCost} energy`;
+    t("· {n} energy", { n: LOOTBOX.energyCost });
 
   // Open box is disabled until there is enough energy for one spin
   const canOpen = state.energy >= LOOTBOX.energyCost;
   const openBtn = document.getElementById("openBoxBtn");
   if (openBtn) {
     openBtn.disabled = !canOpen;
-    openBtn.title = canOpen ? "" : "Not enough energy";
+    openBtn.title = canOpen ? "" : t("Not enough energy");
   }
 }

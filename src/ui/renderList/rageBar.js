@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { RAGE } from "../../config/balance.js";
 import { state } from "../../core/state.js";
 import { getRageCooldownLeft } from "../../core/rage.js";
@@ -16,10 +17,15 @@ export function renderRageBar() {
     bar.classList.toggle("is-cooldown", state.ragePhase === "cooldown");
   }
 
+  // fire behind the cat while Rage is on (styles in clicker.css)
+  document
+    .querySelector(".cat-container")
+    ?.classList.toggle("rage-active", state.ragePhase === "active");
+
   if (counter) {
     counter.textContent =
       state.ragePhase === "cooldown"
-        ? `Rage cooldown ${formatTime(getRageCooldownLeft())}`
+        ? t("Rage cooldown {time}", { time: formatTime(getRageCooldownLeft()) })
         : `${Math.floor(current)} / ${RAGE.max}`;
   }
 }

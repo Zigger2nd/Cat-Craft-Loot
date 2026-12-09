@@ -24,21 +24,6 @@
   gap: 5px;
 }
 
-.shop-head-title {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.shop-head-subtitle {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  color: var(--color-text-muted);
-}
-
 .shop-dust-display {
   display: flex;
   align-items: center;
@@ -102,7 +87,7 @@
 .shop-tab {
   display: flex;
   gap: 8px;
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .shop-tab .tab {

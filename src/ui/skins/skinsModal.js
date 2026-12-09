@@ -1,3 +1,4 @@
+import { t } from "../../i18n/i18n.js";
 import { state } from "../../core/state.js";
 import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
@@ -17,37 +18,45 @@ let selectedRarity = "all";
 function getBonusDescriptions(bonuses = {}) {
   const descriptions = [];
 
+  // English templates; {v} is the number. Translated through t()
   const bonusLabels = {
-    cpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% CPS`,
+    cpsMultiplier: ["+{v}% CPS", "percentOver1"],
+    negativeBubbleReduction: ["{v}% reduced chance of negative bubbles", "percent"],
+    clickDiscount: ["{v}% click upgrade discount", "percent"],
+    goldenCatSpawnChanceBonus: ["+{v}% golden cat spawn chance", "percent"],
+    duplicateDustMultiplier: ["+{v}% dust from duplicate skins", "percentOver1"],
+    generatorDiscount: ["{v}% generator discount", "percent"],
+    positiveBubbleChanceBonus: ["+{v}% positive bubble chance", "percent"],
+    bowlCpsMultiplier: ["+{v}% bowl CPS", "percentOver1"],
+    toyCpsMultiplier: ["+{v}% toy CPS", "percentOver1"],
+    bedCpsMultiplier: ["+{v}% bed CPS", "percentOver1"],
+    boxCpsMultiplier: ["×{v} box CPS", "raw"],
+    scratcherCpsMultiplier: ["×{v} scratcher CPS", "raw"],
+    offlineMultiplier: ["+{v}% offline earnings", "percentOver1"],
+    critChanceBonus: ["+{v}% crit chance", "percent"],
+    critDamageBonus: ["+{v}% crit damage", "percent"],
+    clickPowerMultiplier: ["+{v}% click power", "percentOver1"],
+    bubbleRewardMultiplier: ["+{v}% bubble rewards", "percentOver1"],
+    bubbleSpawnMultiplier: ["Bubbles appear {v}% more often", "percentOver1"],
+    rageDurationMultiplier: ["Rage lasts ×{v} longer", "raw"],
+    rageGainMultiplier: ["Rage fills ×{v} faster", "raw"],
+    energyRegenMultiplier: ["Energy refills ×{v} faster", "raw"],
+    streakClickEvery: ["Every {v}th click gives ×10 treats", "raw"],
+  };
 
-    negativeBubbleReduction: (value) =>
-      `${Math.round(value * 100)}% reduced chance of negative bubbles`,
-
-    clickDiscount: (value) =>
-      `${Math.round(value * 100)}% click upgrade discount`,
-
-    goldenCatSpawnChanceBonus: (value) =>
-      `+${Math.round(value * 100)}% golden cat spawn chance`,
-
-    duplicateDustMultiplier: (value) =>
-      `+${Math.round((value - 1) * 100)}% dust from duplicate skins`,
-
-    generatorDiscount: (value) =>
-      `${Math.round(value * 100)}% generator discount`,
-
-    positiveBubbleChanceBonus: (value) =>
-      `+${Math.round(value * 100)}% positive bubble chance`,
-
-    bowlCpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% bowl CPS`,
-
-    toyCpsMultiplier: (value) => `+${Math.round((value - 1) * 100)}% toy CPS`,
+  // how the stored value becomes the number in the text
+  const toNumber = {
+    percent: (value) => Math.round(value * 100), // 0.2 → 20
+    percentOver1: (value) => Math.round((value - 1) * 100), // 1.25 → 25
+    raw: (value) => value, // 2 → 2
   };
 
   for (const [key, value] of Object.entries(bonuses)) {
-    const formatter = bonusLabels[key];
+    const label = bonusLabels[key];
 
-    if (formatter) {
-      descriptions.push(formatter(value));
+    if (label) {
+      const [template, kind] = label;
+      descriptions.push(t(template, { v: toNumber[kind](value) }));
     }
   }
 
@@ -121,8 +130,8 @@ function renderSkins(container) {
 
     message.textContent =
       selectedRarity === "all"
-        ? "No skins found."
-        : `No ${selectedRarity} skins found.`;
+        ? t("No skins found.")
+        : t("No {rarity} skins found.", { rarity: t(selectedRarity) });
 
     container.appendChild(message);
     return;
@@ -134,9 +143,9 @@ function renderSkins(container) {
   for (const [skinId, skin] of entries) {
     const imageUrl = assetUrl(skin.img);
 
-    const skinName = skin.name
-      .replace(/([a-z])([A-Z])/g, "$1 $2")
-      .replace(/[_-]/g, " ");
+    const skinName = t(
+      skin.name.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/[_-]/g, " "),
+    );
 
     const isOwned = ownedSkins.includes(skinId);
     const isEquipped = equippedSkin === skinId;
@@ -181,7 +190,7 @@ function renderSkins(container) {
     const rarity = document.createElement("span");
     rarity.classList.add("owned-skin-rarity");
     rarity.textContent =
-      skin.rarity.charAt(0).toUpperCase() + skin.rarity.slice(1);
+      t(skin.rarity.charAt(0).toUpperCase() + skin.rarity.slice(1));
 
     previewSection.append(preview, rarity);
 
@@ -193,7 +202,7 @@ function renderSkins(container) {
       bonusButton.type = "button";
       bonusButton.classList.add("skin-bonus-button");
       bonusButton.textContent = "i";
-      bonusButton.setAttribute("aria-label", `Show ${skinName} bonuses`);
+      bonusButton.setAttribute("aria-label", t("Show {name} bonuses", { name: skinName }));
       bonusButton.setAttribute("aria-expanded", "false");
 
       bonusButton.addEventListener("click", (event) => {
@@ -223,9 +232,9 @@ function renderSkins(container) {
     status.classList.add("owned-skin-status");
 
     if (isOwned) {
-      status.textContent = "OWNED";
+      status.textContent = t("OWNED");
     } else {
-      status.textContent = "NOT OWNED";
+      status.textContent = t("NOT OWNED");
       status.classList.add("locked-status");
     }
 
@@ -244,15 +253,15 @@ function renderSkins(container) {
     );
 
     if (!isOwned) {
-      equipButton.textContent = "Locked";
+      equipButton.textContent = t("Locked");
       equipButton.disabled = true;
       equipButton.classList.add("btn-muted");
     } else if (isEquipped) {
-      equipButton.textContent = "Equipped";
+      equipButton.textContent = t("Equipped");
       equipButton.disabled = true;
       equipButton.classList.add("btn-primary");
     } else {
-      equipButton.textContent = "Equip";
+      equipButton.textContent = t("Equip");
       equipButton.classList.add("btn-secondary");
     }
 
@@ -275,13 +284,13 @@ function renderSkins(container) {
 
       const backTitle = document.createElement("h3");
       backTitle.classList.add("owned-skin-back-title");
-      backTitle.textContent = "Skin Bonuses";
+      backTitle.textContent = t("Skin Bonuses");
 
       const backButton = document.createElement("button");
       backButton.type = "button";
       backButton.classList.add("skin-bonus-back-button");
       backButton.textContent = "↩";
-      backButton.setAttribute("aria-label", "Return to skin preview");
+      backButton.setAttribute("aria-label", t("Return to skin preview"));
 
       backButton.addEventListener("click", () => {
         card.classList.remove("is-flipped");

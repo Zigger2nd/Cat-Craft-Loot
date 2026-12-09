@@ -1,4 +1,5 @@
 import "./styles2/index.css";
+import { translatePage, initLanguageSwitcher } from "./i18n/i18n.js";
 import { initRouter } from "./ui/router.js";
 import { load, save } from "./storage/save.js";
 import { renderHeader } from "./ui/renderList/header.js";
@@ -55,6 +56,10 @@ function renderAll() {
   renderSkillTree();
   renderPromo();
 }
+
+// translate index.html (and its <template>s) before anything is built from it
+translatePage();
+initLanguageSwitcher();
 
 load();
 if (state.pendingReward) claimReward();

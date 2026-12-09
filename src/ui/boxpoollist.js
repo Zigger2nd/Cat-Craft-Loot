@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { SKINS } from "../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../config/paths.js";
 
@@ -15,8 +16,8 @@ function createCard(id, skin) {
   image.style.backgroundImage = `url("${assetUrl(skin.img)}")`;
   image.style.backgroundSize = skinBackgroundSize(skin);
 
-  card.querySelector(".pool-card-name").textContent = skin.name;
-  card.querySelector(".pool-card-rarity").textContent = skin.rarity;
+  card.querySelector(".pool-card-name").textContent = t(skin.name);
+  card.querySelector(".pool-card-rarity").textContent = t(skin.rarity.charAt(0).toUpperCase() + skin.rarity.slice(1));
 
   list.appendChild(card);
 }

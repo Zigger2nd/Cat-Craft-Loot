@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 // src/ui/mobileMenu.js
 // Phones: the sidebar is hidden off-screen and slides in with the ☰ button.
 // On a wide screen the button and the backdrop are hidden by CSS, so none of this is visible.
@@ -12,7 +13,7 @@ export function setMenuOpen(open) {
   if (!toggle) return;
   document.body.classList.toggle("menu-open", open);
   toggle.setAttribute("aria-expanded", String(open));
-  toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  toggle.setAttribute("aria-label", open ? t("Close menu") : t("Open menu"));
 }
 
 export function isMobileLayout() {

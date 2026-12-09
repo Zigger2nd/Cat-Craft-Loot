@@ -1,3 +1,4 @@
+import { t } from "../i18n/i18n.js";
 import { save } from "../storage/save.js";
 import { openBox, claimReward } from "./lootBox.js";
 import {
@@ -103,8 +104,15 @@ export function initLootboxFlow(render) {
 
     if (skin) {
       lootResult.textContent = result.duplicate
-        ? `${skin.name} (${skin.rarity}): duplicate, +${result.dust} dust`
-        : `New skin: ${skin.name} (${skin.rarity})!`;
+        ? t("{name} ({rarity}): duplicate, +{n} dust", {
+            name: t(skin.name),
+            rarity: t(skin.rarity),
+            n: result.dust,
+          })
+        : t("New skin: {name} ({rarity})!", {
+            name: t(skin.name),
+            rarity: t(skin.rarity),
+          });
 
       if (result.duplicate) {
         const canAfford = state.energy >= LOOTBOX.energyCost;
@@ -113,8 +121,8 @@ export function initLootboxFlow(render) {
         againBtn.disabled = !canAfford;
 
         againBtn.textContent = canAfford
-          ? `One more time · ${LOOTBOX.energyCost} energy`
-          : "Not enough energy";
+          ? t("One more time · {n} energy", { n: LOOTBOX.energyCost })
+          : t("Not enough energy");
       } else {
         // Play the reward sound for a newly obtained skin.
         playRewardSound();

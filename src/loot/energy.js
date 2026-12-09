@@ -1,6 +1,7 @@
 import { state } from "../core/state.js";
 import { ENERGY } from "../config/balance.js";
 import { getSkillBonus } from "../core/skillTree.js";
+import { getSkinBonuses } from "../core/skinBonuses.js";
 
 function getMaxEnergy() {
   const baseMax = ENERGY.max ?? 10;
@@ -10,7 +11,10 @@ function getMaxEnergy() {
 
 export function updateEnergy() {
   const now = Date.now();
-  const stepMs = ENERGY.regenSeconds * 1000;
+  // pinkBear: energy comes back faster
+  const stepMs =
+    (ENERGY.regenSeconds * 1000) /
+    (getSkinBonuses().energyRegenMultiplier ?? 1);
   const currentMax = getMaxEnergy();
 
   if (!state.energyUpdatedAt) {

@@ -1,5 +1,7 @@
 export const state = {
-  version: 1,
+  // Save format version. Raise it to wipe everyone's progress:
+  // load() throws away saves with a different version (language and volume stay)
+  version: 3,
   treats: 0,
   dust: 0,
   prestige: 0,
@@ -45,5 +47,7 @@ export const state = {
     beds: null,
     bowls: null,
     toys: null,
+    boxes: null,
+    scratchers: null,
   },
 };

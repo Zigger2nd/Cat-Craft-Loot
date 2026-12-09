@@ -18,6 +18,16 @@ const ITEMS = {
     frameDuration: 500,
   },
 
+  boxes: {
+    className: "container-box",
+    generator: "box",
+  },
+
+  scratchers: {
+    className: "container-scratcher",
+    generator: "scratcher",
+  },
+
   toys: {
     className: "container-toy",
     frameDuration: 100,
@@ -78,6 +88,8 @@ function getPositionStorage() {
       beds: null,
       bowls: null,
       toys: null,
+      boxes: null,
+      scratchers: null,
     };
   }
 
@@ -388,9 +400,57 @@ function updateBed() {
   bed.src = assetUrl(skin.image);
 }
 
-/* =========================================
-   BOWL
-========================================= */
+/* -------------------------------------------------------
+BOX (static image, like the bed)
+------------------------------------------------------- */
+
+function updateBox() {
+  if ((Number(state.generators?.box) || 0) < 1) {
+    return;
+  }
+
+  const skinId = getEquippedSkin("boxes");
+  const skin = CONTAINER_SKINS.boxes[skinId];
+
+  if (!skin) return;
+
+  const box = createImage(ITEMS.boxes.className, "boxes");
+
+  if (box.dataset.skinId === skinId) {
+    return;
+  }
+
+  box.dataset.skinId = skinId;
+  box.src = assetUrl(skin.image);
+}
+
+/* -------------------------------------------------------
+SCRATCHER (static image, like the bed)
+------------------------------------------------------- */
+
+function updateScratcher() {
+  if ((Number(state.generators?.scratcher) || 0) < 1) {
+    return;
+  }
+
+  const skinId = getEquippedSkin("scratchers");
+  const skin = CONTAINER_SKINS.scratchers[skinId];
+
+  if (!skin) return;
+
+  const scratcher = createImage(ITEMS.scratchers.className, "scratchers");
+
+  if (scratcher.dataset.skinId === skinId) {
+    return;
+  }
+
+  scratcher.dataset.skinId = skinId;
+  scratcher.src = assetUrl(skin.image);
+}
+
+/* -------------------------------------------------------
+BOWL
+------------------------------------------------------- */
 
 function updateBowl() {
   if ((Number(state.generators?.bowl) || 0) < 1) return;
@@ -614,6 +674,8 @@ export function updateContainerItems() {
   if (!container) return;
 
   updateBed();
+  updateBox();
+  updateScratcher();
   updateBowl();
   updateToy();
 

@@ -1,6 +1,7 @@
 import { state } from "../core/state.js";
 import { MAXOFFLINETIME } from "../config/balance.js";
 import { getCps } from "./economy.js";
+import { getSkinBonuses } from "./skinBonuses.js";
 import { DAILY_REWARDS } from "../config/dailyrewards.js";
 
 export function applyOfflineGains() {
@@ -17,7 +18,8 @@ export function applyOfflineGains() {
   // away for the whole offline limit (8 h) — "Night Owl" achievement
   if (rawSeconds >= MAXOFFLINETIME) state.stats.offlineMaxed += 1;
 
-  gained = elapsed * getCps();
+  // batBear: night animal, earns more while you are away
+  gained = elapsed * getCps() * (getSkinBonuses().offlineMultiplier ?? 1);
   state.treats += gained;
   state.stats.totalTreats += gained;
 

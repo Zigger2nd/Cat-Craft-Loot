@@ -1,16 +1,21 @@
+import { t } from "../i18n/i18n.js";
 import { state } from "../core/state.js";
 import { assetUrl } from "../config/paths.js";
 import { getSkinBonuses } from "../core/skinBonuses.js";
 import { getSkillBonus } from "../core/skillTree.js";
 import { getCurrentView } from "../ui/router.js";
+import { createSound } from "../core/audio.js";
+
+// played when the player catches the gold coin and the Golden Cat event starts
+const playCoinEventSound = createSound("/sounds/coinEvent.mp3", 0.5);
 const GOLDEN_CAT = assetUrl("/skins/cats/secret/goldenCat.png");
 const GOLD_COIN = assetUrl("/skins/coins/catCoin.png");
 const SPINNING_COIN = assetUrl("/skins/coins/gold_spin.png");
 
 const BASE_GOLDEN_CAT_SPAWN_CHANCE = 0.2;
 
-const MIN_SPAWN_DELAY = 6_000;
-const MAX_SPAWN_DELAY = 18_000;
+const MIN_SPAWN_DELAY = 60_000;
+const MAX_SPAWN_DELAY = 180_000;
 
 const COIN_LIFETIME = 25_000;
 const RAIN_DURATION = 60_000;
@@ -75,7 +80,7 @@ function spawnGoldCoin() {
 
   coin.type = "button";
   coin.className = "golden-event-coin";
-  coin.setAttribute("aria-label", "Collect the Golden Cat event");
+  coin.setAttribute("aria-label", t("Collect the Golden Cat event"));
 
   coin.style.backgroundImage = `url("${GOLD_COIN}")`;
 
@@ -94,6 +99,7 @@ function spawnGoldCoin() {
   coin.addEventListener("click", () => {
     if (activeCoin !== coin) return;
 
+    playCoinEventSound();
     removeGoldCoin();
     activateGoldenCat();
   });

@@ -1,6 +1,7 @@
 import { state } from "../core/state.js";
 import { RAGE } from "../config/balance.js";
 import { getSkillMultiplier } from "./skillTree.js";
+import { getSkinBonuses } from "./skinBonuses.js";
 let lastRage = Date.now();
 
 export function isRageActive() {
@@ -14,7 +15,8 @@ export function getRageCooldownLeft() {
 export function addRage() {
   if (state.ragePhase !== "idle") return;
 
-  state.rage = Math.min(RAGE.max, state.rage + RAGE.perClick);
+  const gain = RAGE.perClick * (getSkinBonuses().rageGainMultiplier ?? 1); // oxyCat
+  state.rage = Math.min(RAGE.max, state.rage + gain);
 
   if (state.rage >= RAGE.max) {
     state.ragePhase = "active";
@@ -30,16 +32,17 @@ export function updateRage() {
     if (now >= state.rageCooldownUntil) state.ragePhase = "idle";
     return;
   }
+  // devilCat: active Rage drains slower, so it lasts longer
   const perSecond =
     state.ragePhase === "active"
-      ? RAGE.activeDecayPerSecond
+      ? RAGE.activeDecayPerSecond /
+        (getSkinBonuses().rageDurationMultiplier ?? 1)
       : RAGE.decayPerSecond;
 
   state.rage = Math.max(0, state.rage - perSecond * dt);
   if (state.ragePhase === "active" && state.rage === 0) {
     state.ragePhase = "cooldown";
     const cooldownMultiplier = getSkillMultiplier("rageCooldown");
-    console.log(cooldownMultiplier);
     state.rageCooldownUntil =
       now + RAGE.cooldownSeconds * 1000 * cooldownMultiplier;
   }
