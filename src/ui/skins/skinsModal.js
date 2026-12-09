@@ -15,7 +15,7 @@ let selectedRarity = "all";
    Bonus descriptions
 ------------------------------------------------------- */
 
-function getBonusDescriptions(bonuses = {}) {
+export function getBonusDescriptions(bonuses = {}) {
   const descriptions = [];
 
   // English templates; {v} is the number. Translated through t()
@@ -61,6 +61,73 @@ function getBonusDescriptions(bonuses = {}) {
   }
 
   return descriptions;
+}
+
+/* -------------------------------------------------------
+   Flip to bonuses: shared by the Skins page and the Secret cats page
+------------------------------------------------------- */
+
+// "i" button on the front: turns the card over
+export function createBonusButton(card, skinName) {
+  const bonusButton = document.createElement("button");
+
+  bonusButton.type = "button";
+  bonusButton.classList.add("skin-bonus-button");
+  bonusButton.textContent = "i";
+  bonusButton.setAttribute("aria-label", t("Show {name} bonuses", { name: skinName }));
+  bonusButton.setAttribute("aria-expanded", "false");
+
+  bonusButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+
+    const isFlipped = card.classList.toggle("is-flipped");
+
+    bonusButton.setAttribute("aria-expanded", String(isFlipped));
+  });
+
+  return bonusButton;
+}
+
+// Back side: "Skin Bonuses", ↩ button, skin name and the list of bonuses
+export function createBonusBack(card, skinName, descriptions, colorClass) {
+  const back = document.createElement("div");
+  back.classList.add("owned-skin-back", colorClass);
+
+  const backHeader = document.createElement("div");
+  backHeader.classList.add("owned-skin-back-header");
+
+  const backTitle = document.createElement("h3");
+  backTitle.classList.add("owned-skin-back-title");
+  backTitle.textContent = t("Skin Bonuses");
+
+  const backButton = document.createElement("button");
+  backButton.type = "button";
+  backButton.classList.add("skin-bonus-return");
+  backButton.textContent = "↩";
+  backButton.setAttribute("aria-label", t("Return to skin preview"));
+
+  backButton.addEventListener("click", () => {
+    card.classList.remove("is-flipped");
+  });
+
+  backHeader.append(backTitle, backButton);
+
+  const bonusSkinName = document.createElement("p");
+  bonusSkinName.classList.add("owned-skin-back-name");
+  bonusSkinName.textContent = skinName;
+
+  const bonusList = document.createElement("ul");
+  bonusList.classList.add("owned-skin-bonus-list");
+
+  descriptions.forEach((description) => {
+    const bonusItem = document.createElement("li");
+    bonusItem.textContent = description;
+    bonusList.appendChild(bonusItem);
+  });
+
+  back.append(backHeader, bonusSkinName, bonusList);
+
+  return back;
 }
 
 /* -------------------------------------------------------
@@ -197,23 +264,7 @@ function renderSkins(container) {
     /* Bonus information button */
 
     if (hasBonuses) {
-      const bonusButton = document.createElement("button");
-
-      bonusButton.type = "button";
-      bonusButton.classList.add("skin-bonus-button");
-      bonusButton.textContent = "i";
-      bonusButton.setAttribute("aria-label", t("Show {name} bonuses", { name: skinName }));
-      bonusButton.setAttribute("aria-expanded", "false");
-
-      bonusButton.addEventListener("click", (event) => {
-        event.stopPropagation();
-
-        const isFlipped = card.classList.toggle("is-flipped");
-
-        bonusButton.setAttribute("aria-expanded", String(isFlipped));
-      });
-
-      previewSection.appendChild(bonusButton);
+      previewSection.appendChild(createBonusButton(card, skinName));
     }
 
     /* Skin information */
@@ -273,46 +324,9 @@ function renderSkins(container) {
        BACK OF CARD
     --------------------------------------------------- */
 
-    let back = null;
-
-    if (hasBonuses) {
-      back = document.createElement("div");
-      back.classList.add("owned-skin-back", `rarity-${skin.rarity}`);
-
-      const backHeader = document.createElement("div");
-      backHeader.classList.add("owned-skin-back-header");
-
-      const backTitle = document.createElement("h3");
-      backTitle.classList.add("owned-skin-back-title");
-      backTitle.textContent = t("Skin Bonuses");
-
-      const backButton = document.createElement("button");
-      backButton.type = "button";
-      backButton.classList.add("skin-bonus-back-button");
-      backButton.textContent = "↩";
-      backButton.setAttribute("aria-label", t("Return to skin preview"));
-
-      backButton.addEventListener("click", () => {
-        card.classList.remove("is-flipped");
-      });
-
-      backHeader.append(backTitle, backButton);
-
-      const bonusSkinName = document.createElement("p");
-      bonusSkinName.classList.add("owned-skin-back-name");
-      bonusSkinName.textContent = skinName;
-
-      const bonusList = document.createElement("ul");
-      bonusList.classList.add("owned-skin-bonus-list");
-
-      bonusDescriptions.forEach((description) => {
-        const bonusItem = document.createElement("li");
-        bonusItem.textContent = description;
-        bonusList.appendChild(bonusItem);
-      });
-
-      back.append(backHeader, bonusSkinName, bonusList);
-    }
+    const back = hasBonuses
+      ? createBonusBack(card, skinName, bonusDescriptions, `rarity-${skin.rarity}`)
+      : null;
 
     /* ---------------------------------------------------
        Assemble Card

@@ -92,18 +92,6 @@
   z-index: 0; /* behind the cat (.sprite z-index 2) if they overlap */
 }
 
-/* phones: the scene is narrow and the cat fills the middle,
-   so a smaller box in the front right corner, in front of the floor */
-@media (max-width: 900px) {
-  .container-box {
-    width: 76px;
-    height: 76px;
-    right: 6px;
-    bottom: 4px;
-    z-index: 2;
-  }
-}
-
 /* Scratcher generator: a scratching post on the left, behind the bed */
 .container-scratcher {
   position: absolute;
@@ -115,15 +103,6 @@
   image-rendering: pixelated;
   user-select: none;
   z-index: 0; /* behind the cat (.sprite z-index 2) */
-}
-
-@media (max-width: 900px) {
-  .container-scratcher {
-    width: 84px;
-    height: 84px;
-    left: 8px;
-    bottom: 20px;
-  }
 }
 
 /* =========================================
@@ -260,4 +239,20 @@
   z-index: 30;
 
   filter: brightness(1.1);
+}
+
+/* =========================================
+   PHONES: no scene items
+   The scene is ~360px wide here and the cat fills it,
+   so bed, bowl, toy, box and scratcher are hidden (generators still work).
+========================================= */
+
+@media (max-width: 900px) {
+  .container-bed,
+  .container-bowl,
+  .container-toy,
+  .container-box,
+  .container-scratcher {
+    display: none;
+  }
 }

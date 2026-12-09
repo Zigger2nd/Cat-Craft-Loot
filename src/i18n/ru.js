@@ -45,8 +45,8 @@ export default {
   "Skins collected": "Собрано скинов",
   "Explore my collection": "Открыть коллекцию",
   "A little help from your favorites": "Немного помощи от любимцев",
-  "A little something is waiting. Your Day 3 reward is ready!":
-    "Тебя кое-что ждёт. Награда дня готова!",
+  "A little something is waiting. Your Day {n} reward is ready!":
+    "Тебя кое-что ждёт. Награда за день {n} готова!",
   "Collect daily reward →": "Забрать награду →",
   Upgrade: "Улучшить",
   Clicker: "Кликер",
@@ -235,6 +235,9 @@ export default {
   "PP bonus: +": "Бонус PP: +",
   "% treats": "% лакомств",
   "Every PP earned by Rewind: +10% treats": "Каждое PP, полученное за Rewind: +10% лакомств",
+  "Next ad in {time}": "Следующая реклама через {time}",
+  "Ad is ready": "Реклама доступна",
+  "Golden Cat ×{n} · {time}": "Золотой кот ×{n} · {time}",
   "Next PP in": "Следующее PP через",
   treats: "лакомств",
   Owned: "Изучено",

@@ -326,9 +326,8 @@
           <div class="daily-banner">
             <span class="banner-icon"></span>
 
-            <p class="banner-text">
-              A little something is waiting. Your Day 3 reward is ready!
-            </p>
+            <!-- the text with the real day number is set by ui/renderList/daily.js -->
+            <p class="banner-text"></p>
 
             <button type="button" class="banner-link" data-nav="daily">
               Collect daily reward →
@@ -484,9 +483,14 @@
                 inside
               </p>
             </div>
-            <button type="button" id="watchAddBtn" class="btn btn-secondary">
-              Watch ad · +energy
-            </button>
+            <!-- same layout as the Rewind button in the skill tree:
+                 button, and a small timer under it (ui/adModal.js) -->
+            <div class="ad-box">
+              <button type="button" id="watchAddBtn" class="btn btn-secondary">
+                Watch ad · +energy
+              </button>
+              <span id="adTimer" class="ad-next"></span>
+            </div>
           </header>
           <div class="box-main">
             <div class="box-stage">
@@ -542,10 +546,6 @@
               </p>
             </div>
 
-            <div class="shop-dust-display">
-              <img src="/skins/dust.png" alt="" class="shop-dust-icon" />
-              <span id="shopDustCount">0</span>
-            </div>
           </header>
 
           <!-- Shop tabs -->

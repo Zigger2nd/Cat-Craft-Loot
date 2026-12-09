@@ -25,6 +25,23 @@ function playTrack(i) {
 
 music.addEventListener("ended", () => playTrack(index + 1));
 
+// Ads have their own sound: the music waits and then goes on from the same place
+let pausedForAd = false;
+
+export function pauseMusic() {
+  if (!music.src || music.paused) return; // not started yet / already paused
+  music.pause();
+  pausedForAd = true;
+}
+
+export function resumeMusic() {
+  if (!pausedForAd) return; // only resume what pauseMusic() stopped
+  pausedForAd = false;
+  music.play().catch((error) => {
+    console.warn("Could not resume music:", error);
+  });
+}
+
 onVolumeChange(() => {
   music.volume = BASE * volume.music;
 });

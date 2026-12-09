@@ -4,6 +4,11 @@ import { SKINS } from "../../config/skins.js";
 import { assetUrl, skinBackgroundSize } from "../../config/paths.js";
 import { formatNumber } from "../../utils/format.js";
 import { hasSkill } from "../../core/skillTree.js";
+import {
+  getBonusDescriptions,
+  createBonusButton,
+  createBonusBack,
+} from "../skins/skinsModal.js";
 const HINT_COST = 25;
 
 const SECRET_HINTS = {
@@ -111,6 +116,15 @@ function renderSecretCats(container, options = {}) {
 
     previewSection.append(discoveryStatus, preview);
 
+    // "i" flips the card to its bonuses, like on the Skins page.
+    // Shown for undiscovered cats too (name hidden): a reason to hunt for them
+    const bonusDescriptions = getBonusDescriptions(skin.bonuses);
+    const shownName = isDiscovered ? skinName : "???";
+
+    if (bonusDescriptions.length > 0) {
+      previewSection.appendChild(createBonusButton(card, shownName));
+    }
+
     const infoSection = document.createElement("div");
     infoSection.classList.add("secret-skin-info");
 
@@ -190,6 +204,14 @@ function renderSecretCats(container, options = {}) {
 
     infoSection.append(name, progressSection, actionButton);
 
+    // front = the card as it was; back = bonuses (same flip as on the Skins page)
+    const inner = document.createElement("div");
+    inner.classList.add("secret-skin-card-inner");
+
+    const front = document.createElement("div");
+    front.classList.add("secret-skin-front");
+    front.append(previewSection, infoSection);
+
     if (!isDiscovered && hint) {
       const hintSection = document.createElement("div");
       hintSection.classList.add("secret-cat-hint");
@@ -202,11 +224,18 @@ function renderSecretCats(container, options = {}) {
 
       hintSection.append(hintTitle, hintText);
 
-      card.append(previewSection, infoSection, hintSection);
-    } else {
-      card.append(previewSection, infoSection);
+      front.appendChild(hintSection);
     }
 
+    inner.appendChild(front);
+
+    if (bonusDescriptions.length > 0) {
+      inner.appendChild(
+        createBonusBack(card, shownName, bonusDescriptions, "secret-skin-back"),
+      );
+    }
+
+    card.appendChild(inner);
     container.appendChild(card);
   }
 }

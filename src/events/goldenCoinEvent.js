@@ -5,6 +5,7 @@ import { getSkinBonuses } from "../core/skinBonuses.js";
 import { getSkillBonus } from "../core/skillTree.js";
 import { getCurrentView } from "../ui/router.js";
 import { createSound } from "../core/audio.js";
+import { GOLDEN_CAT_MULTIPLIER } from "../config/balance.js";
 
 // played when the player catches the gold coin and the Golden Cat event starts
 const playCoinEventSound = createSound("/sounds/coinEvent.mp3", 0.5);
@@ -14,8 +15,8 @@ const SPINNING_COIN = assetUrl("/skins/coins/gold_spin.png");
 
 const BASE_GOLDEN_CAT_SPAWN_CHANCE = 0.2;
 
-const MIN_SPAWN_DELAY = 60_000;
-const MAX_SPAWN_DELAY = 180_000;
+const MIN_SPAWN_DELAY = 6_000;
+const MAX_SPAWN_DELAY = 18_000;
 
 const COIN_LIFETIME = 25_000;
 const RAIN_DURATION = 60_000;
@@ -38,6 +39,8 @@ let goldenCatAnimationTimer = null;
 let rainTimer = null;
 let rainInterval = null;
 let activeCoin = null;
+let goldenEndsAt = 0;
+let goldenTimerInterval = null;
 
 function randomBetween(min, max) {
   return min + Math.random() * (max - min);
@@ -235,9 +238,54 @@ function startGoldenCoinRain() {
     createFallingCoin(container);
   }, RAIN_INTERVAL);
 
+  goldenEndsAt = Date.now() + RAIN_DURATION;
+  showGoldenTimer(container);
+
   rainTimer = setTimeout(() => {
     stopGoldenCoinRain();
   }, RAIN_DURATION);
+}
+
+/* -------------------------------------------------------
+   Timer over the cat: "Golden Cat ×10 · 0:42" while the event runs
+------------------------------------------------------- */
+
+function renderGoldenTimer() {
+  const timer = document.querySelector(".golden-timer");
+  if (!timer) return;
+
+  const secondsLeft = Math.max(
+    0,
+    Math.ceil((goldenEndsAt - Date.now()) / 1000),
+  );
+  const time = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`;
+
+  timer.textContent = t("Golden Cat ×{n} · {time}", {
+    n: GOLDEN_CAT_MULTIPLIER,
+    time,
+  });
+  // last 10 seconds: the badge pulses
+  timer.classList.toggle("is-ending", secondsLeft <= 10);
+}
+
+function showGoldenTimer(container) {
+  hideGoldenTimer();
+
+  const timer = document.createElement("div");
+  timer.className = "golden-timer";
+  timer.setAttribute("role", "status");
+  container.appendChild(timer);
+
+  renderGoldenTimer();
+  goldenTimerInterval = setInterval(renderGoldenTimer, 250);
+}
+
+function hideGoldenTimer() {
+  if (goldenTimerInterval !== null) {
+    clearInterval(goldenTimerInterval);
+    goldenTimerInterval = null;
+  }
+  document.querySelectorAll(".golden-timer").forEach((el) => el.remove());
 }
 
 function createFallingCoin(container) {
@@ -306,6 +354,7 @@ function stopGoldenCoinRain() {
   }
 
   restorePreviousSkin();
+  hideGoldenTimer();
 
   document
     .querySelector(".cat-container")
