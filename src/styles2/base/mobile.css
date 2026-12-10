@@ -2,6 +2,25 @@
    compact header, sidebar as a slide-in menu. Page contents have their own
    @media rules in their feature files. Keep 900px in sync with ui/mobileMenu.js */
 
+/* ---------- Touch screens: fast tapping ----------
+   - double tap must not zoom the page (buying generators, clicking the cat);
+     pinch zoom still works
+   - no blue tap highlight and no text selection when tapping quickly */
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+.sprite,
+.cat-container,
+.gen-card {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none; /* no "copy / save image" menu on long press */
+}
+
 /* ☰ button and backdrop exist only on small screens */
 .menu-toggle,
 .sidebar-backdrop {
