@@ -238,6 +238,7 @@ export default {
   "Next ad in {time}": "Nākamā reklāma pēc {time}",
   "Ad is ready": "Reklāma ir pieejama",
   "Golden Cat ×{n} · {time}": "Zelta kaķis ×{n} · {time}",
+  "Get this skin to see its bonuses": "Iegūsti šo tērpu, lai redzētu tā bonusus",
   "Next PP in": "Nākamais PP pēc",
   treats: "gardumiem",
   Owned: "Apgūts",

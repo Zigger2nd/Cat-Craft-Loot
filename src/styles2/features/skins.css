@@ -221,6 +221,14 @@
   transform: scale(0.95);
 }
 
+/* skin not owned yet: bonuses are hidden */
+.skin-bonus-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: var(--color-bg);
+  transform: none;
+}
+
 /* ========================================
    SKIN INFORMATION
 ======================================== */

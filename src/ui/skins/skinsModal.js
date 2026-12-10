@@ -67,8 +67,9 @@ export function getBonusDescriptions(bonuses = {}) {
    Flip to bonuses: shared by the Skins page and the Secret cats page
 ------------------------------------------------------- */
 
-// "i" button on the front: turns the card over
-export function createBonusButton(card, skinName) {
+// "i" button on the front: turns the card over.
+// locked = the player doesn't have this skin yet: the button is greyed out
+export function createBonusButton(card, skinName, locked = false) {
   const bonusButton = document.createElement("button");
 
   bonusButton.type = "button";
@@ -76,6 +77,12 @@ export function createBonusButton(card, skinName) {
   bonusButton.textContent = "i";
   bonusButton.setAttribute("aria-label", t("Show {name} bonuses", { name: skinName }));
   bonusButton.setAttribute("aria-expanded", "false");
+
+  if (locked) {
+    bonusButton.disabled = true;
+    bonusButton.title = t("Get this skin to see its bonuses");
+    return bonusButton;
+  }
 
   bonusButton.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -264,7 +271,7 @@ function renderSkins(container) {
     /* Bonus information button */
 
     if (hasBonuses) {
-      previewSection.appendChild(createBonusButton(card, skinName));
+      previewSection.appendChild(createBonusButton(card, skinName, !isOwned));
     }
 
     /* Skin information */
@@ -324,7 +331,7 @@ function renderSkins(container) {
        BACK OF CARD
     --------------------------------------------------- */
 
-    const back = hasBonuses
+    const back = hasBonuses && isOwned
       ? createBonusBack(card, skinName, bonusDescriptions, `rarity-${skin.rarity}`)
       : null;
 

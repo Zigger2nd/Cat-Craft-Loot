@@ -238,6 +238,7 @@ export default {
   "Next ad in {time}": "Следующая реклама через {time}",
   "Ad is ready": "Реклама доступна",
   "Golden Cat ×{n} · {time}": "Золотой кот ×{n} · {time}",
+  "Get this skin to see its bonuses": "Получи этот скин, чтобы увидеть его бонусы",
   "Next PP in": "Следующее PP через",
   treats: "лакомств",
   Owned: "Изучено",

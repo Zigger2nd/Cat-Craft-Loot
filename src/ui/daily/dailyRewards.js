@@ -189,7 +189,9 @@ export function renderDailyList() {
   }
 
   renderProgress(claimedCount);
-  renderCurrentReward(todayIndex, canClaim);
+  // after claiming todayIndex is -1: show the day that was just collected
+  // (claimedCount - 1), not day 1
+  renderCurrentReward(canClaim ? todayIndex : claimedCount - 1, canClaim);
 
   claimButton.disabled = !canClaim;
 

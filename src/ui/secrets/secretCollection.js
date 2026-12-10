@@ -116,13 +116,14 @@ function renderSecretCats(container, options = {}) {
 
     previewSection.append(discoveryStatus, preview);
 
-    // "i" flips the card to its bonuses, like on the Skins page.
-    // Shown for undiscovered cats too (name hidden): a reason to hunt for them
+    // "i" flips the card to its bonuses, like on the Skins page;
+    // greyed out until the cat is discovered
     const bonusDescriptions = getBonusDescriptions(skin.bonuses);
-    const shownName = isDiscovered ? skinName : "???";
 
     if (bonusDescriptions.length > 0) {
-      previewSection.appendChild(createBonusButton(card, shownName));
+      previewSection.appendChild(
+        createBonusButton(card, isDiscovered ? skinName : "???", !isDiscovered),
+      );
     }
 
     const infoSection = document.createElement("div");
@@ -229,9 +230,9 @@ function renderSecretCats(container, options = {}) {
 
     inner.appendChild(front);
 
-    if (bonusDescriptions.length > 0) {
+    if (bonusDescriptions.length > 0 && isDiscovered) {
       inner.appendChild(
-        createBonusBack(card, shownName, bonusDescriptions, "secret-skin-back"),
+        createBonusBack(card, skinName, bonusDescriptions, "secret-skin-back"),
       );
     }
 
