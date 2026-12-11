@@ -47,6 +47,14 @@ let resizeListenerAdded = false;
 let containerResizeObserver = null;
 let observedContainer = null;
 
+// image -> function that starts dragging it (used to grab items behind the cat)
+const dragStarters = new Map();
+let catDragListenerAdded = false;
+let suppressNextCatClick = false;
+
+// How far (px) the pointer must move on the cat before it grabs the item below
+const GRAB_THRESHOLD = 6;
+
 const animations = {
   bowls: {
     frames: [],
@@ -301,8 +309,8 @@ function enableDragging(image, category) {
   let pointerOffsetX = 0;
   let pointerOffsetY = 0;
 
-  function startDragging(event) {
-    if (event.button !== undefined && event.button !== 0) {
+  function startDragging(event, fromCat = false) {
+    if (!fromCat && event.button !== undefined && event.button !== 0) {
       return;
     }
 
@@ -371,11 +379,90 @@ function enableDragging(image, category) {
     save();
   }
 
-  image.addEventListener("pointerdown", startDragging);
+  dragStarters.set(image, (event) => startDragging(event, true));
+
+  image.addEventListener("pointerdown", (event) => startDragging(event));
   image.addEventListener("pointermove", moveDragging);
   image.addEventListener("pointerup", stopDragging);
   image.addEventListener("pointercancel", stopDragging);
   image.addEventListener("lostpointercapture", stopDragging);
+}
+
+/* =========================================
+   GRAB ITEMS HIDDEN BEHIND THE CAT
+   Bed / box / scratcher sit under the cat (z-index 0), so the cat
+   receives the pointer. A short click still clicks the cat; pressing
+   over an item and moving the pointer starts dragging that item.
+========================================= */
+
+function getItemBehindCat(x, y) {
+  return document
+    .elementsFromPoint(x, y)
+    .find((element) => dragStarters.has(element) && element.isConnected);
+}
+
+function enableGrabBehindCat() {
+  if (catDragListenerAdded || !container) return;
+
+  const sprite = container.querySelector(".sprite");
+
+  if (!sprite) return;
+
+  catDragListenerAdded = true;
+
+  sprite.addEventListener("pointerdown", (downEvent) => {
+    suppressNextCatClick = false;
+
+    if (downEvent.button !== 0) return;
+
+    const item = getItemBehindCat(downEvent.clientX, downEvent.clientY);
+
+    if (!item) return;
+
+    const startX = downEvent.clientX;
+    const startY = downEvent.clientY;
+
+    function onMove(moveEvent) {
+      if (moveEvent.pointerId !== downEvent.pointerId) return;
+
+      const distance = Math.hypot(
+        moveEvent.clientX - startX,
+        moveEvent.clientY - startY,
+      );
+
+      if (distance < GRAB_THRESHOLD) return;
+
+      cleanup();
+
+      // This press became a drag, so it must not count as a cat click.
+      suppressNextCatClick = true;
+
+      dragStarters.get(item)?.(moveEvent);
+    }
+
+    function cleanup() {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", cleanup);
+      window.removeEventListener("pointercancel", cleanup);
+    }
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", cleanup);
+    window.addEventListener("pointercancel", cleanup);
+  });
+
+  // Capture on the container: runs before the cat click handler in clickCat.js.
+  container.addEventListener(
+    "click",
+    (event) => {
+      if (!suppressNextCatClick || !sprite.contains(event.target)) return;
+
+      suppressNextCatClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    },
+    true,
+  );
 }
 
 /* =========================================
@@ -679,6 +766,7 @@ export function updateContainerItems() {
   updateBowl();
   updateToy();
 
+  enableGrabBehindCat();
   observeContainerSize();
 
   const hasAnimatedItems =

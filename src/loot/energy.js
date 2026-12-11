@@ -9,12 +9,16 @@ function getMaxEnergy() {
   return baseMax + bonusMax;
 }
 
+function getRegenStepMs() {
+  // pinkBear: energy comes back faster
+  return (
+    (ENERGY.regenSeconds * 1000) / (getSkinBonuses().energyRegenMultiplier ?? 1)
+  );
+}
+
 export function updateEnergy() {
   const now = Date.now();
-  // pinkBear: energy comes back faster
-  const stepMs =
-    (ENERGY.regenSeconds * 1000) /
-    (getSkinBonuses().energyRegenMultiplier ?? 1);
+  const stepMs = getRegenStepMs();
   const currentMax = getMaxEnergy();
 
   if (!state.energyUpdatedAt) {
@@ -47,13 +51,34 @@ function renderEnergyBar() {
 
   const ratio = currentMax > 0 ? Math.min(1, currentEnergy / currentMax) : 0;
 
+  const countText = `${currentEnergy} / ${currentMax}`;
+
+  // Time until the next passive energy (only while below the max)
+  const nextText =
+    currentEnergy < currentMax ? formatTime(getNextEnergyMs()) : "";
+
   counters.forEach((el) => {
-    el.textContent = `${currentEnergy} / ${currentMax}`;
+    el.textContent = countText;
+  });
+
+  // Home card: timer right after the "Energy" label
+  document.querySelectorAll(".energy-timer").forEach((el) => {
+    el.textContent = nextText;
   });
 
   if (bar) {
     bar.style.width = `${ratio * 100}%`;
   }
+}
+
+function getNextEnergyMs() {
+  const left = getRegenStepMs() - (Date.now() - state.energyUpdatedAt);
+  return Math.max(0, left);
+}
+
+function formatTime(ms) {
+  const sec = Math.ceil(ms / 1000);
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
 }
 
 // Rewards: not capped by the max, only passive regen is

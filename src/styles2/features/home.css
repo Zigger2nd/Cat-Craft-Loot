@@ -82,6 +82,12 @@ section[data-view="home"] {
   align-items: center;
   gap: 8px;
 }
+.energy-timer {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
 .stat-icon {
   width: 24px;
   height: 24px;
